@@ -1,3 +1,5 @@
+import {UsuariosRepository} from "../repository/UsuariosRepository";
+
 const {ProductosRepository} = require("../repository/ProductosRepository");
 
 export class UsuariosService {
@@ -17,6 +19,10 @@ export class UsuariosService {
     }
 
     tienePermiso(estado, usuario) {
+    }
+
+    existeUsuario(id) {
+        return UsuariosRepository.constructor().existeUsuario(id);
     }
 }
 

@@ -13,5 +13,9 @@ export class UsuariosRepository {
 
     eliminarUsuario() {
     }
+
+    existeUsuario(id) {
+        return this.usuarios.some(usuario => usuario.id === id);
+    }
 }
 

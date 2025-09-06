@@ -15,11 +15,10 @@ export class PedidoRepository {
     eliminarPedido() {
     }
 
-    obtenerPorID(id) {
+    obtenerDe(idUsuario) {
+        return this.pedidos.filter(
+            (pedido) => pedido.comprador.id === idUsuario || pedido.vendedor.id === idUsuario
+        );
     }
-
-    obtenerDe(usuario) {
-    }
-
 
 }

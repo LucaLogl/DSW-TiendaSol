@@ -1,4 +1,4 @@
-const {ProductosRepository} = require("../repository/ProductosRepository");
+import {UsuariosService} from "./UsuariosService.js";
 
 export class PedidosService {
 
@@ -18,7 +18,11 @@ export class PedidosService {
     actualizarEstado(pedido, nuevoEstado, quien, motivo) {
     }
 
-    obtenerPedidosDeUsuario(usuario) {
+    obtenerPedidosDeUsuario(idUsuario) {
+        if(!UsuariosService.constructor().existeUsuario(idUsuario)) {
+            return null;
+        }
+        return PedidosRepository.constructor().obtenerDe(idUsuario);
     }
 }
 
