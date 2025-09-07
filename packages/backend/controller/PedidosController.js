@@ -16,7 +16,7 @@ export class PedidosController {
         const pedidosUsuario = PedidosService.constructor().obtenerPedidosDeUsuario(idUsuario);
 
         if(pedidosUsuario == null) {
-            res.status(404).json({}); // el usuario no existe
+            res.status(404).json({error: "ERROR: Usuario inexistente"}); 
             return;
         }
         res.status(200).json(pedidosUsuario);
