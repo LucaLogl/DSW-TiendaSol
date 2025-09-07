@@ -7,4 +7,12 @@ export class ItemPedido {
         this.precioUnitario = precioUnitario;
     }
 
+    subtotal() {
+        return this.cantidad * this.precioUnitario;
+    }
+    validarStock() {
+        // True si el producto está activo y hay suficiente stock
+        return this.producto.activo && this.producto.stock >= this.cantidad;
+    }
+
 }
