@@ -55,7 +55,7 @@ const ubicacionSchema = z.object({
 const direccionEntregaSchema = z.object({
     calle: z.string().min(1),
     altura: z.number(),
-    codigoPostal: z.string().min(1), //TODO: ver forma de codigo postal
+    codigoPostal: z.string().min(1), //TODO: regex(/^([A-Z]\d{4}[A-Z]{3}|\d{4})$/)
     ubicacion: ubicacionSchema
 }).loose();
 
