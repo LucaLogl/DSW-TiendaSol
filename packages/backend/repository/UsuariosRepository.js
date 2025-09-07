@@ -13,5 +13,13 @@ export class UsuariosRepository {
 
     eliminarUsuario() {
     }
+
+    existeUsuario(idUsuario) {
+        return this.usuarios.some(usuario => usuario.id === idUsuario);
+    }
+
+    obtenerPorID(idUsuario) {
+        return this.usuarios.find(usuario => usuario.id === idUsuario) || null;
+    }
 }
 

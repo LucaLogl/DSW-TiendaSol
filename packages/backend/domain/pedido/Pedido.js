@@ -1,7 +1,7 @@
 
 export class Pedido {
 
-    constructor(id, comprador, vendedor, items, total, moneda, direccionEntrega, estado, historialEstados) {
+    constructor(id, comprador, vendedor, items, total, moneda, direccionEntrega, estado) {
         this.id = id;
         this.comprador = comprador;
         this.vendedor = vendedor;
@@ -11,6 +11,8 @@ export class Pedido {
         this.direccionEntrega = direccionEntrega;
         this.estado = estado;
         this.fechaCreacion = new Date(Date.now());
-        this.historialEstados = historialEstados;
+        this.historialEstados = [];
     }
+
 }
+

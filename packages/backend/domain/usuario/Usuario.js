@@ -8,4 +8,5 @@ export class Usuario {
         this.tipo = tipo;
         this.fechaAlta = new Date(Date.now());
     }
+
 }

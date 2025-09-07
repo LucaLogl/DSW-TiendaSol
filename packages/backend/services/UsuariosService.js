@@ -1,3 +1,6 @@
+import {UsuariosRepository} from "../repository/UsuariosRepository";
+import {id} from "zod/v4/locales";
+
 const {ProductosRepository} = require("../repository/ProductosRepository");
 
 export class UsuariosService {
@@ -16,7 +19,17 @@ export class UsuariosService {
     obtenerPor(id) {
     }
 
-    tienePermiso(estado, usuario) {
+    tienePermiso(estado, idUsuario) {
+        const usuario = UsuariosService.constructor().obtenerPor(idUsuario);
+        const permisos = this.permisosXUsuario.get(usuario.tipo);
+        if (!permisos) return false;
+        return permisos.includes(estado);
     }
+
+    existeUsuario(idUsuario) {
+        return UsuariosRepository.constructor().existeUsuario(idUsuario);
+    }
+
+
 }
 

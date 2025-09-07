@@ -1,3 +1,4 @@
+import {Notificacion} from "../domain/Notificacion";
 
 export class NotificacionFactory {
 
@@ -8,7 +9,10 @@ export class NotificacionFactory {
         NotificacionFactory.instance = this;
     }
 
-    crearSegunEstadoPedido(pedido, estado) {
+    crearSegunEstadoPedido(pedido, destinatario, estado) {
+        const mensaje = `El pedido ${pedido.id} cambio al estado ${estado}`
+
+        return new Notificacion(pedido.id, destinatario, mensaje);
     }
 
     crearSegunPedido(pedido) {
