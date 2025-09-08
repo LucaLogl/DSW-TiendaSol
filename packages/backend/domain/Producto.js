@@ -20,16 +20,18 @@ export class Producto {
     estaDisponible(cantidad) {
         return this.activo && this.stock >= cantidad;
     }
-    //TODO: manejar errores dps
+
     reducirStock(cantidad) {
         if (this.estaDisponible(cantidad)) {
             this.stock -= cantidad;
             this.fechaModificacion = new Date(Date.now());
         }else {
-            throw new Error('No hay stock suficiente');
+            const error = new Error('No hay stock suficiente en el producto ');
+            error.producto = this.nombre;
+            error.productoId = this.id;
+            throw error;
         }
     }
-
     aumentarStock(cantidad) {
         this.stock += cantidad;
         this.fechaModificacion = new Date(Date.now());

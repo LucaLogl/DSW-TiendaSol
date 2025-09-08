@@ -23,11 +23,13 @@ export class Pedido {
         return this.total;
     }
 
-    validarStock() {
-        return this.items.every(item => item.validarStock());
+    actualizarStock() {
+        this.items.forEach(item => {
+            item.actualizarStock();
+        });
     }
+
     actualizarEstado(nuevoEstado, quien, motivo) {
-        //TODO: notificaciones
         const estadoAnterior = this.estado;
         this.estado = nuevoEstado;
         this.historialEstados.push(estadoAnterior);

@@ -20,7 +20,7 @@ export class PedidosController{
             const pedido = PedidosService.constructor().crearPedido(resultBody.data);
             res.status(201).json(pedido);
         } catch (e) {
-            res.status(400).json({message: "Error en el pedido", error: e.errors});
+            res.status(400).json({message: "ERROR: Hay un producto invalido:" + e.productoId + " - " + e.producto}); //todo: probar esta forma de manejar errores
         }
     }
 
@@ -39,24 +39,12 @@ const coordenadasSchema = z.object({
     lat: z.number().min(-90).max(90),
     lon: z.number().min(-180).max(180),
 });
-const ciudadSchema = z.object({
-    ciudad: z.string().min(1),
-    provincia: z.object({
-        provincia: z.string().min(1),
-        pais:z.object({
-            pais: z.string().min(1),
-        })
-    }),
-});
-const ubicacionSchema = z.object({
-    coordenadas: coordenadasSchema,
-    ciudad: ciudadSchema,
-});
+
 const direccionEntregaSchema = z.object({
     calle: z.string().min(1),
     altura: z.number(),
-    codigoPostal: z.string().min(1), //TODO: regex(/^([A-Z]\d{4}[A-Z]{3}|\d{4})$/)
-    ubicacion: ubicacionSchema
+    codigoPostal: z.string().min(1),
+    coordenas: coordenadasSchema
 }).loose();
 
 const pedidoSchema = z.object({
