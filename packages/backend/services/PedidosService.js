@@ -1,3 +1,5 @@
+import {PedidosRepository} from "../repository/PedidosRepository";
+
 const {ProductosRepository} = require("../repository/ProductosRepository");
 
 export class PedidosService {
@@ -13,6 +15,8 @@ export class PedidosService {
     }
 
     obtenerPorID(id) {
+        return  PedidosRepository.constructor().obtenerPorID(id);
+
     }
 
     actualizarEstado(pedido, nuevoEstado, quien, motivo) {
