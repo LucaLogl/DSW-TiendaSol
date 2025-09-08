@@ -2,7 +2,7 @@ import dotenv from "dotenv"
 import express from "express"
 import { Server } from "./server.js"
 
-import routes from "./routes/routes.js"
+import routes from "./routes/Routes.js"
 import {PedidosController} from "./controller/PedidosController";
 
 
