@@ -1,5 +1,6 @@
 import {ItemPedido} from "./ItemPedido";
 import {EstadoPedido} from "./EstadoPedido";
+import {PedidosService} from "../../services/PedidosService";
 
 export class Pedido {
 
@@ -30,6 +31,7 @@ export class Pedido {
     }
 
     actualizarEstado(nuevoEstado, quien, motivo) {
+
         const estadoAnterior = this.estado;
         this.estado = nuevoEstado;
         this.historialEstados.push(estadoAnterior);

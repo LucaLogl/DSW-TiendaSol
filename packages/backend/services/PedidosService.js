@@ -3,10 +3,9 @@ import {Pedido} from "../domain/pedido/Pedido";
 import {UsuariosRepository} from "../repository/UsuariosRepository";
 import {DireccionEntrega} from "../domain/pedido/DireccionEntrega";
 import {ProductosRepository} from "../repository/ProductosRepository";
-import {PedidosRepository} from "../repository/PedidoRepository";
+import {PedidosRepository} from "../repository/PedidosRepository";
 import {UbicacionFactory} from "./UbicacionFactory";
 import {ItemPedido} from "../domain/pedido/ItemPedido";
-import {PedidoRepository} from "../repository/PedidosRepository";
 import {Notificacion} from "../domain/Notificacion";
 import {NotificacionService} from "./NotificacionService";
 import {EstadoPedidosService} from "./EstadoPedidosService";
@@ -22,15 +21,16 @@ export class PedidosService {
             return PedidosService.instance;
         }
         PedidosService.instance = this;
+        this.proximoID = 1;
     }
 
     crearPedido(body) {
-        const comprador = UsuariosRepository.constructor().obtenerPorID(body.comprador);
-        if (!comprador) {
-            throw new Error("No existe el usuario comprador");
-        }
 
+        const comprador = UsuariosRepository.constructor().obtenerPorID(body.comprador);
+
+        const vendedor = UsuariosRepository.constructor().obtenerPorID(body.vendedor);
         // mapear items a objetos de dominio
+
         const itemsPedido = body.items.map(item => {
             const producto = ProductosRepository.constructor().obtenerPorID(item);
             return new ItemPedido(producto, item.cantidad, item.precioUnitario);
@@ -54,7 +54,7 @@ export class PedidosService {
         const nuevoPedido = new Pedido(
             this.proximoID++,
             comprador,
-            null,
+            vendedor,
             itemsPedido,
             body.total,
             body.moneda,
@@ -66,21 +66,35 @@ export class PedidosService {
         }
 
         nuevoPedido.actualizarStock();
-        return PedidosRepository.constructor().agregarPedido(nuevoPedido);
+        return PedidosRepository.constructor().agregarPedido(nuevoPedido)
+            //.then(pedido => pedido)
+            ;
     }
 
     obtenerPorID(id) {
-        return  PedidosRepository.constructor().obtenerPorID(id);
-
+        return  PedidosRepository.constructor().obtenerPorID(id)
+            //.then(pedido => pedido)
+            ;
     }
 
-    actualizarEstado(pedido, nuevoEstado, quien, motivo) {
-        pedido.estado = EstadoPedidosService.constructor().obtenerEstadoPedido(nuevoEstado);
+    actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo) {
+        try {
+            const pedido = this.obtenerPorID(idPedido);
+            const usuario = UsuariosService.constructor().obtenerPor(idUsuario);
 
-        const cambio = new CambioEstadoPedido(nuevoEstado, quien, motivo);
-        pedido.historialEstados.push(cambio);
+            pedido.estado = EstadoPedidosService.constructor().obtenerEstadoPedido(nuevoEstado);
 
-        NotificacionService.constructor().notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
+            const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
+            pedido.historialEstados.push(cambio);
+
+            NotificacionService.constructor().notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
+
+            return pedido;
+
+        } catch (error) {
+            throw error;
+        }
+
     }
 
     obtenerPedidosDeUsuario(idUsuario) {

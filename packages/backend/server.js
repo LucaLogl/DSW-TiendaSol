@@ -1,45 +1,21 @@
 import express from "express";
+import dotenv from "dotenv";
+import routes from "./routes/Routes.js"
 
-// El server recibe las rutas y recibe el puerto
-export class Server {
-    #controllers = {}
-    #app
-    #routes
+// Load the appropriate .env file based on NODE_ENV
+const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.env.development';
+dotenv.config({ path: envFile });
 
-    constructor(app, port) {
-        this.#app = app
-        this.port = port
-        this.#routes = []
-        this.#app.use(express.json())
-    }
+console.log(`Environment: ${process.env.NODE_ENV}`);
+console.log(`API Base URL: ${process.env.API_BASE_URL}`);
 
-    get app() {
-        return this.#app
-    }
+const PORT = process.env.PORT;
+routes.forEach(route => {route.listen(PORT,
+    () =>
+        console.log(`Listening on ${PORT}`)
+)});
 
-    setController(controllerClass, controller) {
-        this.#controllers[controllerClass.name] = controller
-    }
 
-    getController(controllerClass) {
-        const controller = this.#controllers[controllerClass.name]
-        if (!controller) {
-            throw new Error("Controller missing for the given route.")
-        }
-        return controller;
-    }
 
-    addRoute(route) {
-        this.#routes.push(route)
-    }
 
-    configureRoutes() {
-        this.#routes.forEach(route => this.#app.use(route(this.getController.bind(this))))
-    }
 
-    launch() {
-        this.app.listen(this.port, () => {
-            console.log("Server running on port " + this.port)
-        });
-    }
-}

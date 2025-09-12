@@ -9,26 +9,46 @@ export class PedidosRepository {
         this.pedidos = [];
     }
 
+
     agregarPedido(nuevoPedido) {
+    return new Promise((resolve) => {
         this.pedidos.push(nuevoPedido);
-        return nuevoPedido;
-    }
+        resolve(nuevoPedido);
+    });
+}
 
     eliminarPedido() {
     }
 
     obtenerPorID(id) {
-        const pedido = this.pedidos.find(pedido => pedido.id === id);
-        if (!pedido) {
-            throw new Error(`Pedido con id ${id} no encontrado`);
-        }
-        return pedido;
+        return this.pedidos.find(pedido => pedido.id === id);
     }
+
+    /*obtenerPorID(id) {
+        return new Promise((resolve, reject) => {
+            const pedido = this.pedidos.find(pedido => pedido.id === id);
+            if (!pedido) {
+                return reject(new Error(`Pedido con id ${id} no encontrado`));
+            }
+            resolve(pedido);
+        });
+    }*/
+
     obtenerDe(idUsuario) {
         return this.pedidos.filter(
             (pedido) => pedido.comprador.id === idUsuario || pedido.vendedor.id === idUsuario
         );
     }
+    /*obtenerDe(idUsuario) {
+        return new Promise((resolve) => {
+            const pedidosUsuario = this.pedidos.filter(
+                (pedido) =>
+                    pedido.comprador.id === idUsuario ||
+                    pedido.vendedor.id === idUsuario
+            );
+            resolve(pedidosUsuario);
+        });
+    }*/
 
 
     existePedido(idPedido) {
