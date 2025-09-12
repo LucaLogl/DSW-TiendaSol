@@ -13,7 +13,7 @@ export class PedidosController{
 
     crearPedido(req, res) {
         try {
-            const body=req.body;
+            const body = req.body;
             const resultBody = pedidoSchema.safeParse(body);
             if (!resultBody.success) {
                 return res.status(400).json({message: "ERROR: datos invalidos"});
@@ -33,6 +33,7 @@ export class PedidosController{
             res.status(404).json({message: "ERROR: Pedido no encontrado"});
         }
     }
+
     getPedidosDeUsuario(req, res) {
 
         const idUsuario = req.params.idUsuario;
