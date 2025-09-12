@@ -16,5 +16,9 @@ export class UsuariosRepository {
     obtenerPorID(id) {
         return this.usuarios.find((usuario) => usuario.id === id);
     }
+
+    existeUsuario(idUsuario) {
+        return this.usuarios.some(usuario => usuario.id === idUsuario);
+    }
 }
 
