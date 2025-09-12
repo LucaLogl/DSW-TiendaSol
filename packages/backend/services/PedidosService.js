@@ -13,6 +13,7 @@ import {EstadoPedidosService} from "./EstadoPedidosService";
 import {CambioEstadoPedido} from "../domain/pedido/CambioEstadoPedido";
 
 const {ProductosRepository} = require("../repository/ProductosRepository");
+import {UsuariosService} from "./UsuariosService.js";
 
 export class PedidosService {
 
@@ -21,7 +22,6 @@ export class PedidosService {
             return PedidosService.instance;
         }
         PedidosService.instance = this;
-        this.proximoID = 1;
     }
 
     crearPedido(body) {
@@ -83,7 +83,11 @@ export class PedidosService {
         NotificacionService.constructor().notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
     }
 
-    obtenerPedidosDeUsuario(usuario) {
+    obtenerPedidosDeUsuario(idUsuario) {
+        if(!UsuariosService.constructor().existeUsuario(idUsuario)) {
+            return null;
+        }
+        return PedidosRepository.constructor().obtenerDe(idUsuario);
     }
 
     existePedido(idPedido) {

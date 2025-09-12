@@ -23,10 +23,13 @@ export class PedidosRepository {
             throw new Error(`Pedido con id ${id} no encontrado`);
         }
         return pedido;
+        }
+    obtenerDe(idUsuario) {
+        return this.pedidos.filter(
+            (pedido) => pedido.comprador.id === idUsuario || pedido.vendedor.id === idUsuario
+        );
     }
 
-    obtenerDe(usuario) {
-    }
 
     existePedido(idPedido) {
         return this.pedidos.some(pedido => pedido.id === idPedido);

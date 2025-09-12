@@ -8,3 +8,4 @@ app.use(express.json())
 
 app.patch("/api/pedido/:idPedido", PedidoController.constructor().cambiarEstadoPedido);
 
+app.get("/api/pedidos/:id", PedidosController.constructor().getPedidosDeUsuario)

@@ -10,6 +10,7 @@ export class PedidosController{
         PedidosController.instance = this;
     }
 
+
     crearPedido(req, res) {
         try {
             const body=req.body;
@@ -23,8 +24,6 @@ export class PedidosController{
             res.status(400).json({message: "ERROR: Hay un producto invalido:" + e.productoId + " - " + e.producto}); //todo: probar esta forma de manejar errores
         }
     }
-
-
     obtenerPorID(req, res) {
         try {
             const id = req.params.id;
@@ -34,7 +33,18 @@ export class PedidosController{
             res.status(404).json({message: "ERROR: Pedido no encontrado"});
         }
     }
+    getPedidosDeUsuario(req, res) {
 
+        const idUsuario = req.params.idUsuario;
+
+        const pedidosUsuario = PedidosService.constructor().obtenerPedidosDeUsuario(idUsuario);
+
+        if(pedidosUsuario == null) {
+            res.status(404).json({error: "ERROR: Usuario inexistente"});
+            return;
+        }
+        res.status(200).json(pedidosUsuario);
+    }
 }
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
 

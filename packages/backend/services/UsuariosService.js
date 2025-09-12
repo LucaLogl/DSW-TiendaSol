@@ -1,7 +1,10 @@
 import {UsuariosRepository} from "../repository/UsuariosRepository";
 import {id} from "zod/v4/locales";
 
-const {ProductosRepository} = require("../repository/ProductosRepository");
+import {UsuariosRepository} from "../repository/UsuariosRepository";
+import {ProductosRepository} from "../repository/ProductosRepository";
+
+
 
 export class UsuariosService {
 
