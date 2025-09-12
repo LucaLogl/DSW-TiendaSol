@@ -1,11 +1,11 @@
 
-export class PedidoRepository {
+export class PedidosRepository {
 
     constructor() {
-        if (PedidoRepository.instance) {
-            return PedidoRepository.instance;
+        if (PedidosRepository.instance) {
+            return PedidosRepository.instance;
         }
-        PedidoRepository.instance = this;
+        PedidosRepository.instance = this;
         this.pedidos = [];
     }
 
@@ -18,6 +18,11 @@ export class PedidoRepository {
     }
 
     obtenerPorID(id) {
+        const pedido = this.pedidos.find(pedido => pedido.id === id);
+        if (!pedido) {
+            throw new Error(`Pedido con id ${id} no encontrado`);
+        }
+        return pedido;
     }
 
     obtenerDe(usuario) {

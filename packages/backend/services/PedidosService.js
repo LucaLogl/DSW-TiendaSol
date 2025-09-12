@@ -1,3 +1,4 @@
+
 import {Pedido} from "../domain/pedido/Pedido";
 import {UsuariosRepository} from "../repository/UsuariosRepository";
 import {DireccionEntrega} from "../domain/pedido/DireccionEntrega";
@@ -62,6 +63,8 @@ export class PedidosService {
     }
 
     obtenerPorID(id) {
+        return  PedidosRepository.constructor().obtenerPorID(id);
+
     }
 
     actualizarEstado(pedido, nuevoEstado, quien, motivo) {

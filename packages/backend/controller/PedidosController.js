@@ -24,6 +24,17 @@ export class PedidosController{
         }
     }
 
+
+    obtenerPorID(req, res) {
+        try {
+            const id = req.params.id;
+            const pedido = PedidosService.constructor().obtenerPorID(id);
+            res.status(200).json(pedido);
+        } catch (e) {
+            res.status(404).json({message: "ERROR: Pedido no encontrado"});
+        }
+    }
+
 }
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
 
@@ -53,7 +64,6 @@ const pedidoSchema = z.object({
     moneda: MonedasEnum,
     items: listaDeItemsSchema,
     direccionEntrega: direccionEntregaSchema}).loose();
-
 
 
 
