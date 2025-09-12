@@ -7,4 +7,12 @@ export class ItemPedido {
         this.precioUnitario = precioUnitario;
     }
 
+    subtotal() {
+        return this.cantidad * this.precioUnitario;
+    }
+
+    actualizarStock() {
+    this.producto.reducirStock(this.cantidad);
+    }
+
 }

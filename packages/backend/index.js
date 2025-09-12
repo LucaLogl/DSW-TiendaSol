@@ -23,3 +23,9 @@ server.setController(PedidosController, pedidosController)
 routes.forEach(route => server.addRoute(route))
 server.configureRoutes();
 server.launch();
+
+
+app.get("/health-check", (req, res) => {
+    res.status(200).send("OK");
+})
+

@@ -9,7 +9,9 @@ export class PedidosRepository {
         this.pedidos = [];
     }
 
-    agregarPedido() {
+    agregarPedido(nuevoPedido) {
+        this.pedidos.push(nuevoPedido);
+        return nuevoPedido;
     }
 
     eliminarPedido() {

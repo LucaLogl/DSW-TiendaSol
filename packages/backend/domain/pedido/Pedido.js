@@ -1,7 +1,9 @@
+import {ItemPedido} from "./ItemPedido";
+import {EstadoPedido} from "./EstadoPedido";
 
 export class Pedido {
 
-    constructor(id, comprador, vendedor, items, total, moneda, direccionEntrega, estado, historialEstados) {
+    constructor(id, comprador, vendedor, items,total, moneda, direccionEntrega) {
         this.id = id;
         this.comprador = comprador;
         this.vendedor = vendedor;
@@ -9,8 +11,27 @@ export class Pedido {
         this.total = total;
         this.moneda = moneda;
         this.direccionEntrega = direccionEntrega;
-        this.estado = estado;
+        this.estado = EstadoPedido.PENDIENTE;
         this.fechaCreacion = new Date(Date.now());
-        this.historialEstados = historialEstados;
+        this.historialEstados = [];
+    }
+
+    calcularTotal() {
+        this.total = this.items.reduce((acum, item) => {
+            return acum + (item.subtotal());
+        }, 0);
+        return this.total;
+    }
+
+    actualizarStock() {
+        this.items.forEach(item => {
+            item.actualizarStock();
+        });
+    }
+
+    actualizarEstado(nuevoEstado, quien, motivo) {
+        const estadoAnterior = this.estado;
+        this.estado = nuevoEstado;
+        this.historialEstados.push(estadoAnterior);
     }
 }

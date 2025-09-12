@@ -10,6 +10,9 @@ export class ProductosRepository{
     }
     agregarProducto(producto){}
     eliminarProducto(producto){}
+    obtenerPorID(id){
+        return this.productos.find((producto) => producto.id === id);
+    }
 
 }
 
