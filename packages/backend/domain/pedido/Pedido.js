@@ -1,6 +1,7 @@
 import {ItemPedido} from "./ItemPedido";
 import {EstadoPedido} from "./EstadoPedido";
 import {PedidosService} from "../../services/PedidosService";
+import {EstadoPedidosService} from "../../services/EstadoPedidosService";
 
 export class Pedido {
 
@@ -12,7 +13,7 @@ export class Pedido {
         this.total = total;
         this.moneda = moneda;
         this.direccionEntrega = direccionEntrega;
-        this.estado = EstadoPedido.PENDIENTE;
+        this.estado = EstadoPedidosService.constructor().obtenerEstadoPedido("PENDIENTE");
         this.fechaCreacion = new Date(Date.now());
         this.historialEstados = [];
     }

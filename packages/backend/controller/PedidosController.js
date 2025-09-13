@@ -47,8 +47,6 @@ export class PedidosController{
         try {
             const idPedido = req.params.id;
 
-            Validator.constructor().checkIdPedido(res, idPedido); // REVISAR SI ES NECESARIO
-
             const pedido = PedidosService.constructor().obtenerPorID(idPedido);
             res.status(200).json(pedido);
 

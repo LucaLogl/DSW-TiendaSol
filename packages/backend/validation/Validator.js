@@ -3,8 +3,9 @@ import { ErrorNotPermitted } from "./errores/ErrorNotPermitted.js";
 import { PedidosService } from "../services/PedidosService.js";
 import { UsuariosService } from "../services/UsuariosService.js";
 import * as z from "zod";
+import {ProductosService} from "../services/ProductosService";
 
-class Validator {
+export class Validator {
 
     constructor() {
         if (Validator.instance) {
@@ -16,11 +17,11 @@ class Validator {
     checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado) {
 
         if(!PedidosService.constructor().existePedido(idPedido)) {
-            throw new ErrorNotFound(404, "ERROR: No se encontro en el pedido.");
+            throw new ErrorNotFound(404, "ERROR: No se encontro el pedido.");
         }
 
         if(!UsuariosService.constructor().existeUsuario(idUsuario)) {
-            throw new ErrorNotFound(404, "ERROR: No se encontro en el usuario.");
+            throw new ErrorNotFound(404, "ERROR: No se encontro el usuario.");
         }
 
         if(!UsuariosService.constructor().tienePermiso(nuevoEstado, idUsuario)) {
@@ -35,7 +36,20 @@ class Validator {
     }
 
     checkBodyCrearPedido(res, data){
-        //TODO: validar que sean validos comprador, vendedor e items
+
+        if(!UsuariosService.constructor().existeUsuario(data.comprador)) {
+            throw new ErrorNotFound(404, "ERROR: No se encontro el comprador.");
+        }
+
+        if(!UsuariosService.constructor().existeUsuario(data.vendedor)) {
+            throw new ErrorNotFound(404, "ERROR: No se encontro el vendedor.");
+        }
+
+        for(const item of data.items) {
+            if (!ProductosService.constructor().existeProducto(item.producto)) {
+                throw new ErrorNotFound(404, "ERROR: No se encontro el producto con id " + item.id );
+            }
+        }
     }
 }
 

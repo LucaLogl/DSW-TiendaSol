@@ -54,7 +54,6 @@ const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
 export const pedidoSchema = z.object({
     comprador: z.string().min(1),
     vendedor: z.string().min(1),
-    total: z.number().min(0),
     moneda: MonedasEnum,
     items: listaDeItemsSchema,
     direccionEntrega: direccionEntregaSchema
