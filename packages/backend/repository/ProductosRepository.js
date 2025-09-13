@@ -9,17 +9,20 @@ export class ProductosRepository{
         ProductosRepository.instance = this;
         this.productos = [];
     }
-    agregarProducto(producto){}
-    eliminarProducto(producto){}
+
+    agregarProducto(producto) {
+        this.productos.push(producto);
+    }
+
+    eliminarProducto(id) {
+        const index = this.productos.findIndex(prod => prod.id === id);
+        this.productos.splice(index, 1);
+    }
 
     obtenerPorID(id){
-
-        const producto = this.productos.find((product) => product.id === id);
-        if (!producto) {
-            throw new ErrorNotFound(404, "ERROR: No se encontro el pedido.");
-        }
-        return producto;
+        return this.productos.find((product) => product.id === id);
     }
+
     existeProducto(idProducto) {
         return this.productos.some((producto) => producto.id === idProducto);
     }

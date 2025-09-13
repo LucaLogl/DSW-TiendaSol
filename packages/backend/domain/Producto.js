@@ -32,6 +32,8 @@ export class Producto {
             throw error;
         }
     }
+    // TODO funcion de prod disponible
+
     aumentarStock(cantidad) {
         this.stock += cantidad;
         this.fechaModificacion = new Date(Date.now());

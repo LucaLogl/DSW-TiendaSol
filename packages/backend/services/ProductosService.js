@@ -1,6 +1,7 @@
 import {ProductosRepository} from "../repository/ProductosRepository";
 
 export class ProductosService{
+
     constructor() {
         if (ProductosService.instance) {
             return ProductosService.instance;
@@ -11,5 +12,9 @@ export class ProductosService{
 
     existeProducto(idProducto) {
         return ProductosRepository.constructor().existeProducto(idProducto);
+    }
+
+    obtenerPorID(idProducto) {
+        return ProductosRepository.constructor().obtenerPorID(idProducto);
     }
 }

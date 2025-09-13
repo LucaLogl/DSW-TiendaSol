@@ -1,5 +1,5 @@
 
-export const EstadoPedido = Object.freeze({
+export const TipoUsuario = Object.freeze({
     ADMIN: "ADMIN",
     VENDEDOR: "VENDEDOR",
     COMPRADOR: "COMPRADOR"

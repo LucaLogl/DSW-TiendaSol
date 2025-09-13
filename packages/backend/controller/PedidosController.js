@@ -2,22 +2,13 @@
 import {PedidosService} from "../services/PedidosService";
 import {UsuariosService} from "../services/UsuariosService";
 import {Validator} from "../validation/Validator";
+import {NotificacionService} from "../services/NotificacionService";
 import {Mapper} from "/Mapper.js";
 import {ErrorNotFound} from "../validation/errores/ErrorNotFound";
 import {ErrorNotPermitted} from "../validation/errores/ErrorNotPermitted";
 import {Moneda} from "../domain/Moneda";
-import {pedidoSchema} from "/Mapper.js";
-import {cambioEstadoPedidoSchema} from "/Mapper.js";
-
-
-/*
-
-    - CAMBIAR EN TODAS LAS FUNCIONALIDADES PARA QUE USEN ESE VALIDATOR
-    - CAMBIAR QUE TODAS LAS CLASES SINGLETON, no lo sean porque no es necesario.
-    - REVISAR LAS FUNCIONALIDADES QUE HICIERON LOS CHICOS, QUE TOD0 ESTE ACORDE, REVISAR LOS FLUJOS.
-    - HACER TESTS
-
-    */
+import {cambioEstadoPedidoSchema} from "/Schemas.js";
+import {pedidoSchema} from "/Schemas.js";
 
 export class PedidosController{
 
@@ -33,7 +24,7 @@ export class PedidosController{
             const body = req.body;
             const data = Mapper.constructor().schemaOf(body, pedidoSchema);
 
-            Validator.constructor().checkBodyCrearPedido(res, data);
+            Validator.constructor().checkBodyCrearPedido(data);
 
             const pedido = PedidosService.constructor().crearPedido(data);
             res.status(201).json(pedido);
@@ -46,8 +37,11 @@ export class PedidosController{
     obtenerPorID(req, res) {
         try {
             const idPedido = req.params.id;
+            const idUsuario = req.params.usuario; // CAMBIAR CUANDO MANEJEMOS SESIONES
 
-            const pedido = PedidosService.constructor().obtenerPorID(idPedido);
+            Validator.constructor().checkBodyBuscarPedido(idPedido, idUsuario);
+
+            const pedido = PedidosService.constructor().obtenerPedidoPorID(idPedido);
             res.status(200).json(pedido);
 
         } catch (error) {
@@ -59,7 +53,7 @@ export class PedidosController{
         try {
             const idUsuario = req.params.id;
 
-            Validator.constructor().checkIdUsuario(res, idUsuario);
+            Validator.constructor().checkObtenerPedidosUsuario(idUsuario);
 
             const pedidosUsuario = PedidosService.constructor().obtenerPedidosDeUsuario(idUsuario);
 
@@ -71,7 +65,6 @@ export class PedidosController{
     }
 
     cambiarEstadoPedido(req, res) {
-
         try{
             const body = req.body;
             const idPedido = req.params.idPedido;
@@ -81,9 +74,13 @@ export class PedidosController{
             Validator.constructor().checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado);
 
             const pedido = PedidosService.constructor().actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo);
+
+            NotificacionService.constructor().notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
+
             res.status(200).json(pedido);
 
         } catch (error) {
+
             res.status(error.status).json({message: error.message});
         }
     }

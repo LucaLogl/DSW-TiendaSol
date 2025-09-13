@@ -21,13 +21,15 @@ export class NotificacionRepository {
             if (index !== -1) {
                 notificaciones.splice(index, 1);
             }else {
-                throw new Error(`Notificacion ${notificacionId}`);
+                throw new Error(`Notificacion ${notificacionId}`); // el error menos claro ? TODO
             }
         }
 
     }
 
-    borrarAntiguas() {}
+    borrarAntiguas() {
+        // TODO --
+    }
 
 }
 

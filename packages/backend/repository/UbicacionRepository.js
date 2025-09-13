@@ -11,5 +11,7 @@ export class UbicacionRepository {
         this.provincias = [];
         this.paises = [];
     }
-    obtenerUbicacion(latitud, longitud) {}
+    obtenerUbicacion(latitud, longitud) {
+        // TODO
+    }
 }

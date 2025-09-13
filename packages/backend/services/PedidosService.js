@@ -4,7 +4,7 @@ import {UsuariosRepository} from "../repository/UsuariosRepository";
 import {DireccionEntrega} from "../domain/pedido/DireccionEntrega";
 import {ProductosRepository} from "../repository/ProductosRepository";
 import {PedidosRepository} from "../repository/PedidosRepository";
-import {UbicacionFactory} from "./UbicacionFactory";
+import {UbicacionService} from "./UbicacionService";
 import {ItemPedido} from "../domain/pedido/ItemPedido";
 import {Notificacion} from "../domain/Notificacion";
 import {NotificacionService} from "./NotificacionService";
@@ -22,86 +22,100 @@ export class PedidosService {
         }
         PedidosService.instance = this;
         this.proximoID = 1;
+
+        this.pedidosRepository = new PedidosRepository();
+        this.productosService = new ProductosService();
+        this.ubicacionService = new UbicacionService();
+        this.estadoPedidosService = new EstadoPedidosService();
+        this.usuariosService = new UsuariosService();
     }
+
+    // ---------------------- Principales
 
     crearPedido(body) {
+        const comprador = this.obtenerUsuario(body.comprador);
+        const vendedor = this.obtenerUsuario(body.vendedor);
+        const itemsPedido = this.crearItems(body.items);
+        const direccionEntrega = this.crearDireccionEntrega(body.direccionEntrega);
 
-        const comprador = UsuariosRepository.constructor().obtenerPorID(body.comprador);
-
-        const vendedor = UsuariosRepository.constructor().obtenerPorID(body.vendedor);
-        // mapear items a objetos de dominio
-
-        const itemsPedido = body.items.map(item => {
-            const producto = ProductosRepository.constructor().obtenerPorID(item);
-            return new ItemPedido(producto, item.cantidad, item.precioUnitario);
+        const nuevoPedido = this.instanciarPedido({
+            comprador: comprador,
+            vendedor: vendedor,
+            items: itemsPedido,
+            total: body.total,
+            moneda: body.moneda,
+            direccionEntrega: direccionEntrega
         });
 
-        //Obtener la instancia de Ubicacion
-        const ubicacion = UbicacionFactory.constructor().obtenerUbicacion(
-            body.direccionEntrega.ubicacion.coordenadas.lat,
-            body.direccionEntrega.ubicacion.coordenadas.lon);
-
-        //Obtener la instancia de DireccionEntrega
-        const direccionEntrega = new DireccionEntrega(
-            body.direccionEntrega.calle,
-            body.direccionEntrega.altura,
-            body.direccionEntrega.piso,
-            body.direccionEntrega.departamento,
-            body.direccionEntrega.codigoPostal,
-            ubicacion
-        );
-
-        const nuevoPedido = new Pedido(
-            this.proximoID++,
-            comprador,
-            vendedor,
-            itemsPedido,
-            body.total,
-            body.moneda,
-            direccionEntrega
-        );
-        // calcular total si no viene seteado
-        if (!nuevoPedido.total || nuevoPedido.total === 0) {
-            nuevoPedido.total = nuevoPedido.calcularTotal();
-        }
-
-        nuevoPedido.actualizarStock();
-        return PedidosRepository.constructor().agregarPedido(nuevoPedido)
-            //.then(pedido => pedido)
-            ;
+        return this.pedidosRepository.agregarPedido(nuevoPedido);
     }
 
-    obtenerPorID(id) {
-        return  PedidosRepository.constructor().obtenerPorID(id)
-            //.then(pedido => pedido)
-            ;
+    obtenerPedidoPorID(id) {
+        return this.pedidosRepository.obtenerPorID(id);
     }
 
     actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo) {
-        try {
-            const pedido = this.obtenerPorID(idPedido);
-            const usuario = UsuariosService.constructor().obtenerPor(idUsuario);
+        const pedido = this.obtenerPorID(idPedido);
+        const usuario = this.obtenerUsuario(idUsuario);
 
-            pedido.estado = EstadoPedidosService.constructor().obtenerEstadoPedido(nuevoEstado);
+        pedido.estado = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
 
-            const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
-            pedido.historialEstados.push(cambio);
+        const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
+        pedido.historialEstados.push(cambio);
 
-            NotificacionService.constructor().notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
-
-            return pedido;
-
-        } catch (error) {
-            throw error;
-        }
-
+        return pedido;
     }
 
     obtenerPedidosDeUsuario(idUsuario) {
-        if(!UsuariosService.constructor().existeUsuario(idUsuario)) {
-            return null;
-        }
         return PedidosRepository.constructor().obtenerDe(idUsuario);
+    }
+
+    // ---------------------- Auxiliares
+
+    obtenerUsuario(id) {
+        return this.usuariosService.obtenerPor(id);
+    }
+
+    crearItems(items) {
+        return items.map(({ idProducto, cantidad, precioUnitario }) => {
+            const producto = this.productosService.obtenerPorID(idProducto);
+            return new ItemPedido(producto, cantidad, precioUnitario);
+        });
+    }
+
+    crearDireccionEntrega(direccion) {
+        const ubicacion = this.ubicacionService.obtenerUbicacion(
+            direccion.ubicacion.coordenadas.lat,
+            direccion.ubicacion.coordenadas.lon
+        );
+        return new DireccionEntrega(
+            direccion.calle,
+            direccion.altura,
+            direccion.piso,
+            direccion.departamento,
+            direccion.codigoPostal,
+            ubicacion
+        );
+    }
+
+    instanciarPedido({ comprador, vendedor, items, total, moneda, direccionEntrega }) {
+        const pedido = new Pedido(
+            this.proximoID++,
+            comprador,
+            vendedor,
+            items,
+            total,
+            moneda,
+            direccionEntrega
+        );
+
+        if (!pedido.total || pedido.total === 0) {
+            pedido.total = pedido.calcularTotal();
+        }
+
+        pedido.actualizarStock(); // pasarlo al constructor ?
+
+        return pedido;
     }
 
     existePedido(idPedido) {
@@ -112,7 +126,11 @@ export class PedidosService {
         const pedido = this.obtenerPorID(idPedido);
 
         return EstadoPedidosService.constructor().puedePasarAEstado(pedido.estado, nuevoEstado);
-        // pedido.puedePasarAEstado(nuevoEstado);
+    }
+
+    esPedidoDe(idPedido, idUsuario) {
+        const pedido = this.obtenerPedidoPorID(idPedido);
+        return pedido.vendedor.id === idUsuario || pedido.comprador.id === idUsuario;
     }
 }
 

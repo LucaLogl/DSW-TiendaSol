@@ -16,6 +16,11 @@ export class NotificacionFactory {
     }
 
     crearSegunPedido(pedido) {
+        // TODO
+        /*
+        * Cada vez que se realice un pedido, es necesario enviarle una notificación al Vendedor, donde se le indique quién
+        * realizó el pedido, qué productos incluye, el total del mismo y dirección de entrega.
+        * */
     }
 }
 

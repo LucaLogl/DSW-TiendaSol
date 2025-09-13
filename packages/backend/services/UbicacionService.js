@@ -9,10 +9,8 @@ export class UbicacionService {
         UbicacionService.instance = this;
     }
 
-    crearUbicacion(lat, long) {
-    }
-
     obtenerUbicacion(lat, long) {
+        // TODO
     }
 }
 
