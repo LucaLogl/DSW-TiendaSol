@@ -26,13 +26,9 @@ export class Producto {
             this.stock -= cantidad;
             this.fechaModificacion = new Date(Date.now());
         }else {
-            const error = new Error('No hay stock suficiente en el producto ');
-            error.producto = this.nombre;
-            error.productoId = this.id;
-            throw error;
+
         }
     }
-    // TODO funcion de prod disponible
 
     aumentarStock(cantidad) {
         this.stock += cantidad;

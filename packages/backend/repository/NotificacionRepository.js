@@ -4,19 +4,19 @@ export class NotificacionRepository {
         if (NotificacionRepository.instance) {
             return NotificacionRepository.instance;
         }
-        this.notificaciones = new Map();
+        this.notificacionesPorUsuario = new Map();
         NotificacionRepository.instance = this;
     }
 
     agregarNotificacion(usuario, notificacion) {
-        if (!this.notificaciones.has(usuario)) {
-            this.notificaciones.set(usuario, []);
+        if (!this.notificacionesPorUsuario.has(usuario)) {
+            this.notificacionesPorUsuario.set(usuario, []);
         }
-        this.notificaciones.get(usuario).push(notificacion);
+        this.notificacionesPorUsuario.get(usuario).push(notificacion);
     }
 
     eliminarNotificacion(notificacionId) {
-        for (let [usuario, notificaciones] of this.notificaciones) {
+        for (let [usuario, notificaciones] of this.notificacionesPorUsuario) {
             const index = notificaciones.findIndex(n => n.id === notificacionId);
             if (index !== -1) {
                 notificaciones.splice(index, 1);

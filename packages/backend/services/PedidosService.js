@@ -1,18 +1,13 @@
 
-import {Pedido} from "../domain/pedido/Pedido";
-import {UsuariosRepository} from "../repository/UsuariosRepository";
-import {DireccionEntrega} from "../domain/pedido/DireccionEntrega";
-import {ProductosRepository} from "../repository/ProductosRepository";
-import {PedidosRepository} from "../repository/PedidosRepository";
-import {UbicacionService} from "./UbicacionService";
-import {ItemPedido} from "../domain/pedido/ItemPedido";
-import {Notificacion} from "../domain/Notificacion";
-import {NotificacionService} from "./NotificacionService";
-import {EstadoPedidosService} from "./EstadoPedidosService";
-import {CambioEstadoPedido} from "../domain/pedido/CambioEstadoPedido";
-
-const {ProductosRepository} = require("../repository/ProductosRepository");
+import {Pedido} from "../domain/pedido/Pedido.js";
+import {DireccionEntrega} from "../domain/pedido/DireccionEntrega.js";
+import {PedidosRepository} from "../repository/PedidosRepository.js";
+import {UbicacionService} from "./UbicacionService.js";
+import {ItemPedido} from "../domain/pedido/ItemPedido.js";
+import {EstadoPedidosService} from "./EstadoPedidosService.js";
+import {CambioEstadoPedido} from "../domain/pedido/CambioEstadoPedido.js";
 import {UsuariosService} from "./UsuariosService.js";
+import {ProductosService} from "./ProductosService.js";
 
 export class PedidosService {
 
@@ -36,6 +31,11 @@ export class PedidosService {
         const comprador = this.obtenerUsuario(body.comprador);
         const vendedor = this.obtenerUsuario(body.vendedor);
         const itemsPedido = this.crearItems(body.items);
+
+        if(!this.validarStock(itemsPedido)){
+            throw new Error("No hay stock suficiente para uno o más productos del pedido.");
+        }
+
         const direccionEntrega = this.crearDireccionEntrega(body.direccionEntrega);
 
         const nuevoPedido = this.instanciarPedido({
@@ -55,19 +55,19 @@ export class PedidosService {
     }
 
     actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo) {
-        const pedido = this.obtenerPorID(idPedido);
+        const pedido = this.obtenerPedidoPorID(idPedido);
         const usuario = this.obtenerUsuario(idUsuario);
 
         pedido.estado = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
 
         const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
-        pedido.historialEstados.push(cambio);
+        pedido.agregarCambioEstado(cambio);
 
         return pedido;
     }
 
     obtenerPedidosDeUsuario(idUsuario) {
-        return PedidosRepository.constructor().obtenerDe(idUsuario);
+        return this.pedidosRepository.obtenerDe(idUsuario);
     }
 
     // ---------------------- Auxiliares
@@ -119,18 +119,22 @@ export class PedidosService {
     }
 
     existePedido(idPedido) {
-        return PedidosRepository.constructor().existePedido(idPedido);
+        return this.pedidosRepository.existePedido(idPedido);
     }
 
     puedePasarAEstado(idPedido, nuevoEstado) {
-        const pedido = this.obtenerPorID(idPedido);
+        const pedido = this.obtenerPedidoPorID(idPedido);
 
-        return EstadoPedidosService.constructor().puedePasarAEstado(pedido.estado, nuevoEstado);
+        return this.estadoPedidosService.puedePasarAEstado(pedido.estado, nuevoEstado);
     }
 
     esPedidoDe(idPedido, idUsuario) {
         const pedido = this.obtenerPedidoPorID(idPedido);
         return pedido.vendedor.id === idUsuario || pedido.comprador.id === idUsuario;
+    }
+
+    validarStock(items){
+        return items.every(item => item.tieneStockDisponible());
     }
 }
 

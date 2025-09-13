@@ -5,4 +5,8 @@ export class Provincia {
         this.provincia = provincia;
         this.pais = pais;
     }
+
+    obtenerPais() {
+        // TODO
+    }
 }

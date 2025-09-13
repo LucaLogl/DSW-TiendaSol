@@ -1,14 +1,10 @@
 
-import {PedidosService} from "../services/PedidosService";
-import {UsuariosService} from "../services/UsuariosService";
-import {Validator} from "../validation/Validator";
-import {NotificacionService} from "../services/NotificacionService";
-import {Mapper} from "/Mapper.js";
-import {ErrorNotFound} from "../validation/errores/ErrorNotFound";
-import {ErrorNotPermitted} from "../validation/errores/ErrorNotPermitted";
-import {Moneda} from "../domain/Moneda";
-import {cambioEstadoPedidoSchema} from "/Schemas.js";
-import {pedidoSchema} from "/Schemas.js";
+import {PedidosService} from "../services/PedidosService.js";
+import {Validator} from "../validation/Validator.js";
+import {NotificacionService} from "../services/NotificacionService.js";
+import {Mapper} from "./Mapper.js";
+import {cambioEstadoPedidoSchema} from "./Schemas.js";
+import {pedidoSchema} from "./Schemas.js";
 
 export class PedidosController{
 
@@ -17,72 +13,87 @@ export class PedidosController{
             return PedidosController.instance;
         }
         PedidosController.instance = this;
+        this.mapper = new Mapper();
+        this.validator = new Validator();
+        this.pedidosService = new PedidosService();
+        this.notificacionService = new NotificacionService();
     }
 
-    crearPedido(req, res) {
-        try{
+    crearPedido = (req, res, next) => {
+
+        try {
             const body = req.body;
-            const data = Mapper.constructor().schemaOf(body, pedidoSchema);
+            const data = this.mapper.schemaOf(body, pedidoSchema);
 
-            Validator.constructor().checkBodyCrearPedido(data);
+            this.validator.checkBodyCrearPedido(data);
 
-            const pedido = PedidosService.constructor().crearPedido(data);
+            const pedido = this.pedidosService.crearPedido(data);
+
+            this.notificacionService.notificarUsuarioCreacionPedido(pedido);
+
             res.status(201).json(pedido);
-
-        } catch (error) {
-            res.status(error.status).json({ message: error.message });
         }
+        catch (error) {
+            next(error);
+        }
+
     }
 
-    obtenerPorID(req, res) {
+    obtenerPorID = (req, res, next) => {
+
         try {
             const idPedido = req.params.id;
             const idUsuario = req.params.usuario; // CAMBIAR CUANDO MANEJEMOS SESIONES
 
-            Validator.constructor().checkBodyBuscarPedido(idPedido, idUsuario);
+            this.validator.checkBodyBuscarPedido(idPedido, idUsuario);
 
-            const pedido = PedidosService.constructor().obtenerPedidoPorID(idPedido);
+            const pedido = this.pedidosService.obtenerPedidoPorID(idPedido);
             res.status(200).json(pedido);
 
-        } catch (error) {
-            res.status(error.status).json({ message: error.message });
+        }
+        catch (error){
+            next(error);
         }
     }
 
-    getPedidosDeUsuario(req, res) {
-        try {
+    getPedidosDeUsuario=(req, res, next) => {
+
+        try{
             const idUsuario = req.params.id;
 
-            Validator.constructor().checkObtenerPedidosUsuario(idUsuario);
+            this.validator.checkObtenerPedidosUsuario(idUsuario);
 
-            const pedidosUsuario = PedidosService.constructor().obtenerPedidosDeUsuario(idUsuario);
+            const pedidosUsuario = this.pedidosService.obtenerPedidosDeUsuario(idUsuario);
 
             res.status(200).json(pedidosUsuario);
-
         } catch (error) {
-            res.status(error.status).json({ message: error.message });
+            next(error);
         }
+
     }
 
-    cambiarEstadoPedido(req, res) {
-        try{
+    cambiarEstadoPedido = (req, res, next) => {
+
+        try {
             const body = req.body;
+
             const idPedido = req.params.idPedido;
 
-            const {idUsuario, nuevoEstado, motivo} = Mapper.constructor().schemaOf(body, cambioEstadoPedidoSchema);
+            const {idUsuario, nuevoEstado, motivo} = this.mapper.schemaOf(body, cambioEstadoPedidoSchema);
 
-            Validator.constructor().checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado);
+            this.validator.checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado);
 
-            const pedido = PedidosService.constructor().actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo);
+            const pedido = this.pedidosService.actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo);
 
-            NotificacionService.constructor().notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
+            this.notificacionService.notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
 
             res.status(200).json(pedido);
 
-        } catch (error) {
-
-            res.status(error.status).json({message: error.message});
         }
+        catch (error) {
+            next(error);
+        }
+
     }
 }
 

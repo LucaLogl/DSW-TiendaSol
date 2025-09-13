@@ -1,7 +1,7 @@
-import {PedidosService} from "../services/PedidosService";
-import {ErrorNotFound} from "../validation/errores/ErrorNotFound";
-import {UsuariosService} from "../services/UsuariosService";
-import {ErrorSchema} from "../validation/errores/ErrorSchema";
+import {PedidosService} from "../services/PedidosService.js";
+import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
+import {UsuariosService} from "../services/UsuariosService.js";
+import {ErrorSchema} from "../validation/errores/ErrorSchema.js";
 
 
 export class Mapper {

@@ -1,4 +1,4 @@
-import {ProductosRepository} from "../repository/ProductosRepository";
+import {ProductosRepository} from "../repository/ProductosRepository.js";
 
 export class ProductosService{
 
@@ -8,13 +8,14 @@ export class ProductosService{
         }
         this.nextId = 1;
         ProductosService.instance = this;
+        this.productosRepository = new ProductosRepository();
     }
 
     existeProducto(idProducto) {
-        return ProductosRepository.constructor().existeProducto(idProducto);
+        return this.productosRepository.existeProducto(idProducto);
     }
 
     obtenerPorID(idProducto) {
-        return ProductosRepository.constructor().obtenerPorID(idProducto);
+        return this.productosRepository.obtenerPorID(idProducto);
     }
 }

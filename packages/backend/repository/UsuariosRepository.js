@@ -26,9 +26,5 @@ export class UsuariosRepository {
     existeUsuario(idUsuario) {
         return this.usuarios.some(usuario => usuario.id === idUsuario);
     }
-
-    validarRol(idUsuario, rolBuscado) {
-        return this.usuarios.find((usuario) => usuario.id === idUsuario && usuario.tipo === rolBuscado);
-    }
 }
 

@@ -1,7 +1,7 @@
-import {ItemPedido} from "./ItemPedido";
-import {EstadoPedido} from "./EstadoPedido";
-import {PedidosService} from "../../services/PedidosService";
-import {EstadoPedidosService} from "../../services/EstadoPedidosService";
+import {ItemPedido} from "./ItemPedido.js";
+import {EstadoPedido} from "./EstadoPedido.js";
+import {PedidosService} from "../../services/PedidosService.js";
+import {EstadoPedidosService} from "../../services/EstadoPedidosService.js";
 
 export class Pedido {
 
@@ -29,6 +29,10 @@ export class Pedido {
         this.items.forEach(item => {
             item.actualizarStock();
         });
+    }
+
+    agregarCambioEstado(cambio) {
+        this.historialEstados.push(cambio);
     }
 
     actualizarEstado(nuevoEstado, quien, motivo) {

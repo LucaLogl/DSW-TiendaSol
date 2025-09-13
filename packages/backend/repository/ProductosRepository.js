@@ -1,4 +1,4 @@
-import {ErrorNotFound} from "../validation/errores/ErrorNotFound";
+import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
 
 export class ProductosRepository{
 

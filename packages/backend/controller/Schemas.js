@@ -23,7 +23,7 @@ const direccionEntregaSchema = z.object({
     calle: z.string().min(1),
     altura: z.number(),
     codigoPostal: z.string().min(1),
-    coordenas: coordenadasSchema
+    coordenadas: coordenadasSchema
 }).loose();
 
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);

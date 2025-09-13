@@ -1,12 +1,6 @@
-import {UsuariosRepository} from "../repository/UsuariosRepository";
-import {id} from "zod/v4/locales";
-
-import {UsuariosRepository} from "../repository/UsuariosRepository";
-import {ProductosRepository} from "../repository/ProductosRepository";
-import {Usuario} from "../domain/usuario/Usuario";
-import {email} from "zod";
-
-
+import {UsuariosRepository} from "../repository/UsuariosRepository.js";
+import {ProductosRepository} from "../repository/ProductosRepository.js";
+import {Usuario} from "../domain/usuario/Usuario.js";
 
 export class UsuariosService {
 
@@ -17,6 +11,7 @@ export class UsuariosService {
         this.permisosXUsuario = new Map();
         UsuariosService.instance = this;
         this.proximoId = 0;
+        this.usuariosRepository = new UsuariosRepository;
     }
 
     crearUsuario(body) {
@@ -30,22 +25,23 @@ export class UsuariosService {
     }
 
     obtenerPor(id) {
-        return UsuariosRepository.constructor().obtenerPorID(id);
+        return this.usuariosRepository.obtenerPorID(id);
     }
 
     tienePermiso(estado, idUsuario) {
-        const usuario = UsuariosService.constructor().obtenerPor(idUsuario);
+        const usuario = this.obtenerPor(idUsuario);
         const permisos = this.permisosXUsuario.get(usuario.tipo);
         if (!permisos) return false;
         return permisos.includes(estado);
     }
 
     existeUsuario(idUsuario) {
-        return UsuariosRepository.constructor().existeUsuario(idUsuario);
+        return this.usuariosRepository.existeUsuario(idUsuario);
     }
 
     esTipoUsuario(idUsuario, rol) {
-        return UsuariosRepository.constructor().validarRol(idUsuario, rol);
+        const usuario = this.usuariosRepository.obtenerPorID(idUsuario);
+        return usuario.tipo === rol;
     }
 
 }

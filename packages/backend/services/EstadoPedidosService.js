@@ -1,4 +1,4 @@
-import {EstadoPedido} from "../domain/pedido/EstadoPedido";
+import {EstadoPedido} from "../domain/pedido/EstadoPedido.js";
 
 export class EstadoPedidosService {
 

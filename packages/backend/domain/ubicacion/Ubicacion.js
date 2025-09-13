@@ -5,4 +5,20 @@ export class Ubicacion{
         this.coordenadas = coordenadas;
         this.ciudad = ciudad;
     }
+
+    obtenerCiudad() {
+        return this.ciudad;
+    }
+
+    obtenerCoordenadas() {
+        return this.coordenadas;
+    }
+
+    obtenerProvincia() {
+        // TODO
+    }
+
+    obtenerPais() {
+        // TODO
+    }
 }

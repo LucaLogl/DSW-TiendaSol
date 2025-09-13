@@ -1,4 +1,4 @@
-const {ProductosRepository} = require("../repository/ProductosRepository");
+import {ProductosRepository} from "../repository/ProductosRepository.js";
 
 export class UbicacionFactory {
 

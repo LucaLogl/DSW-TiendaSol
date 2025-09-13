@@ -14,4 +14,12 @@ export class UbicacionRepository {
     obtenerUbicacion(latitud, longitud) {
         // TODO
     }
+
+    agregarUbicacion(ubicacion) {
+        // TODO
+    }
+
+    eliminarUbicacion(id) {
+        // TODO
+    }
 }

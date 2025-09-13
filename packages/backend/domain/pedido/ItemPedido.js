@@ -15,4 +15,8 @@ export class ItemPedido {
     this.producto.reducirStock(this.cantidad);
     }
 
+    tieneStockDisponible() {
+        return this.producto.estaDisponible(this.cantidad);
+    }
+
 }

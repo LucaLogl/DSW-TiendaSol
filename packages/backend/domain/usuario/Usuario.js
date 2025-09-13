@@ -9,6 +9,4 @@ export class Usuario {
         this.fechaAlta = new Date(Date.now());
     }
 
-
-
 }

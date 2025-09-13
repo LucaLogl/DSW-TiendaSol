@@ -1,4 +1,4 @@
-const {ProductosRepository} = require("../repository/ProductosRepository");
+import {ProductosRepository} from "../repository/ProductosRepository.js";
 
 export class UbicacionService {
 
@@ -10,6 +10,10 @@ export class UbicacionService {
     }
 
     obtenerUbicacion(lat, long) {
+        // TODO
+    }
+
+    crearUbicacion(lat, long) {
         // TODO
     }
 }

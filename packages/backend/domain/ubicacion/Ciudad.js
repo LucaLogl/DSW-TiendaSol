@@ -5,4 +5,12 @@ export class Ciudad {
         this.ciudad = ciudad;
         this.provincia = provincia;
     }
+
+    obtenerProvincia() {
+        // TODO
+    }
+
+    obtenerPais() {
+        // TODO
+    }
 }

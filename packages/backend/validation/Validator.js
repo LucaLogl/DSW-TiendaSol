@@ -2,9 +2,9 @@ import { ErrorNotFound } from "./errores/ErrorNotFound.js";
 import { ErrorNotPermitted } from "./errores/ErrorNotPermitted.js";
 import { PedidosService } from "../services/PedidosService.js";
 import { UsuariosService } from "../services/UsuariosService.js";
+import {ProductosService} from "../services/ProductosService.js";
+import {TipoUsuario} from "../domain/usuario/TipoUsuario.js";
 import * as z from "zod";
-import {ProductosService} from "../services/ProductosService";
-import {TipoUsuario} from "../domain/usuario/TipoUsuario.js"
 
 export class Validator {
 
@@ -13,6 +13,9 @@ export class Validator {
             return Validator.instance;
         }
         Validator.instance = this;
+        this.usuariosService = new UsuariosService();
+        this.pedidosService = new PedidosService();
+        this.productosService = new ProductosService();
     }
 
     checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado) {
@@ -21,11 +24,11 @@ export class Validator {
         this.validarUsuario(idUsuario);
         this.esPedidoDe(idPedido, idUsuario);
 
-        if(!UsuariosService.constructor().tienePermiso(nuevoEstado, idUsuario)) {
+        if(!this.usuariosService.tienePermiso(nuevoEstado, idUsuario)) {
             throw new ErrorNotPermitted("WARNING: Usuario no tiene permiso para setear el estado ${nuevoEstado} en el pedido.");
         }
 
-        if(!PedidosService.constructor().puedePasarAEstado(idPedido, nuevoEstado)) {
+        if(!this.pedidosService.puedePasarAEstado(idPedido, nuevoEstado)) {
             throw new ErrorNotPermitted("WARNING: Pedido no puede pasar al estado ${nuevoEstado}.");
         }
 
@@ -40,16 +43,13 @@ export class Validator {
             this.validarProducto(item);
         }
 
-        // validar stock antes de crear el pedido. Sino puede llevar a inconsistencias, por ej, si hay stock del primer prod y no del segundo, vos redujiste el del primero pero después lanzas uyn error y no creas el pedido. Eso va a hacer que reduzcas el stock de un producto que al final no vendiste.
-        // moneda exista
-        // chequear direccion
-    }
+        }
 
     checkObtenerPedidosUsuario(idUsuario) {
 
         this.validarUsuario(idUsuario);
 
-        if(!UsuariosService.constructor().esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR)) {
+        if(!this.usuariosService.esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR)) {
             throw new ErrorNotPermitted("ERROR: No tiene permiso para consultar el historial de pedidos.")
         }
     }
@@ -62,26 +62,26 @@ export class Validator {
     }
 
     esPedidoDe(idPedido, idUsuario) {
-        if(!PedidosService.constructor().esPedidoDe(idPedido, idUsuario)) {
+        if(!this.pedidosService.esPedidoDe(idPedido, idUsuario)) {
             throw new ErrorNotPermitted("ERROR: No tiene permiso para consultar este pedido.");
         }
     }
 
     validarUsuario(data){
-        if(!UsuariosService.constructor().existeUsuario(data)) {
+        if(!this.usuariosService.existeUsuario(data)) {
             throw new ErrorNotFound(`ERROR: No se encontró el usuario.`);
         }
     }
 
     validarProducto(item){
-        if (!ProductosService.constructor().existeProducto(item.producto)) {
-            throw new ErrorNotFound("ERROR: No se encontró el item con id " + item.id );
+        if (!this.productosService.existeProducto(item.producto)) {
+            throw new ErrorNotFound("ERROR: No se encontró el producto con id " + item.producto );
         }
     }
 
     validarPedido(idPedido) {
 
-        if(!PedidosService.constructor().existePedido(idPedido)) {
+        if(!this.pedidosService.existePedido(idPedido)) {
             throw new ErrorNotFound("ERROR: No se encontro el pedido.");
         }
     }
