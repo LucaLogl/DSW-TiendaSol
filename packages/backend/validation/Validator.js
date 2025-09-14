@@ -25,11 +25,11 @@ export class Validator {
         this.esPedidoDe(idPedido, idUsuario);
 
         if(!this.usuariosService.tienePermiso(nuevoEstado, idUsuario)) {
-            throw new ErrorNotPermitted("WARNING: Usuario no tiene permiso para setear el estado ${nuevoEstado} en el pedido.");
+            throw new ErrorNotPermitted(`WARNING: Usuario no tiene permiso para setear el estado ${nuevoEstado} en el pedido.`);
         }
 
         if(!this.pedidosService.puedePasarAEstado(idPedido, nuevoEstado)) {
-            throw new ErrorNotPermitted("WARNING: Pedido no puede pasar al estado ${nuevoEstado}.");
+            throw new ErrorNotPermitted(`WARNING: Pedido no puede pasar al estado ${nuevoEstado}.`);
         }
 
     }
@@ -80,7 +80,6 @@ export class Validator {
     }
 
     validarPedido(idPedido) {
-
         if(!this.pedidosService.existePedido(idPedido)) {
             throw new ErrorNotFound("ERROR: No se encontro el pedido.");
         }

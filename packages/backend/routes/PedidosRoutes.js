@@ -1,10 +1,9 @@
 import {PedidosController} from "../controller/PedidosController.js";
 import express from "express";
 
-const path = "/pedidos";
 
 export default function pedidosRoutes(){
-
+    const path = "/pedidos";
     const router = express.Router();
 
     const controller = new PedidosController();
@@ -13,7 +12,7 @@ export default function pedidosRoutes(){
     router.post(path, controller.crearPedido)
 
     //Obtener un pedido por ID
-    router.get(path+"/:id", controller.obtenerPorID)
+    router.get(path+"/:id/:idUsuario", controller.obtenerPorID)
 
     // Obtener pedidos de un usuario
     router.get(path+"/:id", controller.getPedidosDeUsuario)

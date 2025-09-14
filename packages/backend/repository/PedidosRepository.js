@@ -10,7 +10,7 @@ export class PedidosRepository {
     }
 
     agregarPedido(nuevoPedido) {
-        this.pedidos.push(nuevoPedido);
+        return this.pedidos.push(nuevoPedido);
     }
 
     eliminarPedido(id) {
@@ -31,6 +31,7 @@ export class PedidosRepository {
     }
 
     existePedido(idPedido) {
+
         return this.pedidos.some(pedido => pedido.id === idPedido);
     }
 

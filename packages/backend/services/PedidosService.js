@@ -47,7 +47,9 @@ export class PedidosService {
             direccionEntrega: direccionEntrega
         });
 
-        return this.pedidosRepository.agregarPedido(nuevoPedido);
+        this.pedidosRepository.agregarPedido(nuevoPedido);
+
+        return nuevoPedido;
     }
 
     obtenerPedidoPorID(id) {
@@ -77,24 +79,28 @@ export class PedidosService {
     }
 
     crearItems(items) {
-        return items.map(({ idProducto, cantidad, precioUnitario }) => {
-            const producto = this.productosService.obtenerPorID(idProducto);
-            return new ItemPedido(producto, cantidad, precioUnitario);
+
+        return items.map(({ producto, cantidad, precioUnitario }) => {
+            const productoI = this.productosService.obtenerPorID(producto);
+            return new ItemPedido(productoI, cantidad, precioUnitario);
         });
     }
 
     crearDireccionEntrega(direccion) {
-        const ubicacion = this.ubicacionService.obtenerUbicacion(
+
+        /*
+            const ubicacion = this.ubicacionService.obtenerUbicacion(
             direccion.ubicacion.coordenadas.lat,
             direccion.ubicacion.coordenadas.lon
-        );
+        );*/
         return new DireccionEntrega(
             direccion.calle,
             direccion.altura,
             direccion.piso,
             direccion.departamento,
             direccion.codigoPostal,
-            ubicacion
+            null
+           // ubicacion
         );
     }
 
@@ -112,9 +118,7 @@ export class PedidosService {
         if (!pedido.total || pedido.total === 0) {
             pedido.total = pedido.calcularTotal();
         }
-
         pedido.actualizarStock(); // pasarlo al constructor ?
-
         return pedido;
     }
 

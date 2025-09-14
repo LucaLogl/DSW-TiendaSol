@@ -16,6 +16,7 @@ export class ItemPedido {
     }
 
     tieneStockDisponible() {
+
         return this.producto.estaDisponible(this.cantidad);
     }
 

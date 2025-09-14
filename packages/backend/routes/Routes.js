@@ -1,6 +1,6 @@
 import pedidosRoutes from "./PedidosRoutes.js";
 
 const routes=[
-    pedidosRoutes
+    pedidosRoutes()
 ]
 export default routes;

@@ -10,12 +10,13 @@ export class NotificacionService {
         }
         NotificacionService.instance = this;
         this.notificacionRepository = new NotificacionRepository();
+        this.notificacionFactory = new NotificacionFactory();
     }
 
     notificarUsuarioPorCambioEstado(pedido, nuevoEstado) {
 
-        const notiComprador = NotificacionFactory.constructor().crearSegunEstadoPedido(pedido, pedido.comprador, nuevoEstado);
-        const notiVendedor = NotificacionFactory.constructor().crearSegunEstadoPedido(pedido, pedido.vendedor, nuevoEstado);
+        const notiComprador = this.notificacionFactory.crearSegunEstadoPedido(pedido, pedido.comprador, nuevoEstado);
+        const notiVendedor = this.notificacionFactory.crearSegunEstadoPedido(pedido, pedido.vendedor, nuevoEstado);
 
         this.notificacionRepository.agregarNotificacion(notiComprador);
         this.notificacionRepository.agregarNotificacion(notiVendedor);
@@ -23,7 +24,7 @@ export class NotificacionService {
 
     notificarUsuarioCreacionPedido(pedido) {
 
-        const notiVendedor = NotificacionFactory.constructor().crearSegunPedido(pedido);
+        const notiVendedor = this.notificacionFactory.crearSegunPedido(pedido);
 
         this.notificacionRepository.agregarNotificacion(notiVendedor);
     }

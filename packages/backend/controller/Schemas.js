@@ -4,7 +4,7 @@ export const cambioEstadoPedidoSchema = z.object({
     idUsuario: z.string(),
     nuevoEstado: z.enum(["PENDIENTE","CONFIRMADO", "EN_PREPARACION","CANCELADO","ENVIADO","ENTREGADO"]),
     motivo: z.string(),
-});
+}).loose();
 
 export const itemSchema = z.object({
     producto: z.string().min(1),

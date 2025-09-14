@@ -6,6 +6,7 @@ import {EstadoPedidosService} from "../../services/EstadoPedidosService.js";
 export class Pedido {
 
     constructor(id, comprador, vendedor, items,total, moneda, direccionEntrega) {
+        this.estadoPedidoService = new EstadoPedidosService() // TODO: REVISAR!!!
         this.id = id;
         this.comprador = comprador;
         this.vendedor = vendedor;
@@ -13,7 +14,7 @@ export class Pedido {
         this.total = total;
         this.moneda = moneda;
         this.direccionEntrega = direccionEntrega;
-        this.estado = EstadoPedidosService.constructor().obtenerEstadoPedido("PENDIENTE");
+        this.estado = this.estadoPedidoService.obtenerEstadoPedido("PENDIENTE");
         this.fechaCreacion = new Date(Date.now());
         this.historialEstados = [];
     }
