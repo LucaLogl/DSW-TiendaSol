@@ -1,13 +1,10 @@
 
-import {Pedido} from "../domain/pedido/Pedido.js";
-import {DireccionEntrega} from "../domain/pedido/DireccionEntrega.js";
-import {PedidosRepository} from "../repository/PedidosRepository.js";
-import {UbicacionService} from "./UbicacionService.js";
-import {ItemPedido} from "../domain/pedido/ItemPedido.js";
+import {PedidosRepository} from "../../repository/PedidosRepository.js";
 import {EstadoPedidosService} from "./EstadoPedidosService.js";
-import {CambioEstadoPedido} from "../domain/pedido/CambioEstadoPedido.js";
+import {CambioEstadoPedido} from "../../domain/pedido/CambioEstadoPedido.js";
 import {UsuariosService} from "./UsuariosService.js";
-import {ProductosService} from "./ProductosService.js";
+import {ErrorConflict} from "../../validation/errores/ErrorConflict.js";
+import {PedidosFactory} from "../factories/PedidosFactory.js";
 
 export class PedidosService {
 
@@ -16,13 +13,11 @@ export class PedidosService {
             return PedidosService.instance;
         }
         PedidosService.instance = this;
-        this.proximoID = 1;
 
         this.pedidosRepository = new PedidosRepository();
-        this.productosService = new ProductosService();
-        this.ubicacionService = new UbicacionService();
         this.estadoPedidosService = new EstadoPedidosService();
         this.usuariosService = new UsuariosService();
+        this.pedidosFactory = new PedidosFactory();
     }
 
     // ---------------------- Principales
@@ -30,15 +25,15 @@ export class PedidosService {
     crearPedido(body) {
         const comprador = this.obtenerUsuario(body.comprador);
         const vendedor = this.obtenerUsuario(body.vendedor);
-        const itemsPedido = this.crearItems(body.items);
+        const itemsPedido = this.pedidosFactory.crearItems(body.items);
 
         if(!this.validarStock(itemsPedido)){
-            throw new Error("No hay stock suficiente para uno o más productos del pedido.");
+            throw new ErrorConflict("No hay stock suficiente para uno o más productos del pedido.");
         }
 
-        const direccionEntrega = this.crearDireccionEntrega(body.direccionEntrega);
+        const direccionEntrega = this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega);
 
-        const nuevoPedido = this.instanciarPedido({
+        const nuevoPedido = this.pedidosFactory.instanciarPedido({
             comprador: comprador,
             vendedor: vendedor,
             items: itemsPedido,
@@ -60,10 +55,10 @@ export class PedidosService {
         const pedido = this.obtenerPedidoPorID(idPedido);
         const usuario = this.obtenerUsuario(idUsuario);
 
-        pedido.estado = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
+        const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
 
         const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
-        pedido.agregarCambioEstado(cambio);
+        pedido.actualizarEstado(estadoNuevo, cambio);
 
         return pedido;
     }
@@ -76,50 +71,6 @@ export class PedidosService {
 
     obtenerUsuario(id) {
         return this.usuariosService.obtenerPor(id);
-    }
-
-    crearItems(items) {
-
-        return items.map(({ producto, cantidad, precioUnitario }) => {
-            const productoI = this.productosService.obtenerPorID(producto);
-            return new ItemPedido(productoI, cantidad, precioUnitario);
-        });
-    }
-
-    crearDireccionEntrega(direccion) {
-
-        /*
-            const ubicacion = this.ubicacionService.obtenerUbicacion(
-            direccion.ubicacion.coordenadas.lat,
-            direccion.ubicacion.coordenadas.lon
-        );*/
-        return new DireccionEntrega(
-            direccion.calle,
-            direccion.altura,
-            direccion.piso,
-            direccion.departamento,
-            direccion.codigoPostal,
-            null
-           // ubicacion
-        );
-    }
-
-    instanciarPedido({ comprador, vendedor, items, total, moneda, direccionEntrega }) {
-        const pedido = new Pedido(
-            this.proximoID++,
-            comprador,
-            vendedor,
-            items,
-            total,
-            moneda,
-            direccionEntrega
-        );
-
-        if (!pedido.total || pedido.total === 0) {
-            pedido.total = pedido.calcularTotal();
-        }
-        pedido.actualizarStock(); // pasarlo al constructor ?
-        return pedido;
     }
 
     existePedido(idPedido) {

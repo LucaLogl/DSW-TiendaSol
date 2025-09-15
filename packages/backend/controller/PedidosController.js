@@ -1,7 +1,7 @@
 
-import {PedidosService} from "../services/PedidosService.js";
+import {PedidosService} from "../services/services/PedidosService.js";
 import {Validator} from "../validation/Validator.js";
-import {NotificacionService} from "../services/NotificacionService.js";
+import {NotificacionService} from "../services/services/NotificacionService.js";
 import {Mapper} from "./Mapper.js";
 import {cambioEstadoPedidoSchema} from "./Schemas.js";
 import {pedidoSchema} from "./Schemas.js";

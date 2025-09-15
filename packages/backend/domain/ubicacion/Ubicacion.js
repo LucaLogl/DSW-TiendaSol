@@ -4,6 +4,7 @@ export class Ubicacion{
     constructor(coordenadas, ciudad) {
         this.coordenadas = coordenadas;
         this.ciudad = ciudad;
+        this.id = ciudad.id;
     }
 
     obtenerCiudad() {
@@ -15,10 +16,10 @@ export class Ubicacion{
     }
 
     obtenerProvincia() {
-        // TODO
+        return this.ciudad.provincia;
     }
 
     obtenerPais() {
-        // TODO
+        return this.obtenerProvincia().pais;
     }
 }

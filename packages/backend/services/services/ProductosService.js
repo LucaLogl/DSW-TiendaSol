@@ -1,4 +1,4 @@
-import {ProductosRepository} from "../repository/ProductosRepository.js";
+import {ProductosRepository} from "../../repository/ProductosRepository.js";
 
 export class ProductosService{
 

@@ -1,12 +1,11 @@
 import {ItemPedido} from "./ItemPedido.js";
-import {EstadoPedido} from "./EstadoPedido.js";
-import {PedidosService} from "../../services/PedidosService.js";
-import {EstadoPedidosService} from "../../services/EstadoPedidosService.js";
+import {EstadoPedido} from "./estadoPedido/EstadoPedido.js";
+import {PedidosService} from "../../services/services/PedidosService.js";
+import {EstadoPedidosService} from "../../services/services/EstadoPedidosService.js";
 
 export class Pedido {
 
-    constructor(id, comprador, vendedor, items,total, moneda, direccionEntrega) {
-        this.estadoPedidoService = new EstadoPedidosService() // TODO: REVISAR!!!
+    constructor(id, comprador, vendedor, items,total, moneda, direccionEntrega, estado) {
         this.id = id;
         this.comprador = comprador;
         this.vendedor = vendedor;
@@ -14,7 +13,7 @@ export class Pedido {
         this.total = total;
         this.moneda = moneda;
         this.direccionEntrega = direccionEntrega;
-        this.estado = this.estadoPedidoService.obtenerEstadoPedido("PENDIENTE");
+        this.estado = estado;
         this.fechaCreacion = new Date(Date.now());
         this.historialEstados = [];
     }
@@ -32,14 +31,10 @@ export class Pedido {
         });
     }
 
-    agregarCambioEstado(cambio) {
-        this.historialEstados.push(cambio);
-    }
-
-    actualizarEstado(nuevoEstado, quien, motivo) {
-
-        const estadoAnterior = this.estado;
+    actualizarEstado(nuevoEstado, cambio) {
         this.estado = nuevoEstado;
-        this.historialEstados.push(estadoAnterior);
+        this.historialEstados.push(cambio);
+        this.estado.accion(this);
     }
+
 }

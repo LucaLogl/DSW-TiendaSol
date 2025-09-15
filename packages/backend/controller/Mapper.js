@@ -1,6 +1,6 @@
-import {PedidosService} from "../services/PedidosService.js";
+import {PedidosService} from "../services/services/PedidosService.js";
 import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
-import {UsuariosService} from "../services/UsuariosService.js";
+import {UsuariosService} from "../services/services/UsuariosService.js";
 import {ErrorSchema} from "../validation/errores/ErrorSchema.js";
 
 

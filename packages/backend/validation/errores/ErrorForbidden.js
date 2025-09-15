@@ -1,5 +1,5 @@
 
-export class ErrorNotPermitted extends Error {
+export class ErrorForbidden extends Error {
 
     constructor(message) {
         super(message);

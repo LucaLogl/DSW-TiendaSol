@@ -12,14 +12,17 @@ export class UbicacionRepository {
         this.paises = [];
     }
     obtenerUbicacion(latitud, longitud) {
-        // TODO
+        return this.ubicaciones.find(u => u.latitud === latitud && u.longitud === longitud);
     }
 
     agregarUbicacion(ubicacion) {
-        // TODO
+        this.ciudades.push(ubicacion.ciudad);
+        this.provincias.push(ubicacion.obtenerProvincia());
+        this.paises.push(ubicacion.obtenerPais());
+        this.ubicaciones.push(ubicacion);
     }
 
     eliminarUbicacion(id) {
-        // TODO
+        this.ubicaciones = this.ubicaciones.filter(u => u.id !== id);
     }
 }

@@ -1,10 +1,11 @@
 import { ErrorNotFound } from "./errores/ErrorNotFound.js";
-import { ErrorNotPermitted } from "./errores/ErrorNotPermitted.js";
-import { PedidosService } from "../services/PedidosService.js";
-import { UsuariosService } from "../services/UsuariosService.js";
-import {ProductosService} from "../services/ProductosService.js";
+import { ErrorForbidden } from "./errores/ErrorForbidden.js";
+import { PedidosService } from "../services/services/PedidosService.js";
+import { UsuariosService } from "../services/services/UsuariosService.js";
+import {ProductosService} from "../services/services/ProductosService.js";
 import {TipoUsuario} from "../domain/usuario/TipoUsuario.js";
 import * as z from "zod";
+import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js";
 
 export class Validator {
 
@@ -16,6 +17,7 @@ export class Validator {
         this.usuariosService = new UsuariosService();
         this.pedidosService = new PedidosService();
         this.productosService = new ProductosService();
+        this.estadoPedidosService = new EstadoPedidosService();
     }
 
     checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado) {
@@ -24,12 +26,14 @@ export class Validator {
         this.validarUsuario(idUsuario);
         this.esPedidoDe(idPedido, idUsuario);
 
-        if(!this.usuariosService.tienePermiso(nuevoEstado, idUsuario)) {
-            throw new ErrorNotPermitted(`WARNING: Usuario no tiene permiso para setear el estado ${nuevoEstado} en el pedido.`);
+        const usuario = this.conseguirUsuario(idUsuario);
+
+        if(!this.estadoPedidosService.tienePermiso(usuario.tipo, nuevoEstado)) {
+            throw new ErrorForbidden(`WARNING: Usuario no tiene permiso para setear el estado ${nuevoEstado} en el pedido.`);
         }
 
         if(!this.pedidosService.puedePasarAEstado(idPedido, nuevoEstado)) {
-            throw new ErrorNotPermitted(`WARNING: Pedido no puede pasar al estado ${nuevoEstado}.`);
+            throw new ErrorForbidden(`WARNING: Pedido no puede pasar al estado ${nuevoEstado}.`);
         }
 
     }
@@ -42,15 +46,14 @@ export class Validator {
         for(const item of data.items) {
             this.validarProducto(item);
         }
-
-        }
+    }
 
     checkObtenerPedidosUsuario(idUsuario) {
 
         this.validarUsuario(idUsuario);
 
         if(!this.usuariosService.esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR)) {
-            throw new ErrorNotPermitted("ERROR: No tiene permiso para consultar el historial de pedidos.")
+            throw new ErrorForbidden("ERROR: No tiene permiso para consultar el historial de pedidos.")
         }
     }
 
@@ -61,9 +64,13 @@ export class Validator {
 
     }
 
+    conseguirUsuario(idUsuario) {
+        return this.usuariosService.obtenerPor(idUsuario);
+    }
+
     esPedidoDe(idPedido, idUsuario) {
         if(!this.pedidosService.esPedidoDe(idPedido, idUsuario)) {
-            throw new ErrorNotPermitted("ERROR: No tiene permiso para consultar este pedido.");
+            throw new ErrorForbidden("ERROR: No tiene permiso para consultar este pedido.");
         }
     }
 

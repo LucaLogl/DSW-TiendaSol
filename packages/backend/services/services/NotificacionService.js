@@ -1,6 +1,6 @@
-import {NotificacionFactory} from "./NotificacionFactory.js";
-import {NotificacionRepository} from "../repository/NotificacionRepository.js";
-import {ProductosRepository} from "../repository/ProductosRepository.js";
+import {NotificacionFactory} from "../factories/NotificacionFactory.js";
+import {NotificacionRepository} from "../../repository/NotificacionRepository.js";
+import {ProductosRepository} from "../../repository/ProductosRepository.js";
 
 export class NotificacionService {
 

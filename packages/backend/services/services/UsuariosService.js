@@ -1,6 +1,6 @@
-import {UsuariosRepository} from "../repository/UsuariosRepository.js";
-import {ProductosRepository} from "../repository/ProductosRepository.js";
-import {Usuario} from "../domain/usuario/Usuario.js";
+import {UsuariosRepository} from "../../repository/UsuariosRepository.js";
+import {ProductosRepository} from "../../repository/ProductosRepository.js";
+import {Usuario} from "../../domain/usuario/Usuario.js";
 
 export class UsuariosService {
 
@@ -8,7 +8,6 @@ export class UsuariosService {
         if (UsuariosService.instance) {
             return UsuariosService.instance;
         }
-        this.permisosXUsuario = new Map();
         UsuariosService.instance = this;
         this.proximoId = 0;
         this.usuariosRepository = new UsuariosRepository;
@@ -27,14 +26,6 @@ export class UsuariosService {
     obtenerPor(id) {
         return this.usuariosRepository.obtenerPorID(id);
     }
-
-    /*tienePermiso(estado, idUsuario) {
-        const usuario = this.obtenerPor(idUsuario);
-        const permisos = this.permisosXUsuario.get(usuario.tipo);
-        if (!permisos) return false;
-        return permisos.includes(estado);
-    }*/
-    tienePermiso(estado, idUsuario){return true;}
 
     existeUsuario(idUsuario) {
         return this.usuariosRepository.existeUsuario(idUsuario);

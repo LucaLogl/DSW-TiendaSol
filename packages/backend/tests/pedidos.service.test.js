@@ -1,18 +1,31 @@
-import {PedidosService} from "../services/PedidosService.js";
+import {PedidosService} from "../services/services/PedidosService.js";
 import {Usuario} from "../domain/usuario/Usuario";
 import {UsuariosRepository} from "../repository/UsuariosRepository.js";
 import {ProductosRepository} from "../repository/ProductosRepository.js";
 import {Producto} from "../domain/Producto.js";
-import {ProductosService} from "../services/ProductosService.js";
+import {ProductosService} from "../services/services/ProductosService.js";
 import {NotificacionRepository} from "../repository/NotificacionRepository.js";
+import {PedidosRepository} from "../repository/PedidosRepository.js";
+import {Pedido} from "../domain/pedido/Pedido.js";
+import {EstadoPedido} from "../domain/pedido/estadoPedido/EstadoPedido.js";
+import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js";
+import {DireccionEntrega} from "../domain/pedido/DireccionEntrega.js";
+import {Coordenadas} from "../domain/ubicacion/Coordenadas.js";
+import {ItemPedido} from "../domain/pedido/ItemPedido.js";
 
 describe('Pedidos Service Tests', () => {
 
     let pedidosService;
     let productosService;
+
     beforeEach(() => {
+
         pedidosService = new PedidosService();
         productosService = new ProductosService();
+        const repoUsuarios = new UsuariosRepository()
+        const repoProductos = new ProductosRepository();
+        const repoPedidos = new PedidosRepository();
+        const estadoPedidosService= new EstadoPedidosService();
 
         const vendedor= new Usuario("1", "Juan", "juan@gmail.com", "010101010", "VENDEDOR");
         const comprador = new Usuario(
@@ -23,25 +36,49 @@ describe('Pedidos Service Tests', () => {
             "COMPRADOR"
         );
 
+        repoUsuarios.agregarUsuario(vendedor);
+        repoUsuarios.agregarUsuario(comprador);
 
-        const repoUsuarios = new UsuariosRepository()
-        repoUsuarios.agregarUsuario(vendedor); repoUsuarios.agregarUsuario(comprador);
-        const repoProductos = new ProductosRepository()
-        // Example usage
+
         const productoEjemplo = new Producto(
-            "1", // id
-            "1", // vendedor
-            'Producto de ejemplo', // nombre
-            'Título del producto', // titulo
-            'Descripción detallada del producto', // descripcion
-            ['categoria1', 'categoria2'], // categorias
-            1000, // precio
-            'PESOS_ARG', // moneda
-            50, // stock
-            ['imagen1.jpg', 'imagen2.jpg'], // imagenes
-            'archivo.pdf' // archivo
+            "1",
+            "1",
+            'Producto de ejemplo',
+            'Título del producto',
+            'Descripción detallada del producto',
+            ['categoria1', 'categoria2'],
+            1000,
+            'PESOS_ARG',
+            50,
+            ['imagen1.jpg', 'imagen2.jpg'],
+            'archivo.pdf'
         );
+
         repoProductos.agregarProducto(productoEjemplo);
+        const itemEjemplo1=new ItemPedido(productoEjemplo,1,500);
+        const itemEjemplo2 = new ItemPedido(productoEjemplo,2,150);
+        const direccionEjemplo2 = new DireccionEntrega("street",123,1,"A","1000", null);
+        const estadoEjemplo3 = estadoPedidosService.obtenerEstadoPedido("PENDIENTE");
+
+        const pedido1 = new Pedido (3,"2","1",
+            [itemEjemplo1],500,"DOLAR_USA", direccionEjemplo2,estadoEjemplo3);
+
+        const pedido2 = new Pedido (
+            4,
+            "2",
+            "1",
+            [itemEjemplo2],
+            300,
+            "EUR",
+            new DireccionEntrega("Third Blvd",
+                789,
+                "3000", new Coordenadas(-36.7890,-60.1234)
+            ),
+            estadoPedidosService.obtenerEstadoPedido("PENDIENTE")
+        );
+
+        repoPedidos.agregarPedido(pedido1);
+        repoPedidos.agregarPedido(pedido2);
 
     });
 
@@ -79,7 +116,6 @@ describe('Pedidos Service Tests', () => {
             expect(pedido.total).toBe(400);
             expect(pedido.direccionEntrega).toBeTruthy();
             expect(pedido.id).toBe(1);
-            console.log(pedido.items[0].producto);
         });
 
         it('Debería crearse un nuevo pedido con un id autoincrementado', () => {
@@ -124,11 +160,11 @@ describe('Pedidos Service Tests', () => {
     describe('Obtener pedido por ID', () => {
 
         it('Debería recibir el pedido si existe', () => {
-            const pedido = pedidosService.obtenerPedidoPorID(1);
-            expect(pedido).not.toBeNull();
-            console.log(pedido);
+            const pedido = pedidosService.obtenerPedidoPorID(3);
 
-            expect(pedido.items.length).toEqual(1);
+            expect(pedido).not.toBeNull();
+
+            expect(pedido.items.length).toBe(1);
         })
 
     })
@@ -137,20 +173,36 @@ describe('Pedidos Service Tests', () => {
 
         it('Confirmar pedido', () => {
 
-            pedidosService.actualizarEstado(2, "CANCELADO")
-            const pedido = pedidosService.obtenerPedidoPorID(2);
-            expect(pedido.estado.estadoPedido).toBe("CANCELADO");
+            pedidosService.actualizarEstado(3, "CONFIRMADO", "1", null);
+            const pedido = pedidosService.obtenerPedidoPorID(3);
+            expect(pedido.estado.estadoPedido).toBe("CONFIRMADO");
             expect(pedido.historialEstados.length).toBe(1);
 
         })
 
+        it('Estado pedido en preparación', () => {
+
+            pedidosService.actualizarEstado(3, "EN_PREPARACION", "1", null);
+            const pedido = pedidosService.obtenerPedidoPorID(3);
+            expect(pedido.estado.estadoPedido).toBe("EN_PREPARACION");
+            expect(pedido.historialEstados.length).toBe(2);
+
+        })
+
+        it('Estado pedido enviado', () => {
+
+            pedidosService.actualizarEstado(3, "ENVIADO", "1", null);
+            const pedido = pedidosService.obtenerPedidoPorID(3);
+            expect(pedido.estado.estadoPedido).toBe("ENVIADO");
+            expect(pedido.historialEstados.length).toBe(3);
+        })
+
         it('Cancelar pedido', () => {
 
-            pedidosService.actualizarEstado(1, "CANCELADO")
-            const pedido = pedidosService.obtenerPedidoPorID(1);
+            pedidosService.actualizarEstado(4, "CANCELADO", "2", "Quiero cancelar mi pedido porque no me gusta.");
+            const pedido = pedidosService.obtenerPedidoPorID(4);
             expect(pedido.estado.estadoPedido).toBe("CANCELADO");
             expect(pedido.historialEstados.length).toBe(1);
-
 
         })
     })
