@@ -26,8 +26,8 @@ export class UbicacionFactory {
             .then((r) => r.json())
             .then((data) => {
                 const pais = new Pais(data.countryName);
-                const provincia = new Provincia(data.principalSubdivision);
-                const ciudad = new Ciudad(data.city);
+                const provincia = new Provincia(data.principalSubdivision, pais);
+                const ciudad = new Ciudad(data.city, provincia);
                 const coordenadas = new Coordenadas(lat, long);
 
                 return new Ubicacion(coordenadas, ciudad);
