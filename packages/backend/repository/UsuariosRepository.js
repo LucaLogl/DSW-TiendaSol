@@ -9,7 +9,7 @@ export class UsuariosRepository {
     }
 
     agregarUsuario(usuario) {
-        this.usuarios.push(usuario);
+        return this.usuarios.push(usuario);
     }
 
     eliminarUsuario(id) {

@@ -64,6 +64,15 @@ export class Validator {
 
     }
 
+    checkBodyCrearProducto(data) {
+        this.validarUsuario(data.vendedor);
+        //this.validarExistenciaProducto(data.nombre/data.titulo);
+
+        if(!this.usuariosService.esTipoUsuario(data.vendedor, TipoUsuario.VENDEDOR)) {
+            throw new ErrorForbidden("ERROR: No tiene permiso para crear un producto.");
+        }
+    }
+
     conseguirUsuario(idUsuario) {
         return this.usuariosService.obtenerPor(idUsuario);
     }

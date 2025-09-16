@@ -10,7 +10,7 @@ import {ProductosRepository} from "./repository/ProductosRepository.js";
 import pedidosRoutes from "./routes/PedidosRoutes.js";
 
 // Load the appropriate .env file based on NODE_ENV
-const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.env.dev';
+const envFile = process.env.NODE_ENV === 'production' ? 'packages/backend/.env.production' : 'packages/backend/.env.dev';
 dotenv.config({ path: envFile });
 
 console.log(`Environment: ${process.env.NODE_ENV}`);

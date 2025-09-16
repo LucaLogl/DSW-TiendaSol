@@ -14,13 +14,15 @@ export class UsuariosService {
     }
 
     crearUsuario(body) {
-        return new Usuario(
+        const nuevoUser = new Usuario(
            this.proximoId++,
            body.nombre,
            body.email,
            body.telefono,
            body.tipo
         )
+        this.usuariosRepository.agregarUsuario(nuevoUser);
+        return nuevoUser;
     }
 
     obtenerPor(id) {

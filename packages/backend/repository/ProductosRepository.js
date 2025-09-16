@@ -11,7 +11,7 @@ export class ProductosRepository{
     }
 
     agregarProducto(producto) {
-        this.productos.push(producto);
+        return this.productos.push(producto);
     }
 
     eliminarProducto(id) {
