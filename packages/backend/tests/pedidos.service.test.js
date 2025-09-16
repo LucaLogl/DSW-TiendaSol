@@ -27,12 +27,12 @@ describe('Pedidos Service Tests', () => {
         const repoPedidos = new PedidosRepository();
         const estadoPedidosService= new EstadoPedidosService();
 
-        const vendedor= new Usuario("1", "Juan", "juan@gmail.com", "010101010", "VENDEDOR");
+        const vendedor= new Usuario("1", "Juan", "juan@gmail.com", 9991212, "VENDEDOR");
         const comprador = new Usuario(
             "2",
             "Ana Compradora",
             "ana@compras.com",
-            "9988776655",
+            9988776655,
             "COMPRADOR"
         );
 

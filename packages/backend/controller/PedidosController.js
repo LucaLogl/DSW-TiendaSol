@@ -43,7 +43,7 @@ export class PedidosController{
 
         try {
             const idPedido = Number(req.params.id);
-            const idUsuario = req.params.idUsuario; // CAMBIAR CUANDO MANEJEMOS SESIONES
+            const idUsuario = Number(req.params.idUsuario); // CAMBIAR CUANDO MANEJEMOS SESIONES
             this.validator.checkBodyBuscarPedido(idPedido, idUsuario);
 
             const pedido = this.pedidosService.obtenerPedidoPorID(idPedido);
@@ -59,7 +59,7 @@ export class PedidosController{
     getPedidosDeUsuario=(req, res, next) => {
 
         try{
-            const idUsuario = req.params.id;
+            const idUsuario = Number(req.params.id);
 
             this.validator.checkObtenerPedidosUsuario(idUsuario);
 

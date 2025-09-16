@@ -14,8 +14,9 @@ export class ProductosController{
         try {
             const body = req.body;
             const data = this.mapper.schemaOf(body, productoSchema);
+            const idVendedor = Number(data.vendedor);
 
-            this.validator.checkBodyCrearProducto(data);
+            this.validator.checkBodyCrearProducto(idVendedor);
 
             const producto = this.productosService.crearProducto(data);
 

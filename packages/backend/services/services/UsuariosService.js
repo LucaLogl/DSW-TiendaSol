@@ -9,7 +9,7 @@ export class UsuariosService {
             return UsuariosService.instance;
         }
         UsuariosService.instance = this;
-        this.proximoId = 0;
+        this.proximoId = 1;
         this.usuariosRepository = new UsuariosRepository;
     }
 
