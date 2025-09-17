@@ -13,6 +13,7 @@ export default function pedidosRoutes(){
 
     //Obtener un pedido por ID
     router.get(path+"/:id/:idUsuario", controller.obtenerPorID)
+    //router.get("/:id", controller.obtenerPorID)
 
     // Obtener pedidos de un usuario
     router.get(path+"/:id", controller.getPedidosDeUsuario)
