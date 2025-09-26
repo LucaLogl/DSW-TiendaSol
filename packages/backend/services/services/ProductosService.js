@@ -3,16 +3,18 @@ import {ProductosRepository} from "../../repository/ProductosRepository.js";
 export class ProductosService{
 
     constructor() {
-        if (ProductosService.instance) {
-            return ProductosService.instance;
-        }
+
         this.nextId = 1;
-        ProductosService.instance = this;
-        this.productosRepository = new ProductosRepository();
+        this.productosRepository = ProductosRepository.instance();
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     existeProducto(idProducto) {
-        return this.productosRepository.existeProducto(idProducto);
+        return this.productosRepository.existe(idProducto);
     }
 
     obtenerPorID(idProducto) {

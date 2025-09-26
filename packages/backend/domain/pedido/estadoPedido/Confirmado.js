@@ -6,7 +6,6 @@ export class Confirmado extends EstadoPedido {
         super();
         this.estadoPedido = "CONFIRMADO";
         this.sgtesEstadosPosibles = ["EN_PREPARACION", "CANCELADO"];
-        this.usuariosPermitidos = ["VENDEDOR"];
     }
 
     accion(pedido) {}

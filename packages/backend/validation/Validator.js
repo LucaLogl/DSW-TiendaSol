@@ -10,27 +10,22 @@ import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js
 export class Validator {
 
     constructor() {
-        if (Validator.instance) {
-            return Validator.instance;
-        }
-        Validator.instance = this;
-        this.usuariosService = new UsuariosService();
-        this.pedidosService = new PedidosService();
-        this.productosService = new ProductosService();
-        this.estadoPedidosService = new EstadoPedidosService();
+
+        this.usuariosService = UsuariosService.instance();
+        this.pedidosService = PedidosService.instance();
+        this.productosService = ProductosService.instance();
+    }
+
+    static instance() {
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado) {
 
         this.validarPedido(idPedido);
         this.validarUsuario(idUsuario);
-        this.esPedidoDe(idPedido, idUsuario);
 
-        const usuario = this.conseguirUsuario(idUsuario);
-
-        if(!this.estadoPedidosService.tienePermiso(usuario.tipo, nuevoEstado)) {
-            throw new ErrorForbidden(`WARNING: Usuario no tiene permiso para setear el estado ${nuevoEstado} en el pedido.`);
-        }
 
         if(!this.pedidosService.puedePasarAEstado(idPedido, nuevoEstado)) {
             throw new ErrorForbidden(`WARNING: Pedido no puede pasar al estado ${nuevoEstado}.`);
@@ -59,8 +54,6 @@ export class Validator {
 
     checkBodyBuscarPedido(idPedido, idUsuario) {
         this.validarPedido(idPedido, idUsuario);
-        this.validarUsuario(idUsuario);
-        this.esPedidoDe(idPedido, idUsuario);
 
     }
 
@@ -68,11 +61,7 @@ export class Validator {
         return this.usuariosService.obtenerPor(idUsuario);
     }
 
-    esPedidoDe(idPedido, idUsuario) {
-        if(!this.pedidosService.esPedidoDe(idPedido, idUsuario)) {
-            throw new ErrorForbidden("ERROR: No tiene permiso para consultar este pedido.");
-        }
-    }
+
 
     validarUsuario(data){
         if(!this.usuariosService.existeUsuario(data)) {

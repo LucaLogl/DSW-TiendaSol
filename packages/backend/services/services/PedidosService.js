@@ -9,15 +9,16 @@ import {PedidosFactory} from "../factories/PedidosFactory.js";
 export class PedidosService {
 
     constructor() {
-        if (PedidosService.instance) {
-            return PedidosService.instance;
-        }
-        PedidosService.instance = this;
 
-        this.pedidosRepository = new PedidosRepository();
-        this.estadoPedidosService = new EstadoPedidosService();
-        this.usuariosService = new UsuariosService();
-        this.pedidosFactory = new PedidosFactory();
+        this.pedidosRepository = PedidosRepository.instance();
+        this.estadoPedidosService = EstadoPedidosService.instance();
+        this.usuariosService = UsuariosService.instance();
+        this.pedidosFactory = PedidosFactory.instance();
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     // ---------------------- Principales
@@ -27,9 +28,8 @@ export class PedidosService {
         const vendedor = this.obtenerUsuario(body.vendedor);
         const itemsPedido = this.pedidosFactory.crearItems(body.items);
 
-        if(!this.validarStock(itemsPedido)){
-            throw new ErrorConflict("No hay stock suficiente para uno o más productos del pedido.");
-        }
+
+        this.validarItems(itemsPedido);
 
         const direccionEntrega = this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega);
 
@@ -42,7 +42,7 @@ export class PedidosService {
             direccionEntrega: direccionEntrega
         });
 
-        this.pedidosRepository.agregarPedido(nuevoPedido);
+        this.pedidosRepository.agregar(nuevoPedido);
 
         return nuevoPedido;
     }
@@ -74,7 +74,7 @@ export class PedidosService {
     }
 
     existePedido(idPedido) {
-        return this.pedidosRepository.existePedido(idPedido);
+        return this.pedidosRepository.existe(idPedido);
     }
 
     puedePasarAEstado(idPedido, nuevoEstado) {
@@ -88,8 +88,27 @@ export class PedidosService {
         return pedido.vendedor.id === idUsuario || pedido.comprador.id === idUsuario;
     }
 
-    validarStock(items){
+    validarItems(items) {
+        if (!this.validarStock(items)) {
+            throw new ErrorConflict("No hay stock suficiente para uno o más productos del pedido.");
+        }
+
+        if (!this.validarMismoVendedor(items)) {
+            throw new ErrorConflict("Todos los ítems del pedido deben pertenecer al mismo vendedor.");
+        }
+
+    }
+
+    validarStock(items) {
         return items.every(item => item.tieneStockDisponible());
     }
+
+    validarMismoVendedor(items) {
+        const vendedorId = items[0].producto.vendedor.id;
+        return items.every(item => item.producto.vendedor.id === vendedorId);
+    }
+
+
+
 }
 

@@ -6,7 +6,6 @@ export class EnPreparacion extends EstadoPedido {
         super();
         this.estadoPedido = "EN_PREPARACION";
         this.sgtesEstadosPosibles = ["ENVIADO", "CANCELADO"];
-        this.usuariosPermitidos = ["VENDEDOR"];
     }
 
     accion(pedido) {}

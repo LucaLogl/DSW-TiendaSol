@@ -3,11 +3,12 @@ import {Notificacion} from "../../domain/Notificacion.js";
 export class NotificacionFactory {
 
     constructor() {
-        if (NotificacionFactory.instance) {
-            return NotificacionFactory.instance;
-        }
-        NotificacionFactory.instance = this;
         this.contadorID = 0;
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     crearSegunEstadoPedido(pedido, destinatario, estado) {

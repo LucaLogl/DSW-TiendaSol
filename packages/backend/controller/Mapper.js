@@ -6,11 +6,11 @@ import {ErrorSchema} from "../validation/errores/ErrorSchema.js";
 
 export class Mapper {
 
-    constructor() {
-        if (Mapper.instance) {
-            return Mapper.instance;
-        }
-        Mapper.instance = this;
+    constructor() {}
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     schemaOf(body, schema) {
