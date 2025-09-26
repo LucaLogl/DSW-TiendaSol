@@ -20,6 +20,7 @@ describe('Pedidos Service Tests', () => {
 
     beforeEach(() => {
 
+
         pedidosService = PedidosService.instance();
         productosService = ProductosService.instance();
         const repoUsuarios = UsuariosRepository.instance()
@@ -27,12 +28,13 @@ describe('Pedidos Service Tests', () => {
         const repoPedidos =  PedidosRepository.instance();
         const estadoPedidosService= EstadoPedidosService.instance();
 
-        const vendedor= new Usuario(1, "Juan", "juan@gmail.com", "010101010", "VENDEDOR");
+        const vendedor= new Usuario(1, "Juan", "juan@gmail.com", 010101010, "VENDEDOR");
+
         const comprador = new Usuario(
             2,
             "Ana Compradora",
             "ana@compras.com",
-            "9988776655",
+            9988776655,
             "COMPRADOR"
         );
 

@@ -35,8 +35,8 @@ export class Validator {
 
     checkBodyCrearPedido(data){
 
-        this.validarUsuario(data.comprador);
-        this.validarUsuario(data.vendedor);
+        this.validarUsuario(Number(data.comprador));
+        this.validarUsuario(Number(data.vendedor));
 
         for(const item of data.items) {
             this.validarProducto(item);
@@ -57,6 +57,15 @@ export class Validator {
 
     }
 
+    checkBodyCrearProducto(idVendedor){
+        this.validarUsuario(idVendedor);
+        //this.validarExistenciaProducto(data.nombre/data.titulo);
+
+        if(!this.usuariosService.esTipoUsuario(idVendedor, TipoUsuario.VENDEDOR)) {
+            throw new ErrorForbidden("ERROR: No tiene permiso para crear un producto.");
+        }
+    }
+
     conseguirUsuario(idUsuario) {
         return this.usuariosService.obtenerPor(idUsuario);
     }
@@ -70,7 +79,7 @@ export class Validator {
     }
 
     validarProducto(item){
-        if (!this.productosService.existeProducto(item.producto)) {
+        if (!this.productosService.existeProducto(Number(item.producto))) {
             throw new ErrorNotFound("ERROR: No se encontró el producto con id " + item.producto );
         }
     }

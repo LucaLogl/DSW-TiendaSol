@@ -1,0 +1,19 @@
+import express from "express";
+import {UsuariosController} from "../controller/UsuariosController.js";
+
+export default function usuariosRoutes(){
+    const path = "/usuarios";
+    const router = express.Router();
+
+    const controller = new UsuariosController();
+
+    //Crear un vendedor
+    router.post(path + "/vendedores", controller.crearUsuario)
+    //router.post(path + "/vendedores", (req, res, next) => controller.crearUsuario(req, res, "VENDEDOR", next))
+
+    //Crear un comprador
+    router.post(path + "/compradores", controller.crearUsuario)
+    //router.post(path + "/compradores",  (req, res, next) => controller.crearUsuario(req, res, "COMPRADOR", next))
+
+    return router;
+}

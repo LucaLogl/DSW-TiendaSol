@@ -6,9 +6,11 @@ export class UsuariosRepository extends Repository {
         super();
         this.usuarios = [];
     }
+
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
+
     }
 }
 

@@ -7,9 +7,11 @@ export class ProductosRepository extends Repository {
         super();
         this.productos; // referencia a la colección genérica
     }
+
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
+
     }
 
 }
