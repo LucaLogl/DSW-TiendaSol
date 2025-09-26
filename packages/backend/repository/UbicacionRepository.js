@@ -1,11 +1,10 @@
+import {Repository} from "./Repository.js";
 
-export class UbicacionRepository {
+
+export class UbicacionRepository extends Repository {
 
     constructor() {
-        if (UbicacionRepository.instance) {
-            return UbicacionRepository.instance;
-        }
-        UbicacionRepository.instance = this;
+        super();
         this.ubicaciones = [];
         this.ciudades = [];
         this.provincias = [];

@@ -8,11 +8,12 @@ import {Ciudad} from "../../domain/ubicacion/Ciudad.js";
 export class UbicacionFactory {
 
     constructor() {
-        if (UbicacionFactory.instance) {
-            return UbicacionFactory.instance;
-        }
-        UbicacionFactory.instance = this;
         this.apiURL = new URL('https://api.bigdatacloud.net/data/reverse-geocode-client');
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     crearUbicacion(lat, long) {

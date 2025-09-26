@@ -8,12 +8,13 @@ import {Cancelado} from "../../domain/pedido/estadoPedido/Cancelado.js";
 export class EstadoPedidosService {
 
     constructor() {
-        if (EstadoPedidosService.instance) {
-            return EstadoPedidosService.instance;
-        }
-        EstadoPedidosService.instance = this;
 
         this.estados = [new Pendiente(), new Confirmado(), new EnPreparacion(), new Entregado(), new Enviado(), new Cancelado()];
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     obtenerEstadoPedido(estado) {
@@ -22,11 +23,6 @@ export class EstadoPedidosService {
 
     puedePasarAEstado(estadoAnterior, nuevoEstado) {
         return estadoAnterior.puedeSerSiguiente(nuevoEstado);
-    }
-    
-    tienePermiso(rolUsuario, estado) {
-        const estadoClase = this.obtenerEstadoPedido(estado);
-        return estadoClase.tienePermiso(rolUsuario);
     }
 
 }

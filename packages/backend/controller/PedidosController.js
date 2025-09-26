@@ -5,18 +5,20 @@ import {NotificacionService} from "../services/services/NotificacionService.js";
 import {Mapper} from "./Mapper.js";
 import {cambioEstadoPedidoSchema} from "./Schemas.js";
 import {pedidoSchema} from "./Schemas.js";
+import {PedidoDTO} from "../presentation/PedidoDTO.js";
 
 export class PedidosController{
 
     constructor() {
-        if (PedidosController.instance) {
-            return PedidosController.instance;
-        }
-        PedidosController.instance = this;
-        this.mapper = new Mapper();
-        this.validator = new Validator();
-        this.pedidosService = new PedidosService();
-        this.notificacionService = new NotificacionService();
+        this.mapper = Mapper.instance();
+        this.validator = Validator.instance();
+        this.pedidosService = PedidosService.instance();
+        this.notificacionService = NotificacionService.instance();
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     crearPedido = (req, res, next) => {
@@ -31,7 +33,9 @@ export class PedidosController{
 
             this.notificacionService.notificarUsuarioCreacionPedido(pedido);
 
-            res.status(201).json(pedido);
+            const pedidoDTO = new PedidoDTO(pedido);
+
+            res.status(201).json(pedidoDTO);
         }
         catch (error) {
             next(error);
@@ -43,12 +47,17 @@ export class PedidosController{
 
         try {
             const idPedido = Number(req.params.id);
-            const idUsuario = Number(req.params.idUsuario); // CAMBIAR CUANDO MANEJEMOS SESIONES
-            this.validator.checkBodyBuscarPedido(idPedido, idUsuario);
+            const idUsuario = Number(req.params.idUsuario); 
+
+
+            this.validator.checkBodyBuscarPedido(idPedido);
+
 
             const pedido = this.pedidosService.obtenerPedidoPorID(idPedido);
 
-            res.status(200).json(pedido);
+            const pedidoDTO = new PedidoDTO(pedido);
+
+            res.status(200).json(pedidoDTO);
 
         }
         catch (error){
@@ -66,6 +75,7 @@ export class PedidosController{
             const pedidosUsuario = this.pedidosService.obtenerPedidosDeUsuario(idUsuario);
 
             res.status(200).json(pedidosUsuario);
+
         } catch (error) {
             next(error);
         }

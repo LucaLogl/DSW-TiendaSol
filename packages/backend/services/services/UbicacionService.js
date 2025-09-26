@@ -5,12 +5,14 @@ import {UbicacionRepository} from "../../repository/UbicacionRepository.js";
 export class UbicacionService {
 
     constructor() {
-        if (UbicacionService.instance) {
-            return UbicacionService.instance;
-        }
-        UbicacionService.instance = this;
-        this.ubicacionFactory = new UbicacionFactory();
-        this.ubicacionRepository = new UbicacionRepository();
+
+        this.ubicacionFactory = UbicacionFactory.instance();
+        this.ubicacionRepository = UbicacionRepository.instance();
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     obtenerUbicacion(lat, long) {

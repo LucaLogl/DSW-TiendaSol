@@ -6,7 +6,6 @@ export class Cancelado extends EstadoPedido {
         super();
         this.estadoPedido = "CANCELADO";
         this.sgtesEstadosPosibles = [];
-        this.usuariosPermitidos = ["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"];
     }
 
     accion(pedido) {

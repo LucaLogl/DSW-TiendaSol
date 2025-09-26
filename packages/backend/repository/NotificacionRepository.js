@@ -1,21 +1,24 @@
+import {Repository} from './Repository.js';
 
-export class NotificacionRepository {
+export class NotificacionRepository extends Repository {
+
     constructor() {
-        if (NotificacionRepository.instance) {
-            return NotificacionRepository.instance;
-        }
-        this.notificacionesPorUsuario = new Map();
-        NotificacionRepository.instance = this;
+        super();
+        this.productos = [];
+    }
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
-    agregarNotificacion(usuario, notificacion) {
+    agregar(usuario, notificacion) {
         if (!this.notificacionesPorUsuario.has(usuario)) {
             this.notificacionesPorUsuario.set(usuario, []);
         }
         this.notificacionesPorUsuario.get(usuario).push(notificacion);
     }
 
-    eliminarNotificacion(notificacionId) {
+    eliminar(notificacionId) {
         for (let [usuario, notificaciones] of this.notificacionesPorUsuario) {
             const index = notificaciones.findIndex(n => n.id === notificacionId);
             if (index !== -1) {
@@ -27,9 +30,6 @@ export class NotificacionRepository {
 
     }
 
-    borrarAntiguas() {
-        // TODO --
-    }
 
 }
 

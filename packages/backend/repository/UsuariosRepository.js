@@ -1,30 +1,16 @@
-export class UsuariosRepository {
+import {Repository} from "./Repository.js";
+
+export class UsuariosRepository extends Repository {
 
     constructor() {
-        if (UsuariosRepository.instance) {
-            return UsuariosRepository.instance;
-        }
-        UsuariosRepository.instance = this;
+        super();
         this.usuarios = [];
     }
 
-    agregarUsuario(usuario) {
-        return this.usuarios.push(usuario);
-    }
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
 
-    eliminarUsuario(id) {
-        const index = this.usuarios.findIndex(usuario => usuario.id === id);
-        if (index !== -1) {
-            this.usuarios.splice(index, 1);
-        }
-    }
-
-    obtenerPorID(id) {
-        return this.usuarios.find((usuario) => usuario.id === id);
-    }
-
-    existeUsuario(idUsuario) {
-        return this.usuarios.some(usuario => usuario.id === idUsuario);
     }
 }
 

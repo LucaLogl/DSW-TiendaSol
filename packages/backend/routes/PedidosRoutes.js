@@ -6,14 +6,14 @@ export default function pedidosRoutes(){
     const path = "/pedidos";
     const router = express.Router();
 
-    const controller = new PedidosController();
+    const controller = PedidosController.instance();
 
     //Crear un pedido
     router.post(path, controller.crearPedido)
 
     //Obtener un pedido por ID
-    router.get(path+"/:id/:idUsuario", controller.obtenerPorID)
-    //router.get("/:id", controller.obtenerPorID)
+
+    router.get(path+"/:id", controller.obtenerPorID)
 
     // Obtener pedidos de un usuario
     router.get(path+"/:id", controller.getPedidosDeUsuario)

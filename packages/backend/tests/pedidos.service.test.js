@@ -20,14 +20,16 @@ describe('Pedidos Service Tests', () => {
 
     beforeEach(() => {
 
-        pedidosService = new PedidosService();
-        productosService = new ProductosService();
-        const repoUsuarios = new UsuariosRepository()
-        const repoProductos = new ProductosRepository();
-        const repoPedidos = new PedidosRepository();
-        const estadoPedidosService= new EstadoPedidosService();
 
-        const vendedor= new Usuario(1, "Juan", "juan@gmail.com", 9991212, "VENDEDOR");
+        pedidosService = PedidosService.instance();
+        productosService = ProductosService.instance();
+        const repoUsuarios = UsuariosRepository.instance()
+        const repoProductos = ProductosRepository.instance();
+        const repoPedidos =  PedidosRepository.instance();
+        const estadoPedidosService= EstadoPedidosService.instance();
+
+        const vendedor= new Usuario(1, "Juan", "juan@gmail.com", 010101010, "VENDEDOR");
+
         const comprador = new Usuario(
             2,
             "Ana Compradora",
@@ -36,8 +38,8 @@ describe('Pedidos Service Tests', () => {
             "COMPRADOR"
         );
 
-        repoUsuarios.agregarUsuario(vendedor);
-        repoUsuarios.agregarUsuario(comprador);
+        repoUsuarios.agregar(vendedor);
+        repoUsuarios.agregar(comprador);
 
 
         const productoEjemplo = new Producto(
@@ -54,8 +56,9 @@ describe('Pedidos Service Tests', () => {
             'archivo.pdf'
         );
 
-        repoProductos.agregarProducto(productoEjemplo);
-        const itemEjemplo1=new ItemPedido(productoEjemplo,1,500);
+        repoProductos.agregar(productoEjemplo);
+
+        const itemEjemplo1= new ItemPedido(productoEjemplo,1,500);
         const itemEjemplo2 = new ItemPedido(productoEjemplo,2,150);
         const direccionEjemplo2 = new DireccionEntrega("street",123,1,"A","1000", null);
         const estadoEjemplo3 = estadoPedidosService.obtenerEstadoPedido("PENDIENTE");
@@ -77,8 +80,8 @@ describe('Pedidos Service Tests', () => {
             estadoPedidosService.obtenerEstadoPedido("PENDIENTE")
         );
 
-        repoPedidos.agregarPedido(pedido1);
-        repoPedidos.agregarPedido(pedido2);
+        repoPedidos.agregar(pedido1);
+        repoPedidos.agregar(pedido2);
 
     });
 

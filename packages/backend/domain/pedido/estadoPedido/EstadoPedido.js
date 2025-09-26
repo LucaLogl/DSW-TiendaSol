@@ -3,7 +3,6 @@ export class EstadoPedido {
     constructor() {
         this.estadoPedido = null;
         this.sgtesEstadosPosibles = null;
-        this.usuariosPermitidos = null;
     }
 
    puedeSerSiguiente(nuevoEstado) {
@@ -12,7 +11,4 @@ export class EstadoPedido {
 
    accion(pedido) {}
 
-   tienePermiso(rolUsuario) {
-       return this.usuariosPermitidos.includes(rolUsuario);
-   }
 }

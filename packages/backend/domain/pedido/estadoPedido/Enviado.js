@@ -6,7 +6,6 @@ export class Enviado extends EstadoPedido {
         super();
         this.estadoPedido = "ENVIADO";
         this.sgtesEstadosPosibles = ["ENTREGADO"];
-        this.usuariosPermitidos = ["VENDEDOR"];
     }
 
     accion(pedido) {}

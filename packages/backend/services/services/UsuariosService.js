@@ -5,12 +5,14 @@ import {Usuario} from "../../domain/usuario/Usuario.js";
 export class UsuariosService {
 
     constructor() {
-        if (UsuariosService.instance) {
-            return UsuariosService.instance;
-        }
-        UsuariosService.instance = this;
-        this.proximoId = 1;
-        this.usuariosRepository = new UsuariosRepository;
+        this.proximoId = 0;
+        this.usuariosRepository = UsuariosRepository.instance();
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
+
     }
 
     crearUsuario(body) {
@@ -30,7 +32,7 @@ export class UsuariosService {
     }
 
     existeUsuario(idUsuario) {
-        return this.usuariosRepository.existeUsuario(idUsuario);
+        return this.usuariosRepository.existe(idUsuario);
     }
 
     esTipoUsuario(idUsuario, rol) {

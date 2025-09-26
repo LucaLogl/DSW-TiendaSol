@@ -9,21 +9,24 @@ import {ProductosService} from "../services/ProductosService.js";
 export class PedidosFactory {
 
     constructor() {
-        if (PedidosFactory.instance) {
-            return PedidosFactory.instance;
-        }
-        PedidosFactory.instance = this;
-        this.proximoID = 1;
 
-        this.productosService = new ProductosService();
-        this.ubicacionService = new UbicacionService();
-        this.estadoPedidosService = new EstadoPedidosService();
+        this.proximoID = 1;
+        this.productosService = ProductosService.instance();
+        this.ubicacionService = UbicacionService.instance();
+        this.estadoPedidosService = EstadoPedidosService.instance();
+    }
+
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     crearItems(items) {
 
         return items.map(({ producto, cantidad, precioUnitario }) => {
+
             const productoI = this.productosService.obtenerPorID(producto);
+
             return new ItemPedido(productoI, cantidad, precioUnitario);
         });
     }

@@ -1,38 +1,25 @@
+import {Repository} from "./Repository.js";
 
-export class PedidosRepository {
+export class PedidosRepository extends Repository {
 
-    constructor() {
-        if (PedidosRepository.instance) {
-            return PedidosRepository.instance;
-        }
-        PedidosRepository.instance = this;
-        this.pedidos = [];
+     constructor() {
+        super();
+        this.pedidos = this.items;
     }
-
-    agregarPedido(nuevoPedido) {
-        return this.pedidos.push(nuevoPedido);
-    }
-
-    eliminarPedido(id) {
-        const index = this.pedidos.findIndex(pedido => pedido.id === id);
-        if (index !== -1) {
-            this.pedidos.splice(index, 1);
-        }
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     obtenerPorID(id) {
         return this.pedidos.find(pedido => pedido.id === id);
     }
 
+    //metodo extra de este repositorio
     obtenerDe(idUsuario) {
         return this.pedidos.filter(
             (pedido) => pedido.comprador.id === idUsuario || pedido.vendedor.id === idUsuario
         );
-    }
-
-    existePedido(idPedido) {
-
-        return this.pedidos.some(pedido => pedido.id === idPedido);
     }
 
 }

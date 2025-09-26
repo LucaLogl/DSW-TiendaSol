@@ -5,12 +5,14 @@ import {ProductosRepository} from "../../repository/ProductosRepository.js";
 export class NotificacionService {
 
     constructor() {
-        if (NotificacionService.instance) {
-            return NotificacionService.instance;
-        }
-        NotificacionService.instance = this;
-        this.notificacionRepository = new NotificacionRepository();
-        this.notificacionFactory = new NotificacionFactory();
+
+        this.notificacionRepository = NotificacionRepository.instance();
+        this.notificacionFactory = NotificacionFactory.instance();
+    }
+
+    static instance() {
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
     notificarUsuarioPorCambioEstado(pedido, nuevoEstado) {
@@ -18,15 +20,15 @@ export class NotificacionService {
         const notiComprador = this.notificacionFactory.crearSegunEstadoPedido(pedido, pedido.comprador, nuevoEstado);
         const notiVendedor = this.notificacionFactory.crearSegunEstadoPedido(pedido, pedido.vendedor, nuevoEstado);
 
-        this.notificacionRepository.agregarNotificacion(notiComprador);
-        this.notificacionRepository.agregarNotificacion(notiVendedor);
+        this.notificacionRepository.agregar(notiComprador);
+        this.notificacionRepository.agregar(notiVendedor);
     }
 
     notificarUsuarioCreacionPedido(pedido) {
 
         const notiVendedor = this.notificacionFactory.crearSegunPedido(pedido);
 
-        this.notificacionRepository.agregarNotificacion(notiVendedor);
+        this.notificacionRepository.agregar(notiVendedor);
     }
 }
 

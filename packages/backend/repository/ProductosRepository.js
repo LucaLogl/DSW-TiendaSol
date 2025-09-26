@@ -1,33 +1,18 @@
 import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
+import { Repository } from "./Repository.js";
 
-export class ProductosRepository{
+export class ProductosRepository extends Repository {
 
     constructor() {
-        if (ProductosRepository.instance) {
-            return ProductosRepository.instance;
-        }
-        ProductosRepository.instance = this;
-        this.productos = [];
+        super();
+        this.productos; // referencia a la colección genérica
     }
 
-    agregarProducto(producto) {
-        return this.productos.push(producto);
+    static instance(){
+        this._singleton ||= new this();
+        return this._singleton;
+
     }
-
-    eliminarProducto(id) {
-        const index = this.productos.findIndex(prod => prod.id === id);
-        this.productos.splice(index, 1);
-    }
-
-    obtenerPorID(id){
-        return this.productos.find((product) => product.id === id);
-    }
-
-    existeProducto(idProducto) {
-        return this.productos.some((producto) => producto.id === idProducto);
-    }
-
-
 
 }
 
