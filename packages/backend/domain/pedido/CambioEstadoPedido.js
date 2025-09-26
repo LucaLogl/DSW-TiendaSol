@@ -1,3 +1,7 @@
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+import {estados} from "./estadoPedido/EstadoPedido.js";
+import {schemaUsuario} from "../usuario/Usuario.js";
 
 export class CambioEstadoPedido {
 
@@ -8,3 +12,10 @@ export class CambioEstadoPedido {
         this.motivo = motivo;
     }
 }
+
+export const schemaCambioEstado = new Schema({
+    fecha: {type: Date, required: true},
+    estado: {type: String, enum: estados, required: true},
+    usuario: {type: schemaUsuario, required: true},
+    motivo: {type: String, required: false}
+});

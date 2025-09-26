@@ -1,3 +1,4 @@
+import {schemaProvincia} from "./Provincia.js";
 
 export class Ciudad {
 
@@ -6,11 +7,12 @@ export class Ciudad {
         this.provincia = provincia;
     }
 
-    obtenerProvincia() {
-        // TODO
-    }
-
     obtenerPais() {
-        // TODO
+        return this.provincia.pais;
     }
+}
+
+export const schemaCiudad = {
+    ciudad: { type: String, required: true },
+    provincia : { type: schemaProvincia, required: true },
 }

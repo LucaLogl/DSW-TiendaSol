@@ -1,3 +1,5 @@
+import {schemaPais} from "./Pais.js";
+import { Schema } from 'mongoose';
 
 export class Provincia {
 
@@ -6,7 +8,10 @@ export class Provincia {
         this.pais = pais;
     }
 
-    obtenerPais() {
-        // TODO
-    }
 }
+
+export const schemaProvincia = new Schema ( {
+    provincia: { type: String, required: true },
+    pais: { type: schemaPais, required: true }
+});
+

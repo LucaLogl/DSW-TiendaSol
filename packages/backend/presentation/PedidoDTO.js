@@ -4,13 +4,13 @@ export class PedidoDTO {
 
     constructor(pedido) {
         this.id = pedido.id;
-        this.comprador = pedido.comprador;
-        this.vendedor = pedido.vendedor;
+        this.comprador = pedido.comprador.nombre;
+        this.vendedor = pedido.vendedor.nombre;
         this.items = pedido.items.map(item => new ItemPedidoDTO(item));
         this.total = pedido.total;
         this.moneda = pedido.moneda;
-        this.direccionEntrega = pedido.direccionEntrega;
-        this.estado = pedido.estado;
+        this.direccionEntrega = pedido.direccionEntrega.calle + ' ' + pedido.direccionEntrega.altura;
+        this.estado = pedido.estado.estadoPedido;
         this.fechaCreacion = pedido.fechaCreacion;
     }
 }

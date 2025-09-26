@@ -19,7 +19,7 @@ export class ProductosController{
             this.validator.checkBodyCrearProducto(idVendedor);
 
             const producto = this.productosService.crearProducto(data);
-
+            // dto
             res.status(201).json(producto);
 
         }

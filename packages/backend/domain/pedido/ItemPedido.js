@@ -1,3 +1,6 @@
+import {schemaProducto} from "../Producto.js";
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
 
 export class ItemPedido {
 
@@ -21,3 +24,8 @@ export class ItemPedido {
     }
 
 }
+export const schemaItemPedido = new Schema({
+    producto: {type: schemaProducto, required: true},
+    cantidad: {type: Number, required: true, min: 0},
+    precioUnitario: {type: Number, required: true, min: 0}
+});

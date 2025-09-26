@@ -12,3 +12,4 @@ export class EstadoPedido {
    accion(pedido) {}
 
 }
+export const estados = ["PENDIENTE", "CONFIRMADO", "EN_PREPARACION", "ENVIADO", "ENTREGADO", "CANCELADO"];

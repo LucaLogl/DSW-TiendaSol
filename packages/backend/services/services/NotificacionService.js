@@ -1,6 +1,7 @@
 import {NotificacionFactory} from "../factories/NotificacionFactory.js";
 import {NotificacionRepository} from "../../repository/NotificacionRepository.js";
 import {ProductosRepository} from "../../repository/ProductosRepository.js";
+import {UsuariosRepository} from "../../repository/UsuariosRepository.js";
 
 export class NotificacionService {
 
@@ -27,8 +28,9 @@ export class NotificacionService {
     notificarUsuarioCreacionPedido(pedido) {
 
         const notiVendedor = this.notificacionFactory.crearSegunPedido(pedido);
+        const vendedor = UsuariosRepository.instance().obtenerPorID(pedido.vendedor.id);
 
-        this.notificacionRepository.agregar(notiVendedor);
+        this.notificacionRepository.agregarNotificacion(vendedor, notiVendedor);
     }
 }
 

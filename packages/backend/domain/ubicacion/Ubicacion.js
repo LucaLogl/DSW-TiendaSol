@@ -1,10 +1,14 @@
+import {schemaCoordenadas} from "./Coordenadas.js";
+import {schemaCiudad} from "./Ciudad.js";
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
 
 export class Ubicacion{
 
     constructor(coordenadas, ciudad) {
         this.coordenadas = coordenadas;
         this.ciudad = ciudad;
-        this.id = ciudad.id;
+
     }
 
     obtenerCiudad() {
@@ -23,3 +27,8 @@ export class Ubicacion{
         return this.obtenerProvincia().pais;
     }
 }
+
+export const schemaUbicacion = new Schema({
+    coordenadas: {type: schemaCoordenadas, required: true},
+    ciudad: {type: schemaCiudad, required: true},
+});

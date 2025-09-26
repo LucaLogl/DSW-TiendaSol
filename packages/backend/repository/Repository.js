@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 export class Repository {
     constructor() {
         if (new.target === Repository) {
@@ -15,6 +17,10 @@ export class Repository {
         this.items.push(entity);
     }
 
+    /*agregar(entityModel) {
+        return entityModel.save();
+    }*/
+
     eliminar(id) {
         const index = this.items.findIndex(item => item.id === id);
         if (index === -1) {
@@ -31,3 +37,5 @@ export class Repository {
         return this.items.some(item => item.id === id);
     }
 }
+
+

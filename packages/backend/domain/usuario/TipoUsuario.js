@@ -4,3 +4,5 @@ export const TipoUsuario = Object.freeze({
     VENDEDOR: "VENDEDOR",
     COMPRADOR: "COMPRADOR"
 });
+
+export const tipoUsuarioEnum = Object.values(TipoUsuario);

@@ -1,3 +1,8 @@
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+
+import {schemaUbicacion} from "../ubicacion/Ubicacion.js";
+
 export class DireccionEntrega {
     
     constructor(calle, altura, piso, departamento, codigoPostal, ubicacion) {
@@ -9,3 +14,12 @@ export class DireccionEntrega {
         this.ubicacion = ubicacion;       // Ubicacion
     }
 }
+
+export const schemaDireccionEntrega = new Schema({
+    calle: {type: String, required: true},
+    altura: {type: Number, required: true},
+    piso: {type: Number, required: true},
+    departamento: {type: String, required: true},
+    codigoPostal: {type: String, required: true},
+    ubicacion: {type: schemaUbicacion, required: true},
+});

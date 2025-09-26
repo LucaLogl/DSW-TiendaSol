@@ -4,14 +4,14 @@ export class NotificacionRepository extends Repository {
 
     constructor() {
         super();
-        this.productos = [];
+        this.notificacionesPorUsuario = new Map();
     }
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
     }
 
-    agregar(usuario, notificacion) {
+    agregarNotificacion(usuario, notificacion) {
         if (!this.notificacionesPorUsuario.has(usuario)) {
             this.notificacionesPorUsuario.set(usuario, []);
         }

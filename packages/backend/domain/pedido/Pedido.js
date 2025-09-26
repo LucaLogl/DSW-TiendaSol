@@ -2,6 +2,17 @@ import {ItemPedido} from "./ItemPedido.js";
 import {EstadoPedido} from "./estadoPedido/EstadoPedido.js";
 import {PedidosService} from "../../services/services/PedidosService.js";
 import {EstadoPedidosService} from "../../services/services/EstadoPedidosService.js";
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+
+import {Moneda} from "../Moneda.js";
+import {estados} from "./estadoPedido/EstadoPedido.js";
+import {monedaEnum} from "../Moneda.js";
+
+import {schemaUsuario} from "../usuario/Usuario.js";
+import {schemaItemPedido} from "./ItemPedido.js";
+import {schemaDireccionEntrega} from "./DireccionEntrega.js";
+import {schemaCambioEstado} from "./CambioEstadoPedido.js";
 
 export class Pedido {
 
@@ -38,3 +49,19 @@ export class Pedido {
     }
 
 }
+
+
+
+export const schemaPedido = new Schema({
+    comprador: {type: schemaUsuario, required: true},
+    vendedor: {type: schemaUsuario, required: true},
+    items: {type: [schemaItemPedido], required: true},
+    total: {type: Number, required: true, min: 0},
+    moneda: {type: String, enum: monedaEnum ,required: true},
+    direccionEntrega: {type: schemaDireccionEntrega, required: true},
+    estado: {type: String, enum: estados, required: true},
+    fechaCreacion: {type: Date, required: true},
+    historialEstados: {type: [schemaCambioEstado], required: true}
+});
+
+

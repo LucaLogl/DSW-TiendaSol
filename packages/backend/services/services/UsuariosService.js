@@ -5,7 +5,7 @@ import {Usuario} from "../../domain/usuario/Usuario.js";
 export class UsuariosService {
 
     constructor() {
-        this.proximoId = 0;
+        this.proximoId = 1;
         this.usuariosRepository = UsuariosRepository.instance();
     }
 
@@ -23,7 +23,7 @@ export class UsuariosService {
            body.telefono,
            body.tipo
         )
-        this.usuariosRepository.agregarUsuario(nuevoUser);
+        this.usuariosRepository.agregar(nuevoUser);
         return nuevoUser;
     }
 

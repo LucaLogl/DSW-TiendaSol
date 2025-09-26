@@ -6,8 +6,9 @@ export class Pendiente extends EstadoPedido {
         super();
         this.estadoPedido = "PENDIENTE";
         this.sgtesEstadosPosibles = ["CANCELADO", "CONFIRMADO"];
-        this.usuariosPermitidos = ["COMPRADOR"];
     }
 
     accion(pedido) {}
 }
+
+

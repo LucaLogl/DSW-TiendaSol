@@ -6,3 +6,7 @@ export class Coordenadas{
         this.long = long;
     }
 }
+export const schemaCoordenadas = new Schema({
+    lat: {type: Number, required: true},
+    long: {type: Number, required: true},
+});

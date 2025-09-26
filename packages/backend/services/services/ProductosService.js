@@ -8,6 +8,7 @@ export class ProductosService{
 
         this.nextId = 1;
         this.productosRepository = ProductosRepository.instance();
+        this.usuariosService = UsuariosService.instance();
     }
 
     static instance(){
@@ -37,7 +38,8 @@ export class ProductosService{
             body.imagenes,
             body.archivo
         );
-        return this.productosRepository.agregarProducto(nuevoProducto);
+        this.productosRepository.agregar(nuevoProducto);
+        return nuevoProducto;
     }
 
     obtenerUsuario(id) {

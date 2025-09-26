@@ -49,9 +49,7 @@ export class PedidosController{
             const idPedido = Number(req.params.id);
             const idUsuario = Number(req.params.idUsuario); 
 
-
             this.validator.checkBodyBuscarPedido(idPedido);
-
 
             const pedido = this.pedidosService.obtenerPedidoPorID(idPedido);
 
@@ -73,8 +71,10 @@ export class PedidosController{
             this.validator.checkObtenerPedidosUsuario(idUsuario);
 
             const pedidosUsuario = this.pedidosService.obtenerPedidosDeUsuario(idUsuario);
+            
+            const pedidosDTO = pedidosUsuario.map(pedido => new PedidoDTO(pedido));
 
-            res.status(200).json(pedidosUsuario);
+            res.status(200).json(pedidosDTO);
 
         } catch (error) {
             next(error);
@@ -97,7 +97,9 @@ export class PedidosController{
 
             this.notificacionService.notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
 
-            res.status(200).json(pedido);
+            const pedidoDTO = new PedidoDTO(pedido);
+
+            res.status(200).json(pedidoDTO);
 
         }
         catch (error) {

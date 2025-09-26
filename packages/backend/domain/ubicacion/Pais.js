@@ -4,3 +4,7 @@ export class Pais{
         this.pais = pais;
     }
 }
+
+export const schemaPais = {
+    pais: { type: String, required: true }
+};
