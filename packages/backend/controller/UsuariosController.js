@@ -1,7 +1,8 @@
 import {Validator} from "../validation/Validator.js";
 import {Mapper} from "./Mapper.js";
 import {UsuariosService} from "../services/services/UsuariosService.js";
-import {usuarioSchema} from "./Schemas.js";
+import {cambioEstadoPedidoSchema, usuarioSchema} from "./Schemas.js";
+import {PedidoDTO} from "../presentation/PedidoDTO.js";
 
 export class UsuariosController{
      constructor() {
@@ -24,5 +25,24 @@ export class UsuariosController{
         catch (error) {
             next(error);
         }
+    }
+
+    getPedidosDeUsuario = (req, res, next) => {
+
+        try{
+            const idUsuario = Number(req.params.id);
+
+            this.validator.checkObtenerPedidosUsuario(idUsuario);
+
+            const pedidosUsuario = this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
+
+            const pedidosDTO = pedidosUsuario.map(pedido => new PedidoDTO(pedido));
+
+            res.status(200).json(pedidosDTO);
+
+        } catch (error) {
+            next(error);
+        }
+
     }
 }

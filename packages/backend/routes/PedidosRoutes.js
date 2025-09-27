@@ -14,10 +14,6 @@ export default function pedidosRoutes(){
     //Obtener un pedido por ID
     router.get(path+"/:id", controller.obtenerPorID)
 
-    // Obtener pedidos de un usuario
-    //TODO: pasar a UsuariosRoutes ?
-    router.get("/usuarios/:id/pedidos", controller.getPedidosDeUsuario)
-
     // Cambiar estado de un pedido
     router.patch(path + "/:idPedido", controller.cambiarEstadoPedido);
 

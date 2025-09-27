@@ -15,5 +15,8 @@ export default function usuariosRoutes(){
     router.post(path + "/compradores", controller.crearUsuario)
     //router.post(path + "/compradores",  (req, res, next) => controller.crearUsuario(req, res, "COMPRADOR", next))
 
+    // Obtener pedidos de un usuario
+    router.get(path + "/:id/pedidos", controller.getPedidosDeUsuario)
+
     return router;
 }

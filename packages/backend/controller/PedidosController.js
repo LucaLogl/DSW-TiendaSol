@@ -85,26 +85,6 @@ export class PedidosController{
         }
     }
 
-    //TODO: pasar a UsuariosController ?
-    getPedidosDeUsuario=(req, res, next) => {
-
-        try{
-            const idUsuario = Number(req.params.id);
-
-            this.validator.checkObtenerPedidosUsuario(idUsuario);
-
-            const pedidosUsuario = this.pedidosService.obtenerPedidosDeUsuario(idUsuario);
-            
-            const pedidosDTO = pedidosUsuario.map(pedido => new PedidoDTO(pedido));
-
-            res.status(200).json(pedidosDTO);
-
-        } catch (error) {
-            next(error);
-        }
-
-    }
-
     cambiarEstadoPedido = (req, res, next) => {
 
         try {

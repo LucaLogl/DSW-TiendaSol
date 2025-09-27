@@ -6,6 +6,7 @@ import {UsuariosService} from "./UsuariosService.js";
 import {ErrorConflict} from "../../validation/errores/ErrorConflict.js";
 import {PedidosFactory} from "../factories/PedidosFactory.js";
 
+
 export class PedidosService {
 
     constructor() {
@@ -112,4 +113,6 @@ export class PedidosService {
 
 
 }
+
+export const pedidosService = PedidosService.instance(); //necesario para evitar dependencia circular en usuariosService
 
