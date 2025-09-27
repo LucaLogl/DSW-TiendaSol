@@ -60,7 +60,12 @@ export const schemaProducto = new Schema({
 });
 
 //schemaProducto.loadClass(Producto);
+// De esta manera podemos usar los métodos de la clase Producto en los documentos del modelo
 
-//const productoModel = mongoose.model('Producto', schemaProducto);
-// Pedido.save()
-
+//export const ProductoModel = mongoose.model('Producto', schemaProducto);
+// De esta manera podemos crear instancias de ProductoModel que tendrán los métodos de la clase Producto
+// y además estarán mapeadas a la colección 'Producto' en la base de datos MongoDB
+// y tendrán la estructura definida en schemaProducto
+//La mayoria de veces vamos a usar el modelo y no la clase directamente
+// El modelo es el que nos permite interactuar con la base de datos
+// La clase es más para tener una estructura y métodos asociados a esa estructura

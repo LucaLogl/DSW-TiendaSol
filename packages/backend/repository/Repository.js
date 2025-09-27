@@ -17,9 +17,12 @@ export class Repository {
         this.items.push(entity);
     }
 
-    /*agregar(entityModel) {
-        return entityModel.save();
-    }*/
+    /*
+    agregar(entityModel) {
+        return entityModel.save().then(result => result);
+    }
+
+    */
 
     eliminar(id) {
         const index = this.items.findIndex(item => item.id === id);

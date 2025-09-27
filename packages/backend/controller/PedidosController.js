@@ -43,6 +43,26 @@ export class PedidosController{
 
     }
 
+    /*
+    crearPedido = (req, res, next) => {
+    const body = req.body;
+    const data = this.mapper.schemaOf(body, pedidoSchema);
+
+    this.validator.checkBodyCrearPedido(data);
+
+    this.pedidosService.crearPedido(data)
+    .then(pedido => {
+        return this.notificacionService.notificarUsuarioCreacionPedido(pedido)
+            .then(() => pedido); // Retorna el pedido para el siguiente then
+    })
+    .then(pedido => {
+        const pedidoDTO = new PedidoDTO(pedido);
+        res.status(201).json(pedidoDTO);
+    })
+    .catch(next);
+}
+    */
+
     obtenerPorID = (req, res, next) => {
 
         try {
@@ -63,6 +83,7 @@ export class PedidosController{
         }
     }
 
+    //TODO: pasar a UsuariosController ?
     getPedidosDeUsuario=(req, res, next) => {
 
         try{

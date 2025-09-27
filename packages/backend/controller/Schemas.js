@@ -43,7 +43,7 @@ export const usuarioSchema = z.object({
     tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"]),
 });
 export const productoSchema = z.object({
-    vendedor: z.string().min(1),
+    vendedor: z.number().min(1),
     nombre: z.string().min(1),
     titulo: z.string().min(1),
     descripcion: z.string().min(1),
