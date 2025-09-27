@@ -12,7 +12,6 @@ export default function pedidosRoutes(){
     router.post(path, controller.crearPedido)
 
     //Obtener un pedido por ID
-
     router.get(path+"/:id", controller.obtenerPorID)
 
     // Obtener pedidos de un usuario

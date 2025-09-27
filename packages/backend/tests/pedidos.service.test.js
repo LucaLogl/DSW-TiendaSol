@@ -111,14 +111,15 @@ describe('Pedidos Service Tests', () => {
                 }
             }
 
-            const pedido = pedidosService.crearPedido(pedidoData);
-
-            expect(pedido.vendedor).toBeTruthy();
-            expect(pedido.comprador).toBeTruthy();
-            expect(pedido.items.length).toBe(1);
-            expect(pedido.total).toBe(400);
-            expect(pedido.direccionEntrega).toBeTruthy();
-            expect(pedido.id).toBe(1);
+            return pedidosService.crearPedido(pedidoData)
+                .then(pedido => {
+                    expect(pedido.vendedor).toBeTruthy();
+                    expect(pedido.comprador).toBeTruthy();
+                    expect(pedido.items.length).toBe(1);
+                    expect(pedido.total).toBe(400);
+                    expect(pedido.direccionEntrega).toBeTruthy();
+                    expect(pedido.id).toBe(1);
+                });
         });
 
         it('Debería crearse un nuevo pedido con un id autoincrementado', () => {
@@ -146,9 +147,11 @@ describe('Pedidos Service Tests', () => {
                 }
             }
 
-            const pedido = pedidosService.crearPedido(pedidoData);
+            return pedidosService.crearPedido(pedidoData)
+                .then(pedido => {
+                    expect(pedido.id).toBe(2);
+                });
 
-            expect(pedido.id).toBe(2);
         });
         it('Deberia actualizarse el stock del producto', () => {
 

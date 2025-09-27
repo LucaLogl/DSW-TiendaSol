@@ -16,19 +16,20 @@ export class UbicacionService {
     }
 
     obtenerUbicacion(lat, long) {
-        let ubicacion = this.ubicacionRepository.obtenerUbicacion(lat, long);
+        const ubicacion = this.ubicacionRepository.obtenerUbicacion(lat, long);
 
-        if (!ubicacion) {
-            ubicacion = this.crearUbicacion(lat, long);
+        if (ubicacion) {
+            return Promise.resolve(ubicacion);
         }
 
-        return ubicacion;
+        return this.crearUbicacion(lat, long);
     }
 
     crearUbicacion(lat, long) {
         return this.ubicacionFactory.crearUbicacion(lat, long).
         then(ubicacion => {
             this.ubicacionRepository.agregarUbicacion(ubicacion);
+            return ubicacion;
         }).catch(error => {
             throw error;
         });

@@ -31,20 +31,21 @@ export class PedidosService {
 
         this.validarItems(itemsPedido);
 
-        const direccionEntrega = this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega);
+        return this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega)
+            .then(direccionEntrega => {
+                const nuevoPedido = this.pedidosFactory.instanciarPedido({
+                    comprador: comprador,
+                    vendedor: vendedor,
+                    items: itemsPedido,
+                    total: body.total,
+                    moneda: body.moneda,
+                    direccionEntrega: direccionEntrega
+                });
 
-        const nuevoPedido = this.pedidosFactory.instanciarPedido({
-            comprador: comprador,
-            vendedor: vendedor,
-            items: itemsPedido,
-            total: body.total,
-            moneda: body.moneda,
-            direccionEntrega: direccionEntrega
-        });
+                this.pedidosRepository.agregar(nuevoPedido);
 
-        this.pedidosRepository.agregar(nuevoPedido);
-
-        return nuevoPedido;
+                return nuevoPedido;
+            });
     }
 
     obtenerPedidoPorID(id) {

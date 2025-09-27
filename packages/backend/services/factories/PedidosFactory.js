@@ -32,20 +32,21 @@ export class PedidosFactory {
     }
 
     crearDireccionEntrega(direccion) {
-
-        const ubicacion = this.ubicacionService.obtenerUbicacion(
+        return this.ubicacionService.obtenerUbicacion(
             direccion.coordenadas.lat,
             direccion.coordenadas.lon
-        );
-        return new DireccionEntrega(
-            direccion.calle,
-            direccion.altura,
-            direccion.piso,
-            direccion.departamento,
-            direccion.codigoPostal,
-            ubicacion
-        );
+        ).then(ubicacion => {
+            return new DireccionEntrega(
+                direccion.calle,
+                direccion.altura,
+                direccion.piso,
+                direccion.departamento,
+                direccion.codigoPostal,
+                ubicacion
+            );
+        });
     }
+
 
     instanciarPedido({ comprador, vendedor, items, total, moneda, direccionEntrega }) {
         const pedido = new Pedido(
