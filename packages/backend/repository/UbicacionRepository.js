@@ -1,27 +1,24 @@
 import {Repository} from "./Repository.js";
+import {UbicacionModel} from "../domain/ubicacion/Ubicacion.js";
+import {UbicacionNotFound} from "../validation/errores/ErrorNotFound.js";
 
 
 export class UbicacionRepository extends Repository {
 
     constructor() {
-        super();
-        this.ubicaciones = [];
-        this.ciudades = [];
-        this.provincias = [];
-        this.paises = [];
-    }
-    obtenerUbicacion(latitud, longitud) {
-        return this.ubicaciones.find(u => u.latitud === latitud && u.longitud === longitud);
+        super(UbicacionModel); // paso el modelo a la clase base
     }
 
-    agregarUbicacion(ubicacion) {
-        this.ciudades.push(ubicacion.ciudad);
-        this.provincias.push(ubicacion.obtenerProvincia());
-        this.paises.push(ubicacion.obtenerPais());
-        this.ubicaciones.push(ubicacion);
+    static instance() {
+        this._singleton ||= new this();
+        return this._singleton;
     }
 
-    eliminarUbicacion(id) {
-        this.ubicaciones = this.ubicaciones.filter(u => u.id !== id);
+     obtenerUbicacion(latitud, longitud) {
+        return this.model.findOne({ latitud, longitud })
+            .then(result => {
+            if (!result) throw new UbicacionNotFound(latitud, longitud);
+            return result;
+        });
     }
 }

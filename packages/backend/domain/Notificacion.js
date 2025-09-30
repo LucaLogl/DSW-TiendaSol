@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import {usuarioSchema} from "../controller/Schemas.js";
 const { Schema } = mongoose;
 
 export class Notificacion {
@@ -21,9 +20,13 @@ export class Notificacion {
 
 export const schemaNotificacion = new Schema({
     idPedido: {type: Schema.Types.ObjectId, ref: "Pedido", required: true},
-    usarioDestino: {type: usuarioSchema, required: true},
+    usuarioDestino: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
     mensaje: {type: String, required: false},
     fechaAlta: {type: Date, required: true},
     leida: {type: Boolean, required: true},
     fechaLeida: {type: Date, required: true},
 });
+
+schemaNotificacion.loadClass(Notificacion);
+
+export const NotificacionModel = mongoose.model('Notificacion', schemaNotificacion);

@@ -53,8 +53,9 @@ export class Pedido {
 
 
 export const schemaPedido = new Schema({
-    comprador: {type: schemaUsuario, required: true},
-    vendedor: {type: schemaUsuario, required: true},
+    comprador: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
+    vendedor: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
+    //items: [{ type: Schema.Types.ObjectId, ref: 'ItemPedido' }], required: true,
     items: {type: [schemaItemPedido], required: true},
     total: {type: Number, required: true, min: 0},
     moneda: {type: String, enum: monedaEnum ,required: true},
@@ -63,5 +64,8 @@ export const schemaPedido = new Schema({
     fechaCreacion: {type: Date, required: true},
     historialEstados: {type: [schemaCambioEstado], required: true}
 });
+
+schemaPedido.loadClass(Pedido);
+export const PedidoModel = mongoose.model('Pedido', schemaPedido);
 
 

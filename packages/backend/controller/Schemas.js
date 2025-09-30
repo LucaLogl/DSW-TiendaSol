@@ -1,13 +1,13 @@
 import * as z from "zod";
 
 export const cambioEstadoPedidoSchema = z.object({
-    idUsuario: z.number().min(1),
+    idUsuario: z.string().min(1),
     nuevoEstado: z.enum(["PENDIENTE","CONFIRMADO", "EN_PREPARACION","CANCELADO","ENVIADO","ENTREGADO"]),
     motivo: z.string(),
 }).loose();
 
 export const itemSchema = z.object({
-    producto: z.number().min(1),
+    producto: z.string().min(1),
     cantidad: z.number().min(1),
     precioUnitario: z.number().min(0),
 });
@@ -29,8 +29,8 @@ const direccionEntregaSchema = z.object({
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
 
 export const pedidoSchema = z.object({
-    comprador: z.number().min(1),
-    vendedor: z.number().min(1),
+    comprador: z.string().min(1),
+    vendedor: z.string().min(1),
     moneda: MonedasEnum,
     items: listaDeItemsSchema,
     direccionEntrega: direccionEntregaSchema
@@ -43,7 +43,7 @@ export const usuarioSchema = z.object({
     tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"]),
 });
 export const productoSchema = z.object({
-    vendedor: z.number().min(1),
+    vendedor: z.string().min(1),
     nombre: z.string().min(1),
     titulo: z.string().min(1),
     descripcion: z.string().min(1),

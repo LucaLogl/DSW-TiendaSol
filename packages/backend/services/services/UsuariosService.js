@@ -7,7 +7,6 @@ import {pedidosService} from "./PedidosService.js";
 export class UsuariosService {
 
     constructor() {
-        this.proximoId = 1;
         this.usuariosRepository = UsuariosRepository.instance();
     }
 
@@ -20,14 +19,13 @@ export class UsuariosService {
 
     crearUsuario(body) {
         const nuevoUser = new Usuario(
-           this.proximoId++,
            body.nombre,
            body.email,
            body.telefono,
            body.tipo
         )
-        this.usuariosRepository.agregar(nuevoUser);
-        return nuevoUser;
+        return this.usuariosRepository.agregar(nuevoUser)
+            .then(usuario => usuario );
     }
 
     obtenerPor(id) {

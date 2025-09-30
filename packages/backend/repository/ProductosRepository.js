@@ -1,11 +1,13 @@
 import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
 import { Repository } from "./Repository.js";
+import {ProductoModel} from "../domain/Producto.js";
 
 export class ProductosRepository extends Repository {
 
     constructor() {
         super();
         this.productos; // referencia a la colección genérica
+        this.model = ProductoModel; // referencia al modelo de Mongoose
     }
 
     static instance(){

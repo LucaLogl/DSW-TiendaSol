@@ -1,13 +1,14 @@
 import {Moneda} from "./Moneda.js";
 import {schemaCategoria} from "./Categoria.js";
 import {monedaEnum} from "./Moneda.js";
-import {Schema} from "mongoose";
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
 import {schemaUsuario} from "./usuario/Usuario.js";
+import {schemaItemPedido} from "./pedido/ItemPedido.js";
 
 export class Producto {
 
-    constructor(id, vendedor, nombre, titulo, descripcion, categorias, precio, moneda, stock, imagenes, archivo) {
-        this.id = id;
+    constructor( vendedor, nombre, titulo, descripcion, categorias, precio, moneda, stock, imagenes, archivo) {
         this.vendedor = vendedor;
         this.nombre = nombre;
         this.titulo = titulo;
@@ -47,7 +48,9 @@ export const schemaProducto = new Schema({
     nombre: {type: String, required: true}, //???
     titulo: {type: String, required: true},
     descripcion: {type: String, required: true},
-    categorias: [{ type: Schema.Types.ObjectId, ref: 'Categoria', required: true }],
+    //categorias: [{ type: Schema.Types.ObjectId, ref: 'Categoria' }], required: true,
+    categorias: {type: [schemaCategoria], required: true}, //todo: revisar esto, implemento lista de categorias para no tener que persistir categorias por separado??
+    //descripcion: {type: [String], required: true},
     precio: {type: Number, required: true, min: 0},
     moneda: { type: String, enum: monedaEnum, required: true },
     stock: {type: Number, required: true, min: 0},
@@ -59,10 +62,10 @@ export const schemaProducto = new Schema({
 
 });
 
-//schemaProducto.loadClass(Producto);
+schemaProducto.loadClass(Producto);
 // De esta manera podemos usar los métodos de la clase Producto en los documentos del modelo
 
-//export const ProductoModel = mongoose.model('Producto', schemaProducto);
+export const ProductoModel = mongoose.model('Producto', schemaProducto);
 // De esta manera podemos crear instancias de ProductoModel que tendrán los métodos de la clase Producto
 // y además estarán mapeadas a la colección 'Producto' en la base de datos MongoDB
 // y tendrán la estructura definida en schemaProducto

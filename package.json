@@ -2,8 +2,8 @@
   "type": "module",
   "scripts": {
     "start": "cross-env NODE_ENV=development node packages/backend/server.js",
-    "start:development": "NODE_ENV=development node packages/backend/server.js",
-    "start:prod": "NODE_ENV=production node packages/backend/server.js",
+    "start:development": "cross-env NODE_ENV=development node packages/backend/server.js",
+    "start:prod": "cross-env NODE_ENV=production node packages/backend/server.js",
     "test": "jest",
     "test:watch": "jest --watch"
   },

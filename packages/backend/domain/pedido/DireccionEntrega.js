@@ -21,5 +21,5 @@ export const schemaDireccionEntrega = new Schema({
     piso: {type: Number, required: true},
     departamento: {type: String, required: true},
     codigoPostal: {type: String, required: true},
-    ubicacion: {type: schemaUbicacion, required: true},
+    ubicacion: {type: Schema.Types.ObjectId, ref: 'Ubicacion', required: true },
 });

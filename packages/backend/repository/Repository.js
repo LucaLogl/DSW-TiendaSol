@@ -1,11 +1,13 @@
 import mongoose from "mongoose";
+import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
 
 export class Repository {
     constructor() {
         if (new.target === Repository) {
             throw new Error("Repository is an abstract class and cannot be instantiated directly.");
         }
-        this.items = []; // colección genérica
+        //this.items = []; // colección genérica
+        this.model = null; // referencia al modelo de Mongoose
     }
 
     static instance(){
@@ -13,17 +15,20 @@ export class Repository {
         return this._singleton;
     }
 
+    /*
     agregar(entity) {
         this.items.push(entity);
     }
-
-    /*
-    agregar(entityModel) {
-        return entityModel.save().then(result => result);
-    }
-
     */
 
+    agregar(entity) {
+        const entityModel = new this.model(entity);
+        return entityModel.save()
+            .then(savedEntity => savedEntity);
+    }
+
+
+    /*
     eliminar(id) {
         const index = this.items.findIndex(item => item.id === id);
         if (index === -1) {
@@ -31,13 +36,28 @@ export class Repository {
         }
         this.items.splice(index, 1);
     }
+    */
+    eliminar(id) {
+        return this.model.findByIdAndDelete(id)
+            .then(result => {
+                if (!result) throw new ErrorNotFound("No se encontró entidad con id " + id);
+                return result;
+            });
+    }
+
 
     obtenerPorID(id) {
-        return this.items.find(item => item.id === id);
+        return this.model.findById(id)
+            .then(result => {
+                if (!result) throw new ErrorNotFound("No se encontró entidad con id " + id);
+                return result;
+            });
     }
 
     existe(id) {
-        return this.items.some(item => item.id === id);
+        return this.model.exists({ id: id })
+            .then(result => !!result)
+            .catch(() => false);
     }
 }
 

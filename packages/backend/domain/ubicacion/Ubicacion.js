@@ -32,3 +32,5 @@ export const schemaUbicacion = new Schema({
     coordenadas: {type: schemaCoordenadas, required: true},
     ciudad: {type: schemaCiudad, required: true},
 });
+schemaUbicacion.loadClass(Ubicacion);
+export const UbicacionModel = mongoose.model('Ubicacion', schemaUbicacion);

@@ -28,9 +28,10 @@ export class NotificacionService {
     notificarUsuarioCreacionPedido(pedido) {
 
         const notiVendedor = this.notificacionFactory.crearSegunPedido(pedido);
-        const vendedor = UsuariosRepository.instance().obtenerPorID(pedido.vendedor.id);
+        const vendedor = UsuariosRepository.instance().obtenerPorID(pedido.vendedor.id); //TODO no hace falta
 
         this.notificacionRepository.agregarNotificacion(vendedor, notiVendedor);
+        //this.notificacionRepository.agregar(notiVendedor);
     }
 }
 

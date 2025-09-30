@@ -4,8 +4,7 @@ import {tipoUsuarioEnum} from "./TipoUsuario.js";
 
 export class Usuario {
 
-    constructor(id, nombre, email, telefono, tipo) {
-        this.id = id;
+    constructor( nombre, email, telefono, tipo) {
         this.nombre = nombre;
         this.email = email;
         this.telefono = telefono;
@@ -17,6 +16,7 @@ export class Usuario {
 
 
 
+
 export const schemaUsuario = new Schema({
     nombre: {type: String, required: true},
     email: {type: String, required: true},
@@ -24,3 +24,6 @@ export const schemaUsuario = new Schema({
     tipo: {type: String, enum: tipoUsuarioEnum, required: true},
     fechaAlta: {type: Date, required: true}
 });
+schemaUsuario.loadClass(Usuario);
+
+export const UsuarioModel = mongoose.model('Usuario', schemaUsuario);

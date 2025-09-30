@@ -1,10 +1,12 @@
 import {Repository} from "./Repository.js";
+import {PedidoModel} from "../domain/pedido/Pedido.js";
 
 export class PedidosRepository extends Repository {
 
      constructor() {
         super();
         this.pedidos = this.items;
+        this.model=PedidoModel;
     }
     static instance(){
         this._singleton ||= new this();

@@ -16,6 +16,6 @@ export class CambioEstadoPedido {
 export const schemaCambioEstado = new Schema({
     fecha: {type: Date, required: true},
     estado: {type: String, enum: estados, required: true},
-    usuario: {type: schemaUsuario, required: true},
+    usuario: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
     motivo: {type: String, required: false}
 });

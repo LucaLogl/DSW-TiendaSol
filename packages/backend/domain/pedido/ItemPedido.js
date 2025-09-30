@@ -25,7 +25,9 @@ export class ItemPedido {
 
 }
 export const schemaItemPedido = new Schema({
-    producto: {type: schemaProducto, required: true},
+    producto: {type: Schema.Types.ObjectId, ref: 'Producto', required: true },
     cantidad: {type: Number, required: true, min: 0},
     precioUnitario: {type: Number, required: true, min: 0}
 });
+//schemaItemPedido.loadClass(ItemPedido);
+//export const ItemPedidoModel = mongoose.model('ItemPedido', schemaItemPedido);

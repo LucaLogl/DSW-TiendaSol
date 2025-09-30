@@ -12,19 +12,17 @@ export class UsuariosController{
      }
 
     crearUsuario = (req, res, next) => {
-        try {
-            const body = req.body;
-            const data = this.mapper.schemaOf(body, usuarioSchema);
+        const body = req.body;
+        const data = this.mapper.schemaOf(body, usuarioSchema);
 
-            //this.validator.checkBodyCrearUsuario(data, tipo); // Verificar unico username por rol?
-            const usuario = this.usuariosService.crearUsuario(data);
-
-            res.status(201).json(usuario);
-
-        }
-        catch (error) {
-            next(error);
-        }
+        //this.validator.checkBodyCrearUsuario(data, tipo); // Verificar unico username por rol?
+        this.usuariosService.crearUsuario(data)
+            .then(usuario => {
+                res.status(201).json(usuario);
+            })
+            .catch(error => {
+                next(error);
+            });
     }
 
     getPedidosDeUsuario = (req, res, next) => {
