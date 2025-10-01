@@ -5,6 +5,8 @@ import {CambioEstadoPedido} from "../../domain/pedido/CambioEstadoPedido.js";
 import {UsuariosService} from "./UsuariosService.js";
 import {ErrorConflict} from "../../validation/errores/ErrorConflict.js";
 import {PedidosFactory} from "../factories/PedidosFactory.js";
+import {PedidoDTO} from "../../presentation/PedidoDTO.js";
+import {ProductosService} from "./ProductosService.js";
 
 
 export class PedidosService {
@@ -15,6 +17,7 @@ export class PedidosService {
         this.estadoPedidosService = EstadoPedidosService.instance();
         this.usuariosService = UsuariosService.instance();
         this.pedidosFactory = PedidosFactory.instance();
+        this.productosService = ProductosService.instance();
     }
 
     static instance(){
@@ -25,58 +28,69 @@ export class PedidosService {
     // ---------------------- Principales
 
     crearPedido(body) {
-        const comprador = this.obtenerUsuario(body.comprador);
-        const vendedor = this.obtenerUsuario(body.vendedor);
-        const itemsPedido = this.pedidosFactory.crearItems(body.items);
+        return Promise.all([
+            this.obtenerUsuario(body.comprador),
+            this.obtenerUsuario(body.vendedor),
+            this.pedidosFactory.crearItems(body.items)
+        ])
+            .then(([comprador, vendedor, itemsPedido]) => {
 
+            this.validarItems(itemsPedido);
 
-        this.validarItems(itemsPedido);
+            return this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega)
+                .then(direccionEntrega => {
+                    const pedido = this.pedidosFactory.instanciarPedido({
+                        comprador: comprador,
+                        vendedor: vendedor,
+                        items: itemsPedido,
+                        total: body.total,
+                        moneda: body.moneda,
+                        direccionEntrega: direccionEntrega});
 
-        return this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega)
-            .then(direccionEntrega => {
-                const nuevoPedido = this.pedidosFactory.instanciarPedido({
-                    comprador: comprador,
-                    vendedor: vendedor,
-                    items: itemsPedido,
-                    total: body.total,
-                    moneda: body.moneda,
-                    direccionEntrega: direccionEntrega
-                });
+                      return this.productosService.actualizarStock(pedido.items)
+                })
+                .then (nuevoPedido => {
+                    this.pedidosRepository.agregar(nuevoPedido);
+                    return nuevoPedido});
 
-                this.pedidosRepository.agregar(nuevoPedido);
-
-                return nuevoPedido;
-            });
+        });
     }
 
     obtenerPedidoPorID(id) {
-        return this.pedidosRepository.obtenerPorID(id);
+        return this.pedidosRepository.obtenerPorID(id)
+            .then(pedido => pedido);
     }
 
     actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo) {
-        const pedido = this.obtenerPedidoPorID(idPedido);
-        const usuario = this.obtenerUsuario(idUsuario);
-
-        const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
-
-        const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
-        pedido.actualizarEstado(estadoNuevo, cambio);
-
-        return pedido;
+        return this.obtenerPedidoPorID(idPedido)
+            .then(pedido =>
+                this.obtenerUsuario(idUsuario).then(usuario => {
+                    const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
+                    const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
+                    pedido.actualizarEstado(estadoNuevo, cambio);
+                    return this.pedidosRepository.actualizar(pedido);
+                })
+            )
+            .then(pedidoActualizado => pedidoActualizado);
     }
 
+
     obtenerPedidosDeUsuario(idUsuario) {
-        return this.pedidosRepository.obtenerDe(idUsuario);
+        return this.pedidosRepository.obtenerDe(idUsuario).then(pedidos => pedidos);
+    }
+
+    toDTO(pedidoModel){
+        return new PedidoDTO(pedidoModel);
     }
 
     // ---------------------- Auxiliares
 
     obtenerUsuario(id) {
-        return this.usuariosService.obtenerPor(id);
+        return this.usuariosService.obtenerPor(id).then(usuario => usuario);
     }
 
     existePedido(idPedido) {
-        return this.pedidosRepository.existe(idPedido);
+        return this.pedidosRepository.existe(idPedido).then(existe => existe);
     }
 
     puedePasarAEstado(idPedido, nuevoEstado) {

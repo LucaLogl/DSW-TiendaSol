@@ -22,94 +22,49 @@ export class PedidosController{
     }
 
     crearPedido = (req, res, next) => {
-        try {
-            const body = req.body;
-            const data = this.mapper.schemaOf(body, pedidoSchema);
+        const body = req.body;
+        const data = this.mapper.schemaOf(body, pedidoSchema);
 
-            this.validator.checkBodyCrearPedido(data);
+        this.validator.checkBodyCrearPedido(data);
 
-            this.pedidosService.crearPedido(data)
-                .then(pedido => {
-                    this.notificacionService.notificarUsuarioCreacionPedido(pedido);
-
-                    const pedidoDTO = new PedidoDTO(pedido);
-
-                    res.status(201).json(pedidoDTO);
-                })
-                .catch(error => {
-                    next(error);
-                });
-
-        } catch (error) {
-            next(error);
-        }
+        this.pedidosService.crearPedido(data)
+            .then(pedido => {
+                this.notificacionService.notificarUsuarioCreacionPedido(pedido);
+                const pedidoDTO = this.pedidosService.toDTO(pedido);
+                res.status(201).json(pedidoDTO);
+            })
+            .catch(error => {
+                next(error);
+            });
     }
 
-    /*
-    crearPedido = (req, res, next) => {
-    const body = req.body;
-    const data = this.mapper.schemaOf(body, pedidoSchema);
-
-    this.validator.checkBodyCrearPedido(data);
-
-    this.pedidosService.crearPedido(data)
-    .then(pedido => {
-        return this.notificacionService.notificarUsuarioCreacionPedido(pedido)
-            .then(() => pedido); // Retorna el pedido para el siguiente then
-    })
-    .then(pedido => {
-        const pedidoDTO = new PedidoDTO(pedido);
-        res.status(201).json(pedidoDTO);
-    })
-    .catch(next);
-}
-    */
 
     obtenerPorID = (req, res, next) => {
+        const idPedido = req.params.id;
 
-        try {
-            const idPedido = Number(req.params.id);
-            const idUsuario = Number(req.params.idUsuario); 
+        this.validator.checkBodyBuscarPedido(idPedido);
 
-            this.validator.checkBodyBuscarPedido(idPedido);
-
-            const pedido = this.pedidosService.obtenerPedidoPorID(idPedido);
-
-            const pedidoDTO = new PedidoDTO(pedido);
-
-            res.status(200).json(pedidoDTO);
-
-        }
-        catch (error){
-            next(error);
-        }
+        this.pedidosService.obtenerPedidoPorID(idPedido)
+            .then(pedido => {
+                const pedidoDTO = this.pedidosService.toDTO(pedido);
+                res.status(200).json(pedidoDTO)
+            })
+            .catch(error => next(error));
     }
+
 
     cambiarEstadoPedido = (req, res, next) => {
+        const body = req.body;
+        const idPedido = Number(req.params.idPedido);
+        const { idUsuario, nuevoEstado, motivo } = this.mapper.schemaOf(body, cambioEstadoPedidoSchema);
 
-        try {
-            const body = req.body;
-
-            const idPedido = Number(req.params.idPedido);
-
-            const {idUsuario, nuevoEstado, motivo} = this.mapper.schemaOf(body, cambioEstadoPedidoSchema);
-
-            this.validator.checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado);
-
-            const pedido = this.pedidosService.actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo);
-
-            this.notificacionService.notificarUsuarioPorCambioEstado(pedido, nuevoEstado);
-
-            const pedidoDTO = new PedidoDTO(pedido);
-
-            res.status(200).json(pedidoDTO);
-
-        }
-        catch (error) {
-            next(error);
-        }
-
+        this.validator.checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado)
+            .then(() => this.pedidosService.actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo))
+            .then(pedido => this.notificacionService.notificarUsuarioPorCambioEstado(pedido, nuevoEstado).then(() => pedido))
+            .then(pedido => res.status(200).json(this.pedidosService.toDTO(pedido)))
+            .catch(error => next(error));
     }
+
 }
 
 

@@ -23,47 +23,54 @@ export class Validator {
 
     checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado) {
 
-        this.validarPedido(idPedido);
-        this.validarUsuario(idUsuario);
-
-
-        if(!this.pedidosService.puedePasarAEstado(idPedido, nuevoEstado)) {
-            throw new ErrorForbidden(`WARNING: Pedido no puede pasar al estado ${nuevoEstado}.`);
-        }
-
+        return this.validarPedido(idPedido).then(() => {
+            return this.validarUsuario(idUsuario);
+        })
+            .then(() => {
+                return this.pedidosService.puedePasarAEstado(idPedido, nuevoEstado);
+            })
+            .then(existe => {
+                if(!existe) {
+                    throw new ErrorForbidden(`WARNING: Pedido no puede pasar al estado ${nuevoEstado}.`);
+                }
+            });
     }
 
     checkBodyCrearPedido(data){
-
-        this.validarUsuario(Number(data.comprador));
-        this.validarUsuario(Number(data.vendedor));
-
-        for(const item of data.items) {
-            this.validarProducto(item);
-        }
+        return Promise.all([
+            this.validarUsuario(data.comprador),
+            this.validarUsuario(data.vendedor),
+            ...data.items.map(item => this.validarProducto(item))
+        ]);
     }
 
     checkObtenerPedidosUsuario(idUsuario) {
 
-        this.validarUsuario(idUsuario);
-
-        if(!this.usuariosService.esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR)) {
-            throw new ErrorForbidden("ERROR: No tiene permiso para consultar el historial de pedidos.")
-        }
+        return this.validarUsuario(idUsuario)
+            .then(() => {
+                return this.usuariosService.esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR);
+            })
+            .then(esComprador => {
+                if (!esComprador) {
+                    throw new ErrorForbidden("ERROR: No tiene permiso para consultar el historial de pedidos.");
+                }
+            });
     }
 
-    checkBodyBuscarPedido(idPedido, idUsuario) {
-        this.validarPedido(idPedido, idUsuario);
-
+    checkBodyBuscarPedido(idPedido) {
+        this.validarPedido(idPedido);
     }
 
     checkBodyCrearProducto(idVendedor){
-        this.validarUsuario(idVendedor);
-        //this.validarExistenciaProducto(data.nombre/data.titulo);
-
-        if(!this.usuariosService.esTipoUsuario(idVendedor, TipoUsuario.VENDEDOR)) {
-            throw new ErrorForbidden("ERROR: No tiene permiso para crear un producto.");
-        }
+        return this.validarUsuario(idVendedor)
+            .then(() => {
+                return this.usuariosService.esTipoUsuario(idVendedor, TipoUsuario.VENDEDOR);
+            })
+            .then(esVendedor => {
+                if (!esVendedor) {
+                    throw new ErrorForbidden("ERROR: No tiene permiso para crear un producto.");
+                }
+            });
     }
 
     conseguirUsuario(idUsuario) {
@@ -73,21 +80,26 @@ export class Validator {
 
 
     validarUsuario(data){
-        if(!this.usuariosService.existeUsuario(data)) {
-            throw new ErrorNotFound(`ERROR: No se encontró el usuario.`);
-        }
+        return this.usuariosService.existeUsuario(data)
+            .then(existe => {
+                if(!existe) {throw new ErrorNotFound(`ERROR: No se encontró el usuario.`);}
+        });
     }
 
     validarProducto(item){
-        if (!this.productosService.existeProducto(Number(item.producto))) {
-            throw new ErrorNotFound("ERROR: No se encontró el producto con id " + item.producto );
-        }
+        return this .productosService.existeProducto(item.producto)
+            .then(existe => {
+                if(!existe) {throw new ErrorNotFound("ERROR: No se encontró el producto con id " + item.producto );}
+            });
     }
 
+
     validarPedido(idPedido) {
-        if(!this.pedidosService.existePedido(idPedido)) {
-            throw new ErrorNotFound("ERROR: No se encontro el pedido.");
-        }
+        return this.pedidosService.existePedido(idPedido)
+            .then(existe => {
+                if(!existe) {throw new ErrorNotFound("ERROR: No se encontro el pedido.");}
+            })
+
     }
 }
 

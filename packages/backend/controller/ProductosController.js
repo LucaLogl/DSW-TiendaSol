@@ -11,20 +11,14 @@ export class ProductosController{
     }
 
     crearProducto = (req, res, next) => {
-        try {
-            const body = req.body;
-            const data = this.mapper.schemaOf(body, productoSchema);
-            const idVendedor = Number(data.vendedor);
+        const body = req.body;
+        const data = this.mapper.schemaOf(body, productoSchema);
+        const idVendedor = data.vendedor;
 
-            this.validator.checkBodyCrearProducto(idVendedor);
+        this.validator.checkBodyCrearProducto(idVendedor);
 
-            const producto = this.productosService.crearProducto(data);
-            // dto
-            res.status(201).json(producto);
-
-        }
-        catch (error) {
-            next(error);
-        }
+        this.productosService.crearProducto(data)
+            .then(producto => res.status(201).json(producto))
+            .catch(error => next(error));
     }
 }

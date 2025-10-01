@@ -27,20 +27,19 @@ export class UsuariosController{
 
     getPedidosDeUsuario = (req, res, next) => {
 
-        try{
-            const idUsuario = Number(req.params.id);
+         const idUsuario = Number(req.params.id);
 
-            this.validator.checkObtenerPedidosUsuario(idUsuario);
-
-            const pedidosUsuario = this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
-
-            const pedidosDTO = pedidosUsuario.map(pedido => new PedidoDTO(pedido));
-
-            res.status(200).json(pedidosDTO);
-
-        } catch (error) {
-            next(error);
-        }
+         this.validator.checkObtenerPedidosUsuario(idUsuario)
+             .then(() => {
+             return this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
+             })
+             .then(pedidosUsuario => {
+                 const pedidosDTO = pedidosUsuario.map(pedido => new PedidoDTO(pedido));
+                 res.status(200).json(pedidosDTO);
+             })
+             .catch(error => {
+                 next(error);
+             });
 
     }
 }

@@ -15,7 +15,7 @@ export class ItemPedido {
     }
 
     actualizarStock() {
-    this.producto.reducirStock(this.cantidad);
+        this.producto.reducirStock(this.cantidad);
     }
 
     tieneStockDisponible() {

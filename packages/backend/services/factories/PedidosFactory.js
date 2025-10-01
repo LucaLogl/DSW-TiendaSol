@@ -9,8 +9,6 @@ import {ProductosService} from "../services/ProductosService.js";
 export class PedidosFactory {
 
     constructor() {
-
-        this.proximoID = 1;
         this.productosService = ProductosService.instance();
         this.ubicacionService = UbicacionService.instance();
         this.estadoPedidosService = EstadoPedidosService.instance();
@@ -25,9 +23,10 @@ export class PedidosFactory {
 
         return items.map(({ producto, cantidad, precioUnitario }) => {
 
-            const productoI = this.productosService.obtenerPorID(producto);
-
-            return new ItemPedido(productoI, cantidad, precioUnitario);
+            return this.productosService.obtenerPorID(producto)
+                .then(prod => {
+                    return new ItemPedido(prod, cantidad, precioUnitario);
+                })
         });
     }
 
@@ -47,10 +46,8 @@ export class PedidosFactory {
         });
     }
 
-
     instanciarPedido({ comprador, vendedor, items, total, moneda, direccionEntrega }) {
         const pedido = new Pedido(
-            this.proximoID++,
             comprador,
             vendedor,
             items,
@@ -64,7 +61,8 @@ export class PedidosFactory {
             pedido.total = pedido.calcularTotal();
         }
 
-        pedido.actualizarStock(); // pasarlo al constructor ?
+        //pedido.actualizarStock(); pasarlo al constructor ?
+
         return pedido;
     }
 }

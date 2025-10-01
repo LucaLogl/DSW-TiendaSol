@@ -2,8 +2,7 @@ import mongoose from 'mongoose';
 const { Schema } = mongoose;
 
 export class Notificacion {
-    constructor(id, idPedido, usuarioDestino, mensaje, fechaAlta, leida, fechaLeida) {
-        this.id = id;
+    constructor( idPedido, usuarioDestino, mensaje, fechaAlta, leida, fechaLeida) {
         this.idPedido = idPedido;
         this.usuarioDestino = usuarioDestino; // Usuario object
         this.mensaje = mensaje;

@@ -5,8 +5,6 @@ import {Producto} from "../../domain/Producto.js";
 export class ProductosService{
 
     constructor() {
-
-        this.nextId = 1;
         this.productosRepository = ProductosRepository.instance();
         this.usuariosService = UsuariosService.instance();
     }
@@ -21,28 +19,41 @@ export class ProductosService{
     }
 
     obtenerPorID(idProducto) {
-        return this.productosRepository.obtenerPorID(idProducto);
+        return this.productosRepository.obtenerPorID(idProducto)
+            .then(producto => producto);
     }
+
     crearProducto(body) {
-        const vendedor = this.obtenerUsuario(body.vendedor);
-        const nuevoProducto = new Producto(
-            this.nextId++,
-            vendedor,
-            body.nombre,
-            body.titulo,
-            body.descripcion,
-            body.categorias,
-            body.precio,
-            body.moneda,
-            body.stock,
-            body.imagenes,
-            body.archivo
-        );
-        this.productosRepository.agregar(nuevoProducto);
-        return nuevoProducto;
+        return this.obtenerUsuario(body.vendedor)
+            .then(vendedor => {
+                const nuevoProducto = new Producto(
+                    vendedor,
+                    body.nombre,
+                    body.titulo,
+                    body.descripcion,
+                    body.categorias,
+                    body.precio,
+                    body.moneda,
+                    body.stock,
+                    body.imagenes,
+                    body.archivo
+                );
+                return this.productosRepository.agregar(nuevoProducto)
+                    .then(producto => producto );
+            });
+
     }
 
     obtenerUsuario(id) {
         return this.usuariosService.obtenerPor(id);
+    }
+
+    actualizarStock(items) {
+        items.forEach(item => {
+            item.actualizarStock();
+        });
+        const productos = items.map(item => item.producto);
+        return this.productosRepository.actualizarStock(productos);
+
     }
 }

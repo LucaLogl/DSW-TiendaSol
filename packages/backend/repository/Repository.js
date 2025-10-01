@@ -15,18 +15,15 @@ export class Repository {
         return this._singleton;
     }
 
-    /*
-    agregar(entity) {
-        this.items.push(entity);
-    }
-    */
 
     agregar(entity) {
         const entityModel = new this.model(entity);
-        return entityModel.save()
-            .then(savedEntity => savedEntity);
+        return entityModel.save();
     }
 
+    actualizar(model) {
+        return model.save();
+    }
 
     /*
     eliminar(id) {

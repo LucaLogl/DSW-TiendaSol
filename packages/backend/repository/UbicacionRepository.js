@@ -14,11 +14,23 @@ export class UbicacionRepository extends Repository {
         return this._singleton;
     }
 
-     obtenerUbicacion(latitud, longitud) {
-        return this.model.findOne({ latitud, longitud })
-            .then(result => {
-            if (!result) throw new UbicacionNotFound(latitud, longitud);
-            return result;
-        });
+    /*obtenerUbicacion(latitud, longitud) {
+       return this.model.findOne({ latitud, longitud })
+           .then(result => {
+           if (!result) throw new UbicacionNotFound(latitud, longitud);
+           return result;
+       });
+   }*/
+    obtenerUbicacion(latitud, longitud) {
+        return this.model.find({
+            ubicacion: {
+                $near: {
+                    $geometry: {type: "Point", coordinates: [longitud, latitud]},
+                    $distanceField: "dist.calculated",
+                    $spherical: true,
+                    $maxDistance: 1000 // metros
+                }
+            }
+        })
     }
 }

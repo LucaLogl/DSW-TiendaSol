@@ -16,5 +16,24 @@ export class ProductosRepository extends Repository {
 
     }
 
+    actualizarStock(productos) {
+
+        if (!productos || productos.length === 0) return Promise.resolve();
+
+        const bulkOps = productos.map(producto => ({
+            updateOne: {
+                filter: { _id: producto._id },
+                update: {
+                    $set: {
+                        stock: producto.stock,
+                        fechaModificacion: new Date()
+                    }
+                }
+            }
+        }));
+
+        return this.model.bulkWrite(bulkOps);
+    }
+
 }
 

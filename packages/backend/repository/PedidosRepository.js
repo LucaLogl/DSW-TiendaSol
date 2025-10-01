@@ -5,7 +5,7 @@ export class PedidosRepository extends Repository {
 
      constructor() {
         super();
-        this.pedidos = this.items;
+       // this.pedidos = this.items;
         this.model=PedidoModel;
     }
     static instance(){
@@ -13,15 +13,31 @@ export class PedidosRepository extends Repository {
         return this._singleton;
     }
 
-    obtenerPorID(id) {
-        return this.pedidos.find(pedido => pedido.id === id);
+
+    agregar(entity) {
+        return super.agregar(entity)
+            .then(savedEntity => savedEntity.populate(['comprador', 'vendedor', 'direccionEntrega.ubicacion']));
     }
 
     //metodo extra de este repositorio
-    obtenerDe(idUsuario) {
+    /*obtenerDe(idUsuario) {
+
         return this.pedidos.filter(
             (pedido) => pedido.comprador.id === idUsuario || pedido.vendedor.id === idUsuario
         );
+     }*/
+
+    obtenerDe(idUsuario) {
+        return this.model.find({
+            $or: [
+                { "comprador.id": idUsuario },
+                { "vendedor.id": idUsuario }
+            ]
+        })
+            .then(pedidos => {
+
+                return pedidos;
+            });
     }
 
 }

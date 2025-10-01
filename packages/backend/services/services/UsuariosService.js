@@ -13,27 +13,21 @@ export class UsuariosService {
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
-        this._pedidosService = null;
 
     }
 
     crearUsuario(body) {
-        const nuevoUser = new Usuario(
-           body.nombre,
-           body.email,
-           body.telefono,
-           body.tipo
-        )
+        const nuevoUser = new Usuario(body)
         return this.usuariosRepository.agregar(nuevoUser)
             .then(usuario => usuario );
     }
 
     obtenerPor(id) {
-        return this.usuariosRepository.obtenerPorID(id);
+        return this.usuariosRepository.obtenerPorID(id).then(usuario => usuario);
     }
 
     existeUsuario(idUsuario) {
-        return this.usuariosRepository.existe(idUsuario);
+        return this.usuariosRepository.existe(idUsuario).then(existeUsuario => existeUsuario);
     }
 
     esTipoUsuario(idUsuario, rol) {
@@ -42,7 +36,8 @@ export class UsuariosService {
     }
 
     obtenerPedidosDeUsuario(idUsuario) {
-        return pedidosService.obtenerPedidosDeUsuario(idUsuario); //para evitar dependencia circular?
+        return pedidosService.obtenerPedidosDeUsuario(idUsuario)
+            .then(pedidos => pedidos);
     }
 
 }

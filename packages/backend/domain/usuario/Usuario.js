@@ -4,12 +4,16 @@ import {tipoUsuarioEnum} from "./TipoUsuario.js";
 
 export class Usuario {
 
-    constructor( nombre, email, telefono, tipo) {
+    constructor({nombre, email, telefono, tipo}) {
         this.nombre = nombre;
         this.email = email;
         this.telefono = telefono;
         this.tipo = tipo;
         this.fechaAlta = new Date(Date.now());
+    }
+
+    static obtenerUsuario({nombre, email, telefono, tipo, fechaAlta}) {
+        return new Usuario({nombre, email, telefono, tipo, fechaAlta});
     }
 
 }

@@ -21,17 +21,18 @@ export class NotificacionService {
         const notiComprador = this.notificacionFactory.crearSegunEstadoPedido(pedido, pedido.comprador, nuevoEstado);
         const notiVendedor = this.notificacionFactory.crearSegunEstadoPedido(pedido, pedido.vendedor, nuevoEstado);
 
-        this.notificacionRepository.agregar(notiComprador);
-        this.notificacionRepository.agregar(notiVendedor);
+        return Promise.all([
+            this.notificacionRepository.agregar(notiComprador),
+            this.notificacionRepository.agregar(notiVendedor)
+        ]);
     }
 
-    notificarUsuarioCreacionPedido(pedido) {
+    notificarUsuarioCreacionPedido(pedidoModel) {
 
-        const notiVendedor = this.notificacionFactory.crearSegunPedido(pedido);
-        const vendedor = UsuariosRepository.instance().obtenerPorID(pedido.vendedor.id); //TODO no hace falta
+        const notiVendedor = this.notificacionFactory.crearSegunPedido(pedidoModel);
 
-        this.notificacionRepository.agregarNotificacion(vendedor, notiVendedor);
-        //this.notificacionRepository.agregar(notiVendedor);
+        //this.notificacionRepository.agregarNotificacion(pedido.vendedor, notiVendedor);
+        return this.notificacionRepository.agregar(notiVendedor);
     }
 }
 

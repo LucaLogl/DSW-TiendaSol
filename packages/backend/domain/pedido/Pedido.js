@@ -16,8 +16,7 @@ import {schemaCambioEstado} from "./CambioEstadoPedido.js";
 
 export class Pedido {
 
-    constructor(id, comprador, vendedor, items,total, moneda, direccionEntrega, estado) {
-        this.id = id;
+    constructor(comprador, vendedor, items,total, moneda, direccionEntrega, estado) {
         this.comprador = comprador;
         this.vendedor = vendedor;
         this.items = items;
@@ -35,12 +34,12 @@ export class Pedido {
         }, 0);
         return this.total;
     }
-
+/*
     actualizarStock() {
         this.items.forEach(item => {
             item.actualizarStock();
         });
-    }
+    }*/
 
     actualizarEstado(nuevoEstado, cambio) {
         this.estado = nuevoEstado;

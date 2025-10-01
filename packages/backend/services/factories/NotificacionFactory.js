@@ -1,10 +1,9 @@
 import {Notificacion} from "../../domain/Notificacion.js";
+import {Usuario} from "../../domain/usuario/Usuario.js";
 
 export class NotificacionFactory {
 
-    constructor() {
-        this.contadorID = 0;
-    }
+    constructor() {}
 
     static instance(){
         this._singleton ||= new this();
@@ -14,7 +13,7 @@ export class NotificacionFactory {
     crearSegunEstadoPedido(pedido, destinatario, estado) {
         const mensaje = `El pedido ${pedido.id} cambio al estado ${estado}`
 
-        return new Notificacion(this.contadorID++, pedido.id, destinatario, mensaje);
+        return new Notificacion(pedido._id, destinatario, mensaje);
     }
 
     crearSegunPedido(pedido) {
@@ -26,7 +25,7 @@ export class NotificacionFactory {
             `Total: $${pedido.total}. \n` +
             `Dirección de entrega: ${pedido.direccionEntrega}. \n`;
 
-        return new Notificacion(this.contadorID++, pedido.id, pedido.vendedor, mensaje);
+        return new Notificacion(pedido._id, pedido.vendedor, mensaje); //hacer un usuario
 
     }
 }
