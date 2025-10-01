@@ -1,4 +1,6 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+import {Types} from "mongoose";
 import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
 
 export class Repository {
@@ -52,7 +54,7 @@ export class Repository {
     }
 
     existe(id) {
-        return this.model.exists({ id: id })
+        return this.model.exists({_id: id })
             .then(result => !!result)
             .catch(() => false);
     }

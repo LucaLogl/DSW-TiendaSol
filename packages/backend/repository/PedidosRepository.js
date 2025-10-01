@@ -14,8 +14,18 @@ export class PedidosRepository extends Repository {
     }
 
 
-    agregar(entity) {
-        return super.agregar(entity)
+    agregar(pedido) {
+        return super.agregar({
+            comprador: pedido.comprador,
+            vendedor: pedido.vendedor,
+            items: pedido.items,
+            total: pedido.total,
+            moneda: pedido.moneda,
+            direccionEntrega: pedido.direccionEntrega,
+            estado: pedido.estado.estadoPedido,
+            fechaCreacion: pedido.fechaCreacion,
+            historialEstados: pedido.historialEstados
+        })
             .then(savedEntity => savedEntity.populate(['comprador', 'vendedor', 'direccionEntrega.ubicacion']));
     }
 

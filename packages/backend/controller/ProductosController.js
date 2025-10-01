@@ -15,10 +15,9 @@ export class ProductosController{
         const data = this.mapper.schemaOf(body, productoSchema);
         const idVendedor = data.vendedor;
 
-        this.validator.checkBodyCrearProducto(idVendedor);
-
-        this.productosService.crearProducto(data)
-            .then(producto => res.status(201).json(producto))
+        this.validator.checkBodyCrearProducto(idVendedor)
+            .then(() => this.productosService.crearProducto(data))
+            .then(producto => res.status(201).json(this.productosService.toDTO(producto)))
             .catch(error => next(error));
     }
 }

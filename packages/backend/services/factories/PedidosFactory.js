@@ -19,16 +19,18 @@ export class PedidosFactory {
         return this._singleton;
     }
 
+
     crearItems(items) {
-
-        return items.map(({ producto, cantidad, precioUnitario }) => {
-
-            return this.productosService.obtenerPorID(producto)
-                .then(prod => {
-                    return new ItemPedido(prod, cantidad, precioUnitario);
-                })
-        });
+        return Promise.all(
+            items.map(({ producto, cantidad, precioUnitario }) => {
+                return this.productosService.obtenerPorID(producto)
+                    .then(prod => {
+                        return new ItemPedido(prod, cantidad, precioUnitario);
+                    });
+            })
+        );
     }
+
 
     crearDireccionEntrega(direccion) {
         return this.ubicacionService.obtenerUbicacion(
@@ -41,7 +43,7 @@ export class PedidosFactory {
                 direccion.piso,
                 direccion.departamento,
                 direccion.codigoPostal,
-                ubicacion
+                ubicacion._id
             );
         });
     }

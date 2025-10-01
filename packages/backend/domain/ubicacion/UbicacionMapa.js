@@ -10,6 +10,6 @@ export class UbicacionMapa {
 
 export const schemaUbicacionMapa = {
     ciudad: { type: String, required: true },
-    provincia : { type: String, required: true },
+    provincia : { type: String, required: false },
     pais: { type: String, required: true }
 }

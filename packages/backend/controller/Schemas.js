@@ -52,5 +52,5 @@ export const productoSchema = z.object({
     moneda: MonedasEnum,
     stock: z.number().min(0),
     imagenes: z.array(z.string().min(1)).optional(),
-    archivo: z.string().min(1).optional(),
+    //archivo: z.string().min(1).optional(),
 });

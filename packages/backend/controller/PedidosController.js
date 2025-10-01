@@ -25,17 +25,16 @@ export class PedidosController{
         const body = req.body;
         const data = this.mapper.schemaOf(body, pedidoSchema);
 
-        this.validator.checkBodyCrearPedido(data);
-
-        this.pedidosService.crearPedido(data)
-            .then(pedido => {
-                this.notificacionService.notificarUsuarioCreacionPedido(pedido);
-                const pedidoDTO = this.pedidosService.toDTO(pedido);
-                res.status(201).json(pedidoDTO);
-            })
-            .catch(error => {
-                next(error);
-            });
+        this.validator.checkBodyCrearPedido(data).then(() =>
+              this.pedidosService.crearPedido(data))
+                  .then(pedido => {
+                      this.notificacionService.notificarUsuarioCreacionPedido(pedido);
+                      const pedidoDTO = this.pedidosService.toDTO(pedido);
+                      res.status(201).json(pedidoDTO);
+                  })
+                  .catch(error => {
+                      next(error);
+                  });
     }
 
 

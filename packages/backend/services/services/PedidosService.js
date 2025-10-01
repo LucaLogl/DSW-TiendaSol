@@ -28,6 +28,7 @@ export class PedidosService {
     // ---------------------- Principales
 
     crearPedido(body) {
+        let pedido;
         return Promise.all([
             this.obtenerUsuario(body.comprador),
             this.obtenerUsuario(body.vendedor),
@@ -39,7 +40,7 @@ export class PedidosService {
 
             return this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega)
                 .then(direccionEntrega => {
-                    const pedido = this.pedidosFactory.instanciarPedido({
+                    pedido = this.pedidosFactory.instanciarPedido({
                         comprador: comprador,
                         vendedor: vendedor,
                         items: itemsPedido,
@@ -47,11 +48,10 @@ export class PedidosService {
                         moneda: body.moneda,
                         direccionEntrega: direccionEntrega});
 
-                      return this.productosService.actualizarStock(pedido.items)
+                      this.productosService.actualizarStock(pedido.items)
                 })
-                .then (nuevoPedido => {
-                    this.pedidosRepository.agregar(nuevoPedido);
-                    return nuevoPedido});
+                .then (() => {
+                    return this.pedidosRepository.agregar(pedido);});
 
         });
     }
@@ -120,8 +120,10 @@ export class PedidosService {
     }
 
     validarMismoVendedor(items) {
-        const vendedorId = items[0].producto.vendedor.id;
-        return items.every(item => item.producto.vendedor.id === vendedorId);
+        if (!items || items.length === 0) return false;
+
+        const vendedorId = items[0].producto.vendedor._id;
+        return items.every(item => item.producto.vendedor._id.equals(vendedorId));
     }
 
 

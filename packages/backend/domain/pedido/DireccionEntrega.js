@@ -18,8 +18,8 @@ export class DireccionEntrega {
 export const schemaDireccionEntrega = new Schema({
     calle: {type: String, required: true},
     altura: {type: Number, required: true},
-    piso: {type: Number, required: true},
-    departamento: {type: String, required: true},
+    piso: {type: Number, required: false},
+    departamento: {type: String, required: false},
     codigoPostal: {type: String, required: true},
     ubicacion: {type: Schema.Types.ObjectId, ref: 'Ubicacion', required: true },
 });

@@ -6,7 +6,6 @@ export class Notificacion {
         this.idPedido = idPedido;
         this.usuarioDestino = usuarioDestino; // Usuario object
         this.mensaje = mensaje;
-        this.fechaAlta = new Date(Date.now());
         this.leida = false;
         this.fechaLeida = null;
     }
@@ -21,9 +20,9 @@ export const schemaNotificacion = new Schema({
     idPedido: {type: Schema.Types.ObjectId, ref: "Pedido", required: true},
     usuarioDestino: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
     mensaje: {type: String, required: false},
-    fechaAlta: {type: Date, required: true},
+    fechaAlta: {type: Date, required: true, default: Date.now()},
     leida: {type: Boolean, required: true},
-    fechaLeida: {type: Date, required: true},
+    fechaLeida: {type: Date, required: false},
 });
 
 schemaNotificacion.loadClass(Notificacion);

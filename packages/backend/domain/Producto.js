@@ -8,7 +8,7 @@ import {schemaItemPedido} from "./pedido/ItemPedido.js";
 
 export class Producto {
 
-    constructor( vendedor, nombre, titulo, descripcion, categorias, precio, moneda, stock, imagenes, archivo) {
+    constructor( vendedor, nombre, titulo, descripcion, categorias, precio, moneda, stock, imagenes) {
         this.vendedor = vendedor;
         this.nombre = nombre;
         this.titulo = titulo;
@@ -18,7 +18,7 @@ export class Producto {
         this.moneda = moneda;
         this.stock = stock;
         this.imagenes = imagenes;
-        this.archivo = archivo;
+        //this.archivo = archivo;
         this.fechaAlta = new Date(Date.now());
         this.fechaModificacion = new Date(Date.now());
         this.activo = true;
@@ -49,13 +49,13 @@ export const schemaProducto = new Schema({
     titulo: {type: String, required: true},
     descripcion: {type: String, required: true},
     //categorias: [{ type: Schema.Types.ObjectId, ref: 'Categoria' }], required: true,
-    categorias: {type: [schemaCategoria], required: true}, //todo: revisar esto, implemento lista de categorias para no tener que persistir categorias por separado??
+    categorias: {type: [String], required: true}, //todo: revisar esto, implemento lista de categorias para no tener que persistir categorias por separado??
     //descripcion: {type: [String], required: true},
     precio: {type: Number, required: true, min: 0},
     moneda: { type: String, enum: monedaEnum, required: true },
     stock: {type: Number, required: true, min: 0},
     imagenes: {type: [String], required: false},
-    archivo: {type: String, required: false}, //???
+    //archivo: {type: String, required: false}, //???
     fechaAlta: {type: Date, required: true},
     fechaModificacion: {type: Date, required: true},
     activo: {type: Boolean, required: true}

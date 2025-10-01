@@ -1,8 +1,6 @@
 import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
 import {Coordenadas} from "../../domain/ubicacion/Coordenadas.js";
-import {Pais} from "../../domain/ubicacion/Pais.js";
-import {Provincia} from "../../domain/ubicacion/Provincia.js";
 import {UbicacionMapa} from "../../domain/ubicacion/UbicacionMapa.js";
 
 export class UbicacionFactory {
@@ -26,7 +24,7 @@ export class UbicacionFactory {
         return fetch(this.apiURL)
             .then((r) => r.json())
             .then((data) => {
-                const ubicacionMapa = new UbicacionMapa(data.countryName, data.principalSubdivision, data.city);
+                const ubicacionMapa = new UbicacionMapa( data.city, data.principalSubdivision, data.countryName);
                 const coordenadas = new Coordenadas(lat, long);
 
                 return new Ubicacion(coordenadas, ubicacionMapa);

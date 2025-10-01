@@ -25,7 +25,7 @@ export class NotificacionFactory {
             `Total: $${pedido.total}. \n` +
             `Dirección de entrega: ${pedido.direccionEntrega}. \n`;
 
-        return new Notificacion(pedido._id, pedido.vendedor, mensaje); //hacer un usuario
+        return new Notificacion(pedido._id, pedido.vendedor.id, mensaje);
 
     }
 }

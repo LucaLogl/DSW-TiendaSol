@@ -27,12 +27,13 @@ export class UsuariosService {
     }
 
     existeUsuario(idUsuario) {
-        return this.usuariosRepository.existe(idUsuario).then(existeUsuario => existeUsuario);
+        return this.usuariosRepository.existe(idUsuario)
+            .then(existeUsuario => existeUsuario);
     }
 
     esTipoUsuario(idUsuario, rol) {
-        const usuario = this.usuariosRepository.obtenerPorID(idUsuario);
-        return usuario.tipo === rol;
+        return this.usuariosRepository.obtenerPorID(idUsuario)
+            .then(usuario => usuario.tipo === rol);
     }
 
     obtenerPedidosDeUsuario(idUsuario) {

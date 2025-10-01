@@ -1,6 +1,7 @@
 import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {UsuariosService} from "./UsuariosService.js";
 import {Producto} from "../../domain/Producto.js";
+import {ProductoDTO} from "../../presentation/ProductoDTO.js";
 
 export class ProductosService{
 
@@ -36,12 +37,16 @@ export class ProductosService{
                     body.moneda,
                     body.stock,
                     body.imagenes,
-                    body.archivo
+                    //body.archivos ??
                 );
                 return this.productosRepository.agregar(nuevoProducto)
                     .then(producto => producto );
             });
 
+    }
+
+    toDTO(producto) {
+        return new ProductoDTO(producto);
     }
 
     obtenerUsuario(id) {

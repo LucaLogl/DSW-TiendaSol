@@ -87,7 +87,7 @@ export class Validator {
     }
 
     validarProducto(item){
-        return this .productosService.existeProducto(item.producto)
+        return this.productosService.existeProducto(item.producto)
             .then(existe => {
                 if(!existe) {throw new ErrorNotFound("ERROR: No se encontró el producto con id " + item.producto );}
             });

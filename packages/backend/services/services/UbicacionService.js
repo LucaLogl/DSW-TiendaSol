@@ -27,10 +27,8 @@ export class UbicacionService {
 
     crearUbicacion(lat, long) {
         return this.ubicacionFactory.crearUbicacion(lat, long).
-        then(ubicacion => {
-            this.ubicacionRepository.agregar(ubicacion);
-            return ubicacion;
-        }).catch(error => {
+        then(ubicacion => this.ubicacionRepository.agregar(ubicacion))
+            .catch(error => {
             throw error;
         });
     }

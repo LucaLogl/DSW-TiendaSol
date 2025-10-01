@@ -6,7 +6,8 @@ import {UbicacionNotFound} from "../validation/errores/ErrorNotFound.js";
 export class UbicacionRepository extends Repository {
 
     constructor() {
-        super(UbicacionModel); // paso el modelo a la clase base
+        super();
+        this.model = UbicacionModel;
     }
 
     static instance() {

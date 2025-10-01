@@ -10,11 +10,12 @@ export class PedidoDTO {
         this.total = pedido.total;
         this.moneda = pedido.moneda;
         this.direccionEntrega = pedido.direccionEntrega.calle + ' ' + pedido.direccionEntrega.altura;
-        this.ubicacionEntrega = pedido.direccionEntrega.ubicacion.ciudad.ciudad
-            + ', '
-            + pedido.direccionEntrega.ubicacion.obtenerProvincia().provincia
-            + ', '
-            + pedido.direccionEntrega.ubicacion.obtenerPais().pais;
+        this.ubicacionEntrega = [
+            pedido.direccionEntrega.ubicacion.ubicacionMapa.ciudad,
+            pedido.direccionEntrega.ubicacion.ubicacionMapa.provincia,
+            pedido.direccionEntrega.ubicacion.ubicacionMapa.pais
+        ].filter(Boolean) // elimina null, undefined o strings vacíos
+            .join(', ');
         this.estado = pedido.estado.estadoPedido;
         this.fechaCreacion = pedido.fechaCreacion;
     }
