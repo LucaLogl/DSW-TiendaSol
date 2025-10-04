@@ -8,9 +8,11 @@ export class ProductosRepository extends Repository {
         super();
         this.productos; // referencia a la colección genérica
         this.model = ProductoModel; // referencia al modelo de Mongoose
+        this.defaultPage = 0;
+        this.defaultSize = 10;
     }
 
-    static instance(){
+    static instance() {
         this._singleton ||= new this();
         return this._singleton;
 
@@ -22,7 +24,7 @@ export class ProductosRepository extends Repository {
 
         const bulkOps = productos.map(producto => ({
             updateOne: {
-                filter: { _id: producto._id },
+                filter: {_id: producto._id},
                 update: {
                     $set: {
                         stock: producto.stock,
@@ -35,5 +37,52 @@ export class ProductosRepository extends Repository {
         return this.model.bulkWrite(bulkOps);
     }
 
+    obtenerProductosDeVendedor(parametros, page, size, sorts) {
+        let productos = this.filtrarProductos(parametros);
+        productos = this.ordernarProductos(productos, sorts);
+        productos = this.paginarResultado(productos, page, size);
+        return productos;
+    }
+
+    ordernarProductos(productos, sort) {
+
+        if (sort === "precio_asc") {
+            return productos.sort({ precio: 1 });
+        } else if (sort === "precio_desc") {
+            return productos.sort({ precio: -1 });
+        } else if (sort === "mas_vendido") {
+            return productos.sort((a, b) => (b.cantInicial - b.stock || 0) - (a.cantInicial - a.stock || 0));
+        }
+        return productos;
+    }
+
+    paginarResultado(query, page, size) {
+        const finalPage = page ?? this.defaultPage;
+        const finalSize = size ?? this.defaultSize;
+        return query.skip(finalPage * finalSize).limit(finalSize);
+    }
+
+
+    filtrarProductos({idVendedor, term, minPrecio, maxPrecio}) {
+        let filtrado = {vendedor: idVendedor};
+
+        if (term) {
+            filtrado.$or = [
+                {nombre: {$regex: term, $options: 'i'}},
+                {categorias: {$in: [term]}},
+                {descripcion: {$regex: term, $options: 'i'}},
+            ];
+        }
+
+        if (minPrecio !== undefined || maxPrecio !== undefined) {
+            filtrado.precio = {};
+            if (minPrecio !== undefined) filtrado.precio.$gte = minPrecio;
+            if (maxPrecio !== undefined) filtrado.precio.$lte = maxPrecio;
+        }
+
+        return this.model.find(filtrado, null, null);
+    }
 }
+
+
 

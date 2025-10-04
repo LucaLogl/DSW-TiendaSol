@@ -1,5 +1,6 @@
 import {Repository} from "./Repository.js";
 import {PedidoModel} from "../domain/pedido/Pedido.js";
+import { ErrorNotFound } from "../validation/errores/ErrorNotFound.js";
 
 export class PedidosRepository extends Repository {
 
@@ -40,15 +41,12 @@ export class PedidosRepository extends Repository {
     obtenerDe(idUsuario) {
         return this.model.find({
             $or: [
-                { "comprador.id": idUsuario },
-                { "vendedor.id": idUsuario }
+                { "comprador": idUsuario },
+                { "vendedor": idUsuario }
             ]
-        })
-            .then(pedidos => {
-
-                return pedidos;
-            });
+        }).populate('direccionEntrega.ubicacion');
     }
+
 
 }
 

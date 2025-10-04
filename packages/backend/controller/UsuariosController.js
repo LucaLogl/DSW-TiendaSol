@@ -27,7 +27,7 @@ export class UsuariosController{
 
     getPedidosDeUsuario = (req, res, next) => {
 
-         const idUsuario = Number(req.params.id);
+         const idUsuario = req.params.id;
 
          this.validator.checkObtenerPedidosUsuario(idUsuario)
              .then(() => {

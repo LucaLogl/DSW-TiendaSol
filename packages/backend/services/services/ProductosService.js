@@ -61,4 +61,7 @@ export class ProductosService{
         return this.productosRepository.actualizarStock(productos);
 
     }
+
+     obtenerPorVendedor(filtros) {
+        return this.productosRepository.obtenerPorVendedor(filtros);}
 }

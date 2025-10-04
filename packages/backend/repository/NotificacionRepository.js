@@ -33,6 +33,16 @@ export class NotificacionRepository extends Repository {
 
     }
 
+    existe(id) {
+        return super.existe(id);
+    }
+
+    obtenerNotisUsuario(idUsuario, estadoLeida) {
+        return super.obtenerTodos().then(notificaciones => {
+            return notificaciones.filter(noti => noti.usuario === idUsuario && noti.leida === estadoLeida);
+        });
+    }
+
 
 }
 

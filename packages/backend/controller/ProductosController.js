@@ -20,4 +20,34 @@ export class ProductosController{
             .then(producto => res.status(201).json(this.productosService.toDTO(producto)))
             .catch(error => next(error));
     }
+
+
+
+
+
+        obtenerPorVendedor = (req, res, next) => {
+        const { idVendedor } = req.params;
+        const {
+            search,
+            minPrice,
+            maxPrice,
+            page,
+            limit,
+            sort
+        } = req.query;
+        const vendedorId = Number(idVendedor);
+        const filtros = {
+            vendedor: vendedorId,
+            search,
+            minPrecio: minPrice ? Number(minPrice) : undefined,
+            maxPrecio: maxPrice ? Number(maxPrice) : undefined,
+            page: Number(page),
+            size: Number(limit),
+            sort
+        };
+        Promise.resolve(this.productosService.obtenerPorVendedor(filtros))
+            .then(resultado => res.status(200).json(resultado))
+            .catch(error => next(error));
+    };
+
 }

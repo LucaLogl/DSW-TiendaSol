@@ -58,13 +58,16 @@ export class PedidosService {
 
     obtenerPedidoPorID(id) {
         return this.pedidosRepository.obtenerPorID(id)
-            .then(pedido => pedido);
+            .then(pedido => pedido.populate(['direccionEntrega.ubicacion']));
     }
 
+
     actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo) {
-        return this.obtenerPedidoPorID(idPedido)
+        return this.pedidosRepository.obtenerPorID(idPedido)
+            .then(pedido => pedido.populate(['items.producto', 'direccionEntrega.ubicacion']))
             .then(pedido =>
-                this.obtenerUsuario(idUsuario).then(usuario => {
+                this.obtenerUsuario(idUsuario)
+                    .then(usuario => {
                     const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
                     const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
                     pedido.actualizarEstado(estadoNuevo, cambio);
@@ -76,7 +79,8 @@ export class PedidosService {
 
 
     obtenerPedidosDeUsuario(idUsuario) {
-        return this.pedidosRepository.obtenerDe(idUsuario).then(pedidos => pedidos);
+        return this.pedidosRepository.obtenerDe(idUsuario)
+            .then(pedidos => pedidos);
     }
 
     toDTO(pedidoModel){
@@ -94,9 +98,10 @@ export class PedidosService {
     }
 
     puedePasarAEstado(idPedido, nuevoEstado) {
-        const pedido = this.obtenerPedidoPorID(idPedido);
 
-        return this.estadoPedidosService.puedePasarAEstado(pedido.estado, nuevoEstado);
+        return this.obtenerPedidoPorID(idPedido).then(pedido =>
+            this.estadoPedidosService.puedePasarAEstado(pedido.estado, nuevoEstado)
+        );
     }
 
     esPedidoDe(idPedido, idUsuario) {

@@ -42,9 +42,9 @@ export class Pedido {
     }*/
 
     actualizarEstado(nuevoEstado, cambio) {
-        this.estado = nuevoEstado;
+        this.estado = nuevoEstado.estadoPedido;
         this.historialEstados.push(cambio);
-        this.estado.accion(this);
+        nuevoEstado.accion(this);
     }
 
 }

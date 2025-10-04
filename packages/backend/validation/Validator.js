@@ -6,6 +6,7 @@ import {ProductosService} from "../services/services/ProductosService.js";
 import {TipoUsuario} from "../domain/usuario/TipoUsuario.js";
 import * as z from "zod";
 import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js";
+import {NotificacionService} from "../services/services/NotificacionService.js";
 
 export class Validator {
 
@@ -14,6 +15,7 @@ export class Validator {
         this.usuariosService = UsuariosService.instance();
         this.pedidosService = PedidosService.instance();
         this.productosService = ProductosService.instance();
+        this.notificacionService = NotificacionService.instance();
     }
 
     static instance() {
@@ -47,6 +49,7 @@ export class Validator {
     checkObtenerPedidosUsuario(idUsuario) {
 
         return this.validarUsuario(idUsuario)
+            /*
             .then(() => {
                 return this.usuariosService.esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR);
             })
@@ -55,6 +58,7 @@ export class Validator {
                     throw new ErrorForbidden("ERROR: No tiene permiso para consultar el historial de pedidos.");
                 }
             });
+             */
     }
 
     checkBodyBuscarPedido(idPedido) {
@@ -73,11 +77,17 @@ export class Validator {
             });
     }
 
+    checkBodyNotiComoLeida(idNoti) {
+        this.validarNoti(idNoti);
+    }
+
+    checkBodyObtenerNotiUsuario(idUsuario) {
+        return this.validarUsuario(idUsuario);
+    }
+
     conseguirUsuario(idUsuario) {
         return this.usuariosService.obtenerPor(idUsuario);
     }
-
-
 
     validarUsuario(data){
         return this.usuariosService.existeUsuario(data)
@@ -86,13 +96,19 @@ export class Validator {
         });
     }
 
+    validarNoti(idNoti){
+        return this.notificacionService.existeNoti(idNoti)
+            .then(existe => {
+                if(!existe) {throw new ErrorNotFound("ERROR: No se encontró la notificación con id " + idNoti );}
+            });
+    }
+
     validarProducto(item){
         return this.productosService.existeProducto(item.producto)
             .then(existe => {
                 if(!existe) {throw new ErrorNotFound("ERROR: No se encontró el producto con id " + item.producto );}
             });
     }
-
 
     validarPedido(idPedido) {
         return this.pedidosService.existePedido(idPedido)

@@ -54,7 +54,7 @@ export class PedidosController{
 
     cambiarEstadoPedido = (req, res, next) => {
         const body = req.body;
-        const idPedido = Number(req.params.idPedido);
+        const idPedido = req.params.idPedido;
         const { idUsuario, nuevoEstado, motivo } = this.mapper.schemaOf(body, cambioEstadoPedidoSchema);
 
         this.validator.checkBodyCambioEstadoPedido(idPedido, idUsuario, nuevoEstado)

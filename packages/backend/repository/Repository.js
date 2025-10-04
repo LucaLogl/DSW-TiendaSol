@@ -53,6 +53,10 @@ export class Repository {
             });
     }
 
+    obtenerTodos() {
+        return this.model.find();
+    }
+
     existe(id) {
         return this.model.exists({_id: id })
             .then(result => !!result)

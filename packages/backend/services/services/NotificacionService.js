@@ -30,9 +30,22 @@ export class NotificacionService {
     notificarUsuarioCreacionPedido(pedidoModel) {
 
         const notiVendedor = this.notificacionFactory.crearSegunPedido(pedidoModel);
-
-        //this.notificacionRepository.agregarNotificacion(pedido.vendedor, notiVendedor);
         return this.notificacionRepository.agregar(notiVendedor);
     }
+
+    existeNoti(idNoti) {
+        return this.notificacionRepository.existe(idNoti);
+    }
+
+    marcarComoLeida(idNoti) {
+        const noti = this.notificacionRepository.obtenerPorID(idNoti);
+        noti.marcarComoLeida();
+        return this.notificacionRepository.actualizar(noti);
+    }
+
+    obtenerNotisUsuario(idUsuario, estadoLeida) {
+        return this.notificacionRepository.obtenerNotisUsuario(idUsuario, estadoLeida);
+    }
+
 }
 

@@ -16,6 +16,7 @@ export class Producto {
         this.categorias = categorias;
         this.precio = precio;
         this.moneda = moneda;
+        this.cantInicial = stock; //para poder ordenar por mas vendidos
         this.stock = stock;
         this.imagenes = imagenes;
         //this.archivo = archivo;
