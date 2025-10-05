@@ -3,6 +3,7 @@ import {Mapper} from "./Mapper.js";
 import {UsuariosService} from "../services/services/UsuariosService.js";
 import {cambioEstadoPedidoSchema, usuarioSchema} from "./Schemas.js";
 import {PedidoDTO} from "../presentation/PedidoDTO.js";
+import {NotificacionDTO} from "../presentation/NotificacionDTO.js";
 
 export class UsuariosController{
      constructor() {
@@ -33,13 +34,49 @@ export class UsuariosController{
              .then(() => {
              return this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
              })
-             .then(pedidosUsuario => {
-                 const pedidosDTO = pedidosUsuario.map(pedido => new PedidoDTO(pedido));
-                 res.status(200).json(pedidosDTO);
-             })
+             .then(pedidosUsuario => res.status(200).json(pedidosUsuario))
              .catch(error => {
                  next(error);
              });
 
+    }
+
+    /*obtenerNoLeidasDeUsuario = (req, res, next) => {
+        const idUsuario = req.params.idUsuario;
+
+        this.validator.checkObtenerNotiUsuario(idUsuario)
+            .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, false))
+            .then(notificaciones => res.status(200).json(notificaciones))
+            .catch(error => next(error));
+    }
+
+    obtenerLeidasDeUsuario = (req, res, next) => {
+        const idUsuario = req.params.idUsuario;
+
+        this.validator.checkObtenerNotiUsuario(idUsuario)
+            .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, true))
+            .then(notificaciones =>  res.status(200).json(notificaciones))
+            .catch(error => next(error));
+    }*/
+
+    obtenerNotificacionesDeUsuario = (req, res, next) => {
+        const idUsuario = req.params.idUsuario;
+        //Es una string o undefined. hay que hacerlo bool
+        const estadoLeidaQuery = req.query.estadoLeida;
+
+        let estadoLeidaFiltro = null;
+
+        // Convertir la string del query parameter a booleano, si está presente.
+        if (estadoLeidaQuery !== undefined) {
+            estadoLeidaFiltro = estadoLeidaQuery.toLowerCase() === 'true';
+        }
+        else estadoLeidaFiltro = false;
+        //si es undefined, trae las no leidas por defecto
+
+        this.validator.checkObtenerNotiUsuario(idUsuario)
+            // El Service recibe el ID y el filtro booleano (true/false/null)
+            .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, estadoLeidaFiltro))
+            .then(notificaciones => res.status(200).json(notificaciones))
+            .catch(error => next(error));
     }
 }

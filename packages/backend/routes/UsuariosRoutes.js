@@ -18,5 +18,9 @@ export default function usuariosRoutes(){
     // Obtener pedidos de un usuario
     router.get(path + "/:id/pedidos", controller.getPedidosDeUsuario)
 
+    //Obtener lista de notificacions de usuario (ej: /usuarios/123/notificaciones?estadoLeida=true)
+    router.get(path + "/:idUsuario/notificaciones", controller.obtenerNotificacionesDeUsuario);
+
+
     return router;
 }

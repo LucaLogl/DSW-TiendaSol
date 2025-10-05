@@ -1,0 +1,233 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Productos",
+    "version": "2.0.0",
+    "description": "Documentación de la API para manejar productos"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "paths": {
+    "/productos": {
+      "post": {
+        "summary": "Crear un producto",
+        "tags": ["Productos"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vendedor": {
+                    "type": "string",
+                    "example": "652fabc1234e56789d012345"
+                  },
+                  "nombre": {
+                    "type": "string",
+                    "example": "Sillón de cuero"
+                  },
+                  "titulo": {
+                    "type": "string",
+                    "example": "Sillón reclinable premium"
+                  },
+                  "descripcion": {
+                    "type": "string",
+                    "example": "Sillón tapizado en cuero natural, ideal para sala de estar"
+                  },
+                  "categorias": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": ["Muebles", "Living"]
+                  },
+                  "precio": {
+                    "type": "number",
+                    "example": 249999.99
+                  },
+                  "moneda": {
+                    "type": "string",
+                    "example": "PESOS_ARS"
+                  },
+                  "stock": {
+                    "type": "integer",
+                    "example": 10
+                  },
+                  "imagenes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": ["imagen1.jpg", "imagen2.jpg"]
+                  },
+                  "archivo": {
+                    "type": "string",
+                    "description": "Archivo de imagen del producto (opcional)",
+                    "example": "sillon.jpg"
+                  }
+                },
+                "required": ["vendedor", "nombre", "precio", "moneda", "stock"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Producto creado correctamente"
+          },
+          "400": {
+            "description": "Datos inválidos en la solicitud"
+          },
+          "404": {
+            "description": "Vendedor no encontrado"
+          }
+        }
+      }
+    },
+    "/productos/vendedor/{idVendedor}": {
+      "get": {
+        "summary": "Obtener productos de un vendedor con filtros opcionales",
+        "tags": ["Productos"],
+        "parameters": [
+          {
+            "name": "idVendedor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID del vendedor"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filtrar por producto que contenga este texto"
+          },
+          {
+            "name": "minPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Precio mínimo"
+          },
+          {
+            "name": "maxPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Precio máximo"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+                "type": "integer",
+                "default": 1,
+                "minimum": 1
+            },
+            "description": "Número de página para paginación (por defecto 1)"
+          },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "integer",
+                    "default": 10,
+                    "minimum": 1,
+                    "maximum": 100
+                },
+                "description": "Cantidad de productos por página (por defecto 10, máximo 100)"
+            },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["precio_asc", "precio_desc", "mas_vendido"]
+            },
+            "description": "Ordenar por precio (asc o desc) o por más vendido"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de productos del vendedor obtenida correctamente"
+          },
+          "404": {
+            "description": "Vendedor no encontrado"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProductoDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "652fabcd1234567890abcdef"
+          },
+          "vendedor": {
+            "type": "string",
+            "example": "652fabc1234e56789d012345"
+          },
+          "nombre": {
+            "type": "string",
+            "example": "Sillón reclinable premium"
+          },
+          "titulo": {
+            "type": "string",
+            "example": "Sillón de cuero natural"
+          },
+          "descripcion": {
+            "type": "string",
+            "example": "Tapizado en cuero, con patas de madera lustrada"
+          },
+          "categorias": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Muebles", "Sala"]
+          },
+          "precio": {
+            "type": "number",
+            "example": 249999.99
+          },
+          "moneda": {
+            "type": "string",
+            "example": "ARS"
+          },
+          "stock": {
+            "type": "integer",
+            "example": 10
+          },
+          "imagenes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": ["imagen1.jpg", "imagen2.jpg"]
+          }
+        }
+      }
+    }
+  }
+}

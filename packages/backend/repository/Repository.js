@@ -27,15 +27,6 @@ export class Repository {
         return model.save();
     }
 
-    /*
-    eliminar(id) {
-        const index = this.items.findIndex(item => item.id === id);
-        if (index === -1) {
-            throw new Error(`No se encontró entidad con id ${id}`);
-        }
-        this.items.splice(index, 1);
-    }
-    */
     eliminar(id) {
         return this.model.findByIdAndDelete(id)
             .then(result => {

@@ -14,7 +14,6 @@ export class PedidosRepository extends Repository {
         return this._singleton;
     }
 
-
     agregar(pedido) {
         return super.agregar({
             comprador: pedido.comprador,
@@ -30,14 +29,6 @@ export class PedidosRepository extends Repository {
             .then(savedEntity => savedEntity.populate(['comprador', 'vendedor', 'direccionEntrega.ubicacion']));
     }
 
-    //metodo extra de este repositorio
-    /*obtenerDe(idUsuario) {
-
-        return this.pedidos.filter(
-            (pedido) => pedido.comprador.id === idUsuario || pedido.vendedor.id === idUsuario
-        );
-     }*/
-
     obtenerDe(idUsuario) {
         return this.model.find({
             $or: [
@@ -47,36 +38,10 @@ export class PedidosRepository extends Repository {
         }).populate('direccionEntrega.ubicacion');
     }
 
+    obtenerPorID(id) {
+        return super.obtenerPorID(id)
+            .then(pedido => pedido.populate(['items.producto', 'direccionEntrega.ubicacion']));
+    }
+
 
 }
-
-
-/*obtenerPorID(id) {
-    return new Promise((resolve, reject) => {
-        const pedido = this.pedidos.find(pedido => pedido.id === id);
-        if (!pedido) {
-            return reject(new Error(`Pedido con id ${id} no encontrado`));
-        }
-        resolve(pedido);
-    });
-}*/
-
-/*obtenerDe(idUsuario) {
-    return new Promise((resolve) => {
-        const pedidosUsuario = this.pedidos.filter(
-            (pedido) =>
-                pedido.comprador.id === idUsuario ||
-                pedido.vendedor.id === idUsuario
-        );
-        resolve(pedidosUsuario);
-    });
-}*/
-
-/*
-agregarPedido(nuevoPedido) {
-    return new Promise((resolve) => {
-        this.pedidos.push(nuevoPedido);
-        resolve(nuevoPedido);
-        });
-    }
-* */

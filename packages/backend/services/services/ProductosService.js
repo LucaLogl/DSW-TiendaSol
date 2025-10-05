@@ -62,6 +62,16 @@ export class ProductosService{
 
     }
 
-     obtenerPorVendedor(filtros) {
-        return this.productosRepository.obtenerPorVendedor(filtros);}
+     obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort) {
+        return this.productosRepository.obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
+            .then(productos => {
+                const productosDTO = productos.map(producto => this.toDTO(producto));
+                return {
+                    productos: productosDTO,
+                    page: pageNumber ?? 1,
+                    size: sizeNumber ?? this.productosRepository.defaultSize,
+                    total: productosDTO.length
+                };
+            });
+    }
 }

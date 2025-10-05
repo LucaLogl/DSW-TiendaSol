@@ -1,0 +1,214 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Pedidos",
+    "version": "2.0.0",
+    "description": "Documentación de la API para manejar pedidos"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "paths": {
+    "/pedidos": {
+      "post": {
+        "summary": "Crear un pedido",
+        "tags": ["Pedidos"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "comprador": {
+                    "type": "string",
+                    "example": "652fabc1234e56789d012345"
+                  },
+                  "vendedor": {
+                    "type": "string",
+                    "example": "672fabc1234e56789d012345"
+                  },
+                  "moneda": {
+                    "type": "string",
+                    "enum": ["PESOS_ARG", "DOLAR_USA", "REAL"],
+                    "example": "PESOS_ARG"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "productoId": {
+                          "type": "string",
+                          "example": "6530abc9876f54321d098765"
+                        },
+                        "cantidad": {
+                          "type": "number",
+                          "example": 2
+                        },
+                        "precioUnitario": {
+                          "type": "number",
+                          "example": 1500.75
+                        }
+                      },
+                      "required": ["productoId", "cantidad"]
+                    }
+                  },
+                  "direccionEntrega": {
+                    "type": "object",
+                    "properties": {
+                      "calle": { "type": "string", "example": "Calle Falsa" },
+                      "altura": { "type": "number", "example": 123 },
+                      "codigoPostal": { "type": "string", "example": "C1234ABC" },
+                      "coordenadas": {
+                        "type": "object",
+                        "properties": {
+                          "lat": { "type": "number", "example": -34.6037 },
+                          "lon": { "type": "number", "example": -58.3816 }
+                        },
+                        "required": ["lat", "lon"]
+                      }
+                    },
+                    "required": ["calle", "altura", "codigoPostal", "coordenadas"]
+                  }
+                },
+                "required": ["comprador", "vendedor", "moneda", "items", "direccionEntrega"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Pedido creado correctamente",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Pedido" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}": {
+      "get": {
+        "summary": "Obtener un pedido por ID",
+        "tags": ["Pedidos"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "ID del pedido"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido encontrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Pedido" }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido no encontrado"
+          }
+        }
+      }
+    },
+    "/pedidos/{idPedido}": {
+      "patch": {
+        "summary": "Cambiar estado de un pedido",
+        "tags": ["Pedidos"],
+        "parameters": [
+          {
+            "name": "idPedido",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "ID del pedido a modificar"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idUsuario": { "type": "string", "example": "652fabc1234e56789d012345" },
+                  "nuevoEstado": {
+                    "type": "string",
+                    "enum": ["PENDIENTE","CONFIRMADO","EN_PREPARACION","CANCELADO","ENVIADO","ENTREGADO"],
+                    "example": "ENVIADO"
+                  },
+                  "motivo": { "type": "string", "example": "Cambio por solicitud del cliente" }
+                },
+                "required": ["idUsuario","nuevoEstado","motivo"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estado del pedido actualizado correctamente",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Pedido" }
+              }
+            }
+          },
+          "400": { "description": "Estado inválido o error de validación" },
+          "403": { "description": "El pedido no puede pasar a ese estado" },
+          "404": { "description": "Pedido no encontrado" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Pedido": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "652fabcd1234567890abcdef" },
+          "comprador": { "type": "string" },
+          "vendedor": { "type": "string" },
+          "moneda": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productoId": { "type": "string" },
+                "cantidad": { "type": "number" },
+                "precioUnitario": { "type": "number"}
+              }
+            }
+          },
+          "estado": { "type": "string", "example": "PENDIENTE" },
+          "fechaCreacion": { "type": "string", "format": "date-time" },
+          "direccionEntrega": {
+            "type": "object",
+            "properties": {
+              "calle": { "type": "string" },
+              "altura": { "type": "number" },
+              "codigoPostal": { "type": "string" },
+              "coordenadas": {
+                "type": "object",
+                "properties": {
+                  "lat": { "type": "number" },
+                  "lon": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "required": ["id","comprador","vendedor","moneda","items","estado","fechaCreacion","direccionEntrega"]
+      }
+    }
+  }
+}

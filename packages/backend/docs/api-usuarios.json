@@ -1,0 +1,125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Usuarios",
+    "version": "1.0.0",
+    "description": "Documentación de la API para manejar usuarios"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "paths": {
+    "/usuarios/vendedores": {
+      "post": {
+        "summary": "Crear un vendedor",
+        "tags": ["Usuarios"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string", "example": "Juan Pérez" },
+                  "email": { "type": "string", "example": "juan@example.com" },
+                  "telefono": { "type": "number", "example": 123456},
+                  "tipo": { "type": "string", "enum": ["VENDEDOR"], "example": "VENDEDOR"}
+                },
+                "required": ["nombre", "email", "telefono", "tipo"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Vendedor creado correctamente" }
+        }
+      }
+    },
+    "/usuarios/compradores": {
+      "post": {
+        "summary": "Crear un comprador",
+        "tags": ["Usuarios"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string", "example": "María López" },
+                  "email": { "type": "string", "example": "maria@example.com" },
+                  "telefono": { "type": "number", "example": 123456},
+                  "tipo": { "type": "string", "enum": ["COMPRADOR"],"example": "COMPRADOR"}
+                },
+                "required": ["nombre", "email", "telefono", "tipo"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Comprador creado correctamente" }
+        }
+      }
+    },
+    "/usuarios/{id}/pedidos": {
+      "get": {
+        "summary": "Obtener pedidos de un usuario",
+        "tags": ["Usuarios"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "ID del usuario"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de pedidos del usuario" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/usuarios/{idUsuario}/notificaciones/noLeidas": {
+      "get": {
+        "summary": "Obtener notificaciones sin leer de un usuario",
+        "tags": ["Usuarios"],
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "ID del usuario"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de notificaciones sin leer" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/usuarios/{idUsuario}/notificaciones/leidas": {
+      "get": {
+        "summary": "Obtener notificaciones leídas de un usuario",
+        "tags": ["Usuarios"],
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "ID del usuario"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de notificaciones leídas" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    }
+  }
+}

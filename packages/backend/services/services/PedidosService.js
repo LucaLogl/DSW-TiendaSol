@@ -57,14 +57,12 @@ export class PedidosService {
     }
 
     obtenerPedidoPorID(id) {
-        return this.pedidosRepository.obtenerPorID(id)
-            .then(pedido => pedido.populate(['direccionEntrega.ubicacion']));
+        return this.pedidosRepository.obtenerPorID(id);
     }
 
 
     actualizarEstado(idPedido, nuevoEstado, idUsuario, motivo) {
         return this.pedidosRepository.obtenerPorID(idPedido)
-            .then(pedido => pedido.populate(['items.producto', 'direccionEntrega.ubicacion']))
             .then(pedido =>
                 this.obtenerUsuario(idUsuario)
                     .then(usuario => {
@@ -80,14 +78,15 @@ export class PedidosService {
 
     obtenerPedidosDeUsuario(idUsuario) {
         return this.pedidosRepository.obtenerDe(idUsuario)
-            .then(pedidos => pedidos);
+            .then(pedidos => pedidos.map(pedido => this.toDTO(pedido)));
     }
 
-    toDTO(pedidoModel){
-        return new PedidoDTO(pedidoModel);
-    }
+
 
     // ---------------------- Auxiliares
+    toDTO(pedidoModel){
+             return new PedidoDTO(pedidoModel);
+    }
 
     obtenerUsuario(id) {
         return this.usuariosService.obtenerPor(id).then(usuario => usuario);

@@ -1,11 +1,12 @@
 import {Repository} from './Repository.js';
 import {NotificacionModel} from "../domain/Notificacion.js";
+import {model} from "mongoose";
 
 export class NotificacionRepository extends Repository {
 
     constructor() {
         super();
-        this.notificacionesPorUsuario = new Map();
+        //this.notificacionesPorUsuario = new Map();
 
         this.model=NotificacionModel;
     }
@@ -14,35 +15,16 @@ export class NotificacionRepository extends Repository {
         return this._singleton;
     }
 
-    agregarNotificacion(usuario, notificacion) {
-        if (!this.notificacionesPorUsuario.has(usuario)) {
-            this.notificacionesPorUsuario.set(usuario, []);
-        }
-        this.notificacionesPorUsuario.get(usuario).push(notificacion);
-    }
-
-    eliminar(notificacionId) {
-        for (let [usuario, notificaciones] of this.notificacionesPorUsuario) {
-            const index = notificaciones.findIndex(n => n.id === notificacionId);
-            if (index !== -1) {
-                notificaciones.splice(index, 1);
-            }else {
-                throw new Error(`Notificacion ${notificacionId}`); // el error menos claro ? TODO
-            }
-        }
-
-    }
-
-    existe(id) {
-        return super.existe(id);
+    actualizar(model) {
+        return super.actualizar(model).then(result => this.model.populate(result, "usuarioDestino"));
     }
 
     obtenerNotisUsuario(idUsuario, estadoLeida) {
-        return super.obtenerTodos().then(notificaciones => {
-            return notificaciones.filter(noti => noti.usuario === idUsuario && noti.leida === estadoLeida);
-        });
-    }
 
+         return this.model
+            .find({usuarioDestino: idUsuario, leida: estadoLeida}, null, null)
+            .populate("usuarioDestino");
+    }
 
 }
 

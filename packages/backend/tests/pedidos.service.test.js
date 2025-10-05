@@ -12,165 +12,238 @@ import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js
 import {DireccionEntrega} from "../domain/pedido/DireccionEntrega.js";
 import {Coordenadas} from "../domain/ubicacion/Coordenadas.js";
 import {ItemPedido} from "../domain/pedido/ItemPedido.js";
+import {PedidosFactory} from "../services/factories/PedidosFactory.js";
+import {UsuariosService} from "../services/services/UsuariosService.js";
+import {ObjectId} from "mongodb";
 
 describe('Pedidos Service Tests', () => {
 
     let pedidosService;
+    let repoMock;
+    let factoryMock;
     let productosService;
+    let estadosService;
+    let usuariosService;
 
     beforeEach(() => {
 
+        repoMock =  PedidosRepository.instance();
+        factoryMock= PedidosFactory.instance();
+        estadosService = EstadoPedidosService.instance();
+        productosService = ProductosService.instance();
+        usuariosService = UsuariosService.instance();
+
+        jest.clearAllMocks();
+        repoMock.agregar = jest.fn(pedido => Promise.resolve({ ...pedido, id: Math.floor(Math.random() * 1000) }));
+        repoMock.existe = jest.fn(id => Promise.resolve(id === 1));
+        repoMock.obtenerPorID = jest.fn(id => Promise.resolve({
+            id,
+            comprador: { nombre: "Comprador de prueba" },
+            vendedor: { nombre: "Vendedor de prueba" },
+            items: [{ producto: { nombre: "Producto de prueba" }, cantidad: 2, precioUnitario: 100 }],
+            total: 200,
+            moneda: "PESOS_ARG",
+            direccionEntrega: { calle: "Calle Falsa", altura: 123 },
+            estado: { estadoPedido: "PENDIENTE", sgtesEstadosPosibles: ["CANCELADO", "CONFIRMADO"] },
+            historialEstados: [],
+            actualizarEstado(estadoPedido, usuarioId, motivo) {
+                this.estado = estadoPedido;
+                this.historialEstados.push({ estadoPedido, fecha: new Date(), usuarioId, motivo });
+                return this;
+            }
+        }));
+        repoMock.actualizar = jest.fn(pedido => Promise.resolve({ ...pedido, actualizado: true }));
+        repoMock.obtenerDe = jest.fn(idUsuario => Promise.resolve([
+            {
+                "id": "665f1a2b3c4d5e6f7a8b9c0a",
+                "comprador": {
+                    "_id": `${idUsuario}`,
+                    "nombre": "Juan Pérez",
+                    "email": "juan.perez@email.com",
+                    "telefono": 123456789,
+                    "tipo": "COMPRADOR",
+                    "fechaAlta": "2024-06-01T12:34:56.789Z",
+                    "__v": 0
+                },
+                "vendedor": {
+                    "_id": "665b1f2e8c1a4e2b7c8j2g73",
+                    "nombre": "Tienda XYZ",
+                    "email": "tiendaxyz@email.com",
+                    "telefono": 123456789,
+                    "tipo": "VENDEDOR",
+                    "fechaAlta": "2024-08-03T12:34:56.789Z",
+                    "__v": 0
+                },
+                "items": [
+                    {
+                        "_id": "665f1a2b3c4d5e6f7a8b9c0d",
+                        "producto": "665f1a2b3c4d5e6f7a8b9c0e",
+                        "cantidad": 2,
+                        "precioUnitario": 100
+                    },
+                    {
+                        "_id": "665f1a2b3c4d5e6f7a8b9c0d",
+                        "producto": "665f1a2b3c4d5e6f7a8b9c0e",
+                        "cantidad": 7,
+                        "precioUnitario": 300
+                    }
+                ],
+                "total": 400,
+                "moneda": "PESOS_ARG",
+                "direccionEntrega": {
+                    "_id": "665b1e2f8c1a4e2b8c1a4e2b",
+                    "calle": "Ejemplo",
+                    "altura": 123,
+                    "piso": 2,
+                    "departamento": "A",
+                    "codigoPostal": "1234",
+                    "ubicacion": "665b1e2f8c1a4e2b8c1a4e2c" // Solo el ObjectId
+                },
+                "estado": "PENDIENTE",
+                "fechaCreacion": "2024-06-10T12:34:56Z",
+                "historialEstados": []
+            },
+            {
+                "id": "775f1a2b3c4d5e6f7a8b9c0b",
+                "comprador": {
+                    "_id": `${idUsuario}`,
+                    "nombre": "Juan Pérez",
+                    "email": "jjperez@gmail.com",
+                    "telefono": 123456789,
+                    "tipo": "COMPRADOR",
+                    "fechaAlta": "2024-06-01T12:34:56.789Z",
+                    "__v": 0
+                },
+                "vendedor": {
+                    "_id": "665b1f2e8c1a4e2b7c8j2g73",
+                    "nombre": "Tienda XYZ",
+                    "email": "ttienda@gmail.com",
+                    "telefono": 123456789,
+                    "tipo": "VENDEDOR",
+                    "fechaAlta": "2024-08-03T12:34:56.789Z",
+                    "__v": 0
+                },
+                "items": [
+                    {
+                        "_id": "775f1a2b3c4d5e6f7a8b9c0d",
+                        "producto": "775f1a2b3c4d5e6f7a8b9c0e",
+                        "cantidad": 1,
+                        "precioUnitario": 200
+                    }
+                ],
+                "total": 200,
+                "moneda": "PESOS_ARG",
+                "direccionEntrega": {
+                    "_id": "665b1e2f8c1a4e2b8c1a4e2b",
+                    "calle": "Ejemplo",
+                    "altura": 123,
+                    "piso": 2,
+                    "departamento": "A",
+                    "codigoPostal": "1234",
+                    "ubicacion": "665b1e2f8c1a4e2b8c1a4e2c" // Solo el ObjectId
+                },
+                "estado": "PENDIENTE",
+                "fechaCreacion": "2024-06-11T12:34:56Z",
+                "historialEstados": []
+            }
+        ]));
+
+        usuariosService.obtenerPor = jest.fn(id => Promise.resolve(
+            new Usuario({
+                id: id,
+                nombre: `Usuario ${id}`,
+                email: "prueba123@gmail.com",
+                telefono: 123456,
+                tipo: id % 2 === 0 ? "COMPRADOR" : "VENDEDOR",
+            })
+        ));
+        const vendedor = new Usuario({
+            //_id: "68e173b43b1400c7d562e193",
+            nombre: `Usuario`,
+            email: "prueba123@gmail.com",
+            telefono: 123456,
+            tipo:"VENDEDOR",
+        });
+        vendedor._id=new ObjectId("68e173b43b1400c7d562e193");
+
+        factoryMock.crearItems = jest.fn(itemsData => Promise.resolve(
+            itemsData.map(itemData => new ItemPedido(
+                new Producto(vendedor, `Producto ${itemData.producto}`, `Titulo para Producto ${itemData.producto}`
+                    , "descripcion", ["categoria 1"],50, "PESOS_ARG", 1000, []),
+                itemData.cantidad,
+                itemData.precioUnitario
+            ))
+        ));
+        factoryMock.crearDireccionEntrega = jest.fn(direccionData => Promise.resolve(()=>{
+             new DireccionEntrega(
+                direccionData.calle,
+                direccionData.altura,
+                direccionData.piso,
+                direccionData.departamento,
+                direccionData.codigoPostal,
+                null
+            )}
+        ));
 
         pedidosService = PedidosService.instance();
-        productosService = ProductosService.instance();
-        const repoUsuarios = UsuariosRepository.instance()
-        const repoProductos = ProductosRepository.instance();
-        const repoPedidos =  PedidosRepository.instance();
-        const estadoPedidosService= EstadoPedidosService.instance();
-
-        const vendedor= new Usuario(1, "Juan", "juan@gmail.com", 10101010, "VENDEDOR");
-
-        const comprador = new Usuario(
-            2,
-            "Ana Compradora",
-            "ana@compras.com",
-            9988776655,
-            "COMPRADOR"
-        );
-
-        repoUsuarios.agregar(vendedor);
-        repoUsuarios.agregar(comprador);
-
-
-        const productoEjemplo = new Producto(
-            1,
-            1,
-            'Producto de ejemplo',
-            'Título del producto',
-            'Descripción detallada del producto',
-            ['categoria1', 'categoria2'],
-            1000,
-            'PESOS_ARG',
-            50,
-            ['imagen1.jpg', 'imagen2.jpg'],
-            'archivo.pdf'
-        );
-
-        repoProductos.agregar(productoEjemplo);
-
-        const itemEjemplo1= new ItemPedido(productoEjemplo,1,500);
-        const itemEjemplo2 = new ItemPedido(productoEjemplo,2,150);
-        const direccionEjemplo2 = new DireccionEntrega("street",123,1,"A","1000", null);
-        const estadoEjemplo3 = estadoPedidosService.obtenerEstadoPedido("PENDIENTE");
-
-        const pedido1 = new Pedido (3,2,1,
-            [itemEjemplo1],500,"DOLAR_USA", direccionEjemplo2,estadoEjemplo3);
-
-        const pedido2 = new Pedido (
-            4,
-            2,
-            1,
-            [itemEjemplo2],
-            300,
-            "EUR",
-            new DireccionEntrega("Third Blvd",
-                789,
-                "3000", new Coordenadas(-36.7890,-60.1234)
-            ),
-            estadoPedidosService.obtenerEstadoPedido("PENDIENTE")
-        );
-
-        repoPedidos.agregar(pedido1);
-        repoPedidos.agregar(pedido2);
+        pedidosService.pedidosRepository = repoMock;
+        pedidosService.estadoPedidosService = estadosService;
+        pedidosService.pedidosFactory = factoryMock;
+        pedidosService.productosService = productosService;
+        pedidosService.usuariosService = usuariosService;
 
     });
 
     describe('Crear pedido', () => {
 
         it('Debería crear un pedido correctamente', () => {
-            const pedidoData = {
-                "comprador": 2,
-                "vendedor": 1,
-                "items": [
-                    {
-                        "producto": 1,
-                        "cantidad": 10,
-                        "precioUnitario": 20
-                    }
-                ],
-                "total": 400,
-                "moneda": "PESOS_ARG",
-                "direccionEntrega": {
-                    "calle": "Main St",
-                    "altura": 123,
-                    "codigoPostal": "1000",
-                    "coordenadas": {
-                        "lat": -34.6037,
-                        "lon": -58.3816
+            const pedidoData =
+                {
+                    "comprador": "68e173af3b1400c7d562e192",
+                    "vendedor": "68e173b43b1400c7d562e193",
+                    "moneda": "PESOS_ARG",
+                    "items": [
+                        {
+                            "producto": "68e173cd3b1400c7d562e19d",
+                            "cantidad": 2,
+                            "precioUnitario": 2500
+                        },
+                        {
+                            "producto": "68e173c63b1400c7d562e198",
+                            "cantidad": 1,
+                            "precioUnitario": 3000
+                        }
+                    ],
+                    "direccionEntrega": {
+                        "calle": "Avenida Siempre Viva",
+                        "altura": 742,
+                        "codigoPostal": "1234",
+                        "coordenadas": {
+                            "lat": -34.6037,
+                            "lon": -58.3816
+                        }
                     }
                 }
-            }
 
             return pedidosService.crearPedido(pedidoData)
                 .then(pedido => {
                     expect(pedido.vendedor).toBeTruthy();
                     expect(pedido.comprador).toBeTruthy();
-                    expect(pedido.items.length).toBe(1);
-                    expect(pedido.total).toBe(400);
+                    expect(pedido.items.length).toBe(2);
+                    expect(pedido.total).toBe(8000);
                     expect(pedido.direccionEntrega).toBeTruthy();
-                    expect(pedido.id).toBe(1);
                 });
         });
-
-        it('Debería crearse un nuevo pedido con un id autoincrementado', () => {
-
-            const pedidoData = {
-                "comprador": 2,
-                "vendedor": 1,
-                "items": [
-                    {
-                        "producto": 1,
-                        "cantidad": 14,
-                        "precioUnitario": 30
-                    }
-                ],
-                "total": 500,
-                "moneda": "REAL",
-                "direccionEntrega": {
-                    "calle": "Backer Strasse",
-                    "altura": 123,
-                    "codigoPostal": "120",
-                    "coordenadas": {
-                        "lat": -44.6037,
-                        "lon": -88.3816
-                    }
-                }
-            }
-
-            return pedidosService.crearPedido(pedidoData)
-                .then(pedido => {
-                    expect(pedido.id).toBe(2);
-                });
-
-        });
-        it('Deberia actualizarse el stock del producto', () => {
-
-            const producto = productosService.obtenerPorID(1);
-            const expectedStock = 50 - 10 - 14
-            expect(producto.stock).toBe(expectedStock);
-        })
-
-
     })
 
     describe('Obtener pedido por ID', () => {
 
         it('Debería recibir el pedido si existe', () => {
-            const pedido = pedidosService.obtenerPedidoPorID(3);
-
-            expect(pedido).not.toBeNull();
-
-            expect(pedido.items.length).toBe(1);
+            return pedidosService.obtenerPedidoPorID(3)
+                .then(pedido => {
+                    expect(pedido).not.toBeNull();
+                    expect(pedido.items.length).toBe(1);
+                });
         })
 
     })

@@ -19,10 +19,6 @@ routes.forEach(route => {
     app.use(route);
 });
 
-//Health check
-app.get("/health-check", (req, res) => {
-    res.status(200).send("OK");
-});
 
 app.use(errorHandler);
 
@@ -31,5 +27,5 @@ app.listen(PORT, () => {
     console.log(`Listening on ${PORT}`);
 });
 
-MongoDBClient.connect();
+MongoDBClient.instance().connect();
 

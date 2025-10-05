@@ -4,8 +4,6 @@ import { PedidosService } from "../services/services/PedidosService.js";
 import { UsuariosService } from "../services/services/UsuariosService.js";
 import {ProductosService} from "../services/services/ProductosService.js";
 import {TipoUsuario} from "../domain/usuario/TipoUsuario.js";
-import * as z from "zod";
-import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js";
 import {NotificacionService} from "../services/services/NotificacionService.js";
 
 export class Validator {
@@ -78,10 +76,14 @@ export class Validator {
     }
 
     checkBodyNotiComoLeida(idNoti) {
-        this.validarNoti(idNoti);
+        return this.validarNoti(idNoti);
     }
 
-    checkBodyObtenerNotiUsuario(idUsuario) {
+    checkObtenerNotiUsuario(idUsuario) {
+        return this.validarUsuario(idUsuario);
+    }
+
+    checkObtenerProductos(idUsuario) {
         return this.validarUsuario(idUsuario);
     }
 

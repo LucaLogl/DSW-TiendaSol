@@ -9,13 +9,7 @@ export default function notificacionesRoutes(){
     const controller = NotificacionesController.instance();
 
     //Marcar Noti como leida
-    router.patch(path, controller.marcarComoLeida)
-
-    //Obtener lista de notificacions sin leer de usuario
-    router.get(path+"/usuario/:idUsuario", controller.obtenerNoLeidasDeUsuario)
-
-    //Obtener lista de notificacions leidas de usuario
-    router.get(path+"/leidas/usuario/:idUsuario", controller.obtenerLeidasDeUsuario)
+    router.patch(path + "/:idNotificacion", controller.marcarComoLeida)
 
     return router;
 }

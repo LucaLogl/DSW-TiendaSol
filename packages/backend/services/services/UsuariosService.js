@@ -3,6 +3,7 @@ import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {Usuario} from "../../domain/usuario/Usuario.js";
 import {PedidosRepository} from "../../repository/PedidosRepository.js";
 import {pedidosService} from "./PedidosService.js";
+import {notificacionService} from "./NotificacionService.js";
 
 export class UsuariosService {
 
@@ -26,6 +27,7 @@ export class UsuariosService {
         return this.usuariosRepository.obtenerPorID(id).then(usuario => usuario);
     }
 
+
     existeUsuario(idUsuario) {
         return this.usuariosRepository.existe(idUsuario)
             .then(existeUsuario => existeUsuario);
@@ -39,6 +41,10 @@ export class UsuariosService {
     obtenerPedidosDeUsuario(idUsuario) {
         return pedidosService.obtenerPedidosDeUsuario(idUsuario)
             .then(pedidos => pedidos);
+    }
+
+    obtenerNotisUsuario(idUsuario, estadoLeida) {
+        return notificacionService.obtenerNotisUsuario(idUsuario, estadoLeida);
     }
 
 }

@@ -21,12 +21,8 @@ export class ProductosController{
             .catch(error => next(error));
     }
 
-
-
-
-
-        obtenerPorVendedor = (req, res, next) => {
-        const { idVendedor } = req.params;
+    obtenerPorVendedor = (req, res, next) => {
+        const idVendedor  = req.params.idVendedor;
         const {
             search,
             minPrice,
@@ -35,17 +31,18 @@ export class ProductosController{
             limit,
             sort
         } = req.query;
-        const vendedorId = Number(idVendedor);
+
         const filtros = {
-            vendedor: vendedorId,
+            vendedor: idVendedor,
             search,
             minPrecio: minPrice ? Number(minPrice) : undefined,
-            maxPrecio: maxPrice ? Number(maxPrice) : undefined,
-            page: Number(page),
-            size: Number(limit),
-            sort
+            maxPrecio: maxPrice ? Number(maxPrice) : undefined
         };
-        Promise.resolve(this.productosService.obtenerPorVendedor(filtros))
+        const pageNumber = page ? Number(page) : undefined;
+        const sizeNumber = limit ? Number(limit) : undefined;
+
+        this.validator.checkObtenerProductos(idVendedor)
+            .then(() => this.productosService.obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort))
             .then(resultado => res.status(200).json(resultado))
             .catch(error => next(error));
     };

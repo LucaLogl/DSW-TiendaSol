@@ -2,6 +2,7 @@ import {NotificacionFactory} from "../factories/NotificacionFactory.js";
 import {NotificacionRepository} from "../../repository/NotificacionRepository.js";
 import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {UsuariosRepository} from "../../repository/UsuariosRepository.js";
+import {NotificacionDTO} from "../../presentation/NotificacionDTO.js";
 
 export class NotificacionService {
 
@@ -38,14 +39,20 @@ export class NotificacionService {
     }
 
     marcarComoLeida(idNoti) {
-        const noti = this.notificacionRepository.obtenerPorID(idNoti);
-        noti.marcarComoLeida();
-        return this.notificacionRepository.actualizar(noti);
+        return this.notificacionRepository.obtenerPorID(idNoti)
+            .then(noti => {
+                noti.marcarComoLeida();
+                return this.notificacionRepository.actualizar(noti);
+            })
+            .then(notiActualizada => new NotificacionDTO(notiActualizada));
     }
 
     obtenerNotisUsuario(idUsuario, estadoLeida) {
-        return this.notificacionRepository.obtenerNotisUsuario(idUsuario, estadoLeida);
+        return this.notificacionRepository.obtenerNotisUsuario(idUsuario, estadoLeida)
+            .then(notificaciones => notificaciones.map(n => new NotificacionDTO(n)));
     }
 
 }
+
+export const notificacionService = NotificacionService.instance();
 
