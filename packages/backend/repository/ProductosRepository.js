@@ -9,7 +9,7 @@ export class ProductosRepository extends Repository {
         this.productos; // referencia a la colección genérica
         this.model = ProductoModel; // referencia al modelo de Mongoose
         this.defaultPage = 0;
-        this.defaultSize = 10;
+        this.defaultSize = 10
     }
 
     static instance() {
@@ -45,21 +45,27 @@ export class ProductosRepository extends Repository {
     }
 
     ordernarProductos(productos, sort) {
-
+        sort = sort.replace(/^"+|"+$/g, '');
         if (sort === "precio_asc") {
-            return productos.sort({ precio: 1 });
+            return Promise.resolve(productos.sort({ precio: 1 }));
         } else if (sort === "precio_desc") {
-            return productos.sort({ precio: -1 });
+            return Promise.resolve(productos.sort({ precio: -1 }));
         } else if (sort === "mas_vendido") {
-            return productos.sort((a, b) => (b.cantInicial - b.stock || 0) - (a.cantInicial - a.stock || 0));
+            return productos.then(arr =>
+                arr.sort((a, b) => {
+                    const vendidosA = (a.cantInicial ?? 0) - (a.stock ?? 0);
+                    const vendidosB = (b.cantInicial ?? 0) - (b.stock ?? 0);
+                    return vendidosB - vendidosA;
+                })
+            );
         }
         return productos;
     }
 
     paginarResultado(query, page, size) {
-        const finalPage = page ?? this.defaultPage;
-        const finalSize = size ?? this.defaultSize;
-        return query.skip(finalPage * finalSize).limit(finalSize);
+        return query.then(arr =>
+            arr.slice(page * size, (page + 1) * size)
+        );
     }
 
 
@@ -80,8 +86,6 @@ export class ProductosRepository extends Repository {
             if (minPrecio !== undefined) filtrado.precio.$gte = minPrecio;
             if (maxPrecio !== undefined) filtrado.precio.$lte = maxPrecio;
         }
-        console.log(term);
-        console.log(filtrado);
 
         return this.model.find(filtrado, null, null);
     }

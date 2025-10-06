@@ -59,8 +59,8 @@ export const schemaProducto = new Schema({
     //archivo: {type: String, required: false}, //???
     fechaAlta: {type: Date, required: true},
     fechaModificacion: {type: Date, required: true},
-    activo: {type: Boolean, required: true}
-
+    activo: {type: Boolean, required: true},
+    cantInicial: {type: Number, required: true, min: 0}
 });
 
 schemaProducto.loadClass(Producto);

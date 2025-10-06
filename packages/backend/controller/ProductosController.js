@@ -28,7 +28,7 @@ export class ProductosController{
             minPrice,
             maxPrice,
             page,
-            limit,
+            limit, //size pag
             sort
         } = req.query;
 

@@ -8,6 +8,8 @@ export class ProductosService{
     constructor() {
         this.productosRepository = ProductosRepository.instance();
         this.usuariosService = UsuariosService.instance();
+        this.defaultPage = 0;
+        this.defaultSize = 10;
     }
 
     static instance(){
@@ -63,13 +65,16 @@ export class ProductosService{
     }
 
      obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort) {
+        pageNumber = pageNumber ?? this.defaultPage;
+        sizeNumber = sizeNumber ?? this.defaultSize;
+
         return this.productosRepository.obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
             .then(productos => {
                 const productosDTO = productos.map(producto => this.toDTO(producto));
                 return {
                     productos: productosDTO,
-                    page: pageNumber ?? 0,
-                    size: sizeNumber ?? this.productosRepository.defaultSize,
+                    page:   pageNumber,
+                    size: sizeNumber,
                     total: productosDTO.length
                 };
             });
