@@ -270,6 +270,31 @@ describe("ProductosService", () => {
             });
         });
 
+        it('debería poder actualizar el stock de múltiples productos', done => {
+            const prod1 = { ...productoExistenteMock, id: "p201", stock: 10 };
+            const prod2 = { ...productoExistenteMock, id: "p202", stock: 5 };
+            const prod3 = { ...productoExistenteMock, id: "p203", stock: 25 };
+
+            const items = [
+                { producto: prod1, cantidad: 10, precioUnitario: 10, actualizarStock: jest.fn() },
+                { producto: prod2, cantidad: 20, precioUnitario: 12, actualizarStock: jest.fn() },
+                { producto: prod3, cantidad: 40, precioUnitario: 11, actualizarStock: jest.fn() }
+            ];
+
+            mockRepoProductos.actualizarStock.mockResolvedValue();
+            service.actualizarStock(items).then(() => {
+                items.forEach(item => {
+                    expect(item.actualizarStock).toHaveBeenCalledTimes(1);
+                });
+                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledTimes(1);
+                expect(mockRepoProductos.actualizarStock)
+                    .toHaveBeenCalledWith(items.map(i => i.producto));
+
+
+                done();
+            });
+        });
+
         it('no debería fallar si se pasa una lista vacía', done => {
             service.actualizarStock([]).then(resultado => {
                 expect(resultado).toBeUndefined();

@@ -63,10 +63,11 @@ export class ProductosRepository extends Repository {
     }
 
 
-    filtrarProductos({idVendedor, term, minPrecio, maxPrecio}) {
-        let filtrado = {vendedor: idVendedor};
+    filtrarProductos({vendedor, term, minPrecio, maxPrecio}) {
+        let filtrado = {vendedor: vendedor};
 
         if (term) {
+            term = term.replace(/^"+|"+$/g, '');
             filtrado.$or = [
                 {nombre: {$regex: term, $options: 'i'}},
                 {categorias: {$in: [term]}},
@@ -79,6 +80,8 @@ export class ProductosRepository extends Repository {
             if (minPrecio !== undefined) filtrado.precio.$gte = minPrecio;
             if (maxPrecio !== undefined) filtrado.precio.$lte = maxPrecio;
         }
+        console.log(term);
+        console.log(filtrado);
 
         return this.model.find(filtrado, null, null);
     }

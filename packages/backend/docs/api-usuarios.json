@@ -83,9 +83,9 @@
         }
       }
     },
-    "/usuarios/{idUsuario}/notificaciones/noLeidas": {
+    "/usuarios/{idUsuario}/notificaciones": {
       "get": {
-        "summary": "Obtener notificaciones sin leer de un usuario",
+        "summary": "Obtener notificaciones leídas o no de un usuario",
         "tags": ["Usuarios"],
         "parameters": [
           {
@@ -94,32 +94,20 @@
             "required": true,
             "schema": { "type": "string" },
             "description": "ID del usuario"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Lista de notificaciones sin leer" },
-          "404": { "description": "Usuario no encontrado" }
-        }
-      }
-    },
-    "/usuarios/{idUsuario}/notificaciones/leidas": {
-      "get": {
-        "summary": "Obtener notificaciones leídas de un usuario",
-        "tags": ["Usuarios"],
-        "parameters": [
+          },
           {
-            "name": "idUsuario",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string" },
-            "description": "ID del usuario"
+            "name": "estadoLeida",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean" },
+            "description": "Filtra notificaciones por estado leído (true/false)"
           }
         ],
         "responses": {
-          "200": { "description": "Lista de notificaciones leídas" },
+          "200": { "description": "Lista de notificaciones de un usuario" },
           "404": { "description": "Usuario no encontrado" }
         }
       }
     }
   }
-}
+  }

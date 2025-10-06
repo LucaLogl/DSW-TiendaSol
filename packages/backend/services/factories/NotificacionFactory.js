@@ -20,10 +20,15 @@ export class NotificacionFactory {
 
         const productos = pedido.items.map(item => `${item.producto.nombre}`).join(", ");
 
-        const mensaje = `El pedido fue realizado por el comprador ${pedido.comprador.id} - ${pedido.comprador.nombre}. \n ` +
+        const mensaje = `El pedido fue realizado por el comprador ${pedido.comprador.id} - ${pedido.comprador.nombre}. \n` +
             `Incluye: ${productos}. \n` +
             `Total: $${pedido.total}. \n` +
-            `Dirección de entrega: ${pedido.direccionEntrega}. \n`;
+            `Dirección de entrega: ${pedido.direccionEntrega.calle} ${pedido.direccionEntrega.altura}, ${pedido.direccionEntrega.codigoPostal}. \n` +
+            [
+                pedido.direccionEntrega.ubicacion.ubicacionMapa.ciudad,
+                pedido.direccionEntrega.ubicacion.ubicacionMapa.provincia,
+                pedido.direccionEntrega.ubicacion.ubicacionMapa.pais
+            ].filter(Boolean).join(', ');
 
         return new Notificacion(pedido._id, pedido.vendedor.id, mensaje);
 

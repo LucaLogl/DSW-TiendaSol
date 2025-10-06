@@ -34,7 +34,7 @@ export class ProductosController{
 
         const filtros = {
             vendedor: idVendedor,
-            search,
+            term: search,
             minPrecio: minPrice ? Number(minPrice) : undefined,
             maxPrecio: maxPrice ? Number(maxPrice) : undefined
         };

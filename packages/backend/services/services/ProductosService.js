@@ -68,7 +68,7 @@ export class ProductosService{
                 const productosDTO = productos.map(producto => this.toDTO(producto));
                 return {
                     productos: productosDTO,
-                    page: pageNumber ?? 1,
+                    page: pageNumber ?? 0,
                     size: sizeNumber ?? this.productosRepository.defaultSize,
                     total: productosDTO.length
                 };

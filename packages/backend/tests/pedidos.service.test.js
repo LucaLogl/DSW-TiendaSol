@@ -1,16 +1,10 @@
 import {PedidosService} from "../services/services/PedidosService.js";
 import {Usuario} from "../domain/usuario/Usuario";
-import {UsuariosRepository} from "../repository/UsuariosRepository.js";
-import {ProductosRepository} from "../repository/ProductosRepository.js";
 import {Producto} from "../domain/Producto.js";
 import {ProductosService} from "../services/services/ProductosService.js";
-import {NotificacionRepository} from "../repository/NotificacionRepository.js";
 import {PedidosRepository} from "../repository/PedidosRepository.js";
-import {Pedido} from "../domain/pedido/Pedido.js";
-import {EstadoPedido} from "../domain/pedido/estadoPedido/EstadoPedido.js";
 import {EstadoPedidosService} from "../services/services/EstadoPedidosService.js";
 import {DireccionEntrega} from "../domain/pedido/DireccionEntrega.js";
-import {Coordenadas} from "../domain/ubicacion/Coordenadas.js";
 import {ItemPedido} from "../domain/pedido/ItemPedido.js";
 import {PedidosFactory} from "../services/factories/PedidosFactory.js";
 import {UsuariosService} from "../services/services/UsuariosService.js";
@@ -246,6 +240,17 @@ describe('Pedidos Service Tests', () => {
                 });
         })
 
+        // nuevo
+        it('Debería devolver null si el pedido no existe', () => {
+            repoMock.obtenerPorID.mockResolvedValueOnce(null);
+
+            return pedidosService.obtenerPedidoPorID(999)
+                .then(pedido => {
+                    expect(pedido).toBeNull();
+                    expect(repoMock.obtenerPorID).toHaveBeenCalledWith(999);
+                });
+        });
+
     })
 
     describe('Cambiar estado del pedido', () => {
@@ -286,6 +291,15 @@ describe('Pedidos Service Tests', () => {
         })
     })
 
-
-
+    // nuevo
+    describe('Obtener pedidos de usuario', () => {
+        it('Debería devolver los pedidos mapeados a DTO', () => {
+            return pedidosService.obtenerPedidosDeUsuario("68e173b43b1400c7d562e193")
+                .then(pedidos => {
+                    expect(pedidos.length).toBeGreaterThan(0);
+                    expect(pedidos[0]).toBeInstanceOf(PedidoDTO);
+                    expect(repoMock.obtenerDe).toHaveBeenCalledWith("68e173b43b1400c7d562e193");
+                });
+        });
+    });
 })
