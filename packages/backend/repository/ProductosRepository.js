@@ -45,7 +45,8 @@ export class ProductosRepository extends Repository {
     }
 
     ordernarProductos(productos, sort) {
-        sort = sort.replace(/^"+|"+$/g, '');
+        if (sort == null || sort === undefined) sort = "";
+        else sort = sort.replace(/^"+|"+$/g, '');
         if (sort === "precio_asc") {
             return Promise.resolve(productos.sort({ precio: 1 }));
         } else if (sort === "precio_desc") {

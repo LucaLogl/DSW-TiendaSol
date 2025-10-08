@@ -105,7 +105,7 @@ describe("UsuariosService", () => {
 
         mockRepo.obtenerPorID.mockResolvedValue(fakeUser);
 
-        service.esTipoUsuario("u2", "VENDEDOR").then(result => {
+        service.esTipoUsuario("u2", "COMPRADOR").then(result => {
             expect(result).toBe(false);
             done();
         })

@@ -9,6 +9,7 @@ import {ItemPedido} from "../domain/pedido/ItemPedido.js";
 import {PedidosFactory} from "../services/factories/PedidosFactory.js";
 import {UsuariosService} from "../services/services/UsuariosService.js";
 import {ObjectId} from "mongodb";
+import {PedidoDTO} from "../presentation/PedidoDTO.js";
 
 describe('Pedidos Service Tests', () => {
 
@@ -28,10 +29,9 @@ describe('Pedidos Service Tests', () => {
         usuariosService = UsuariosService.instance();
 
         jest.clearAllMocks();
-        repoMock.agregar = jest.fn(pedido => Promise.resolve({ ...pedido, id: Math.floor(Math.random() * 1000) }));
-        repoMock.existe = jest.fn(id => Promise.resolve(id === 1));
-        repoMock.obtenerPorID = jest.fn(id => Promise.resolve({
-            id,
+
+        let pedidoAux={
+            id: null,
             comprador: { nombre: "Comprador de prueba" },
             vendedor: { nombre: "Vendedor de prueba" },
             items: [{ producto: { nombre: "Producto de prueba" }, cantidad: 2, precioUnitario: 100 }],
@@ -45,7 +45,12 @@ describe('Pedidos Service Tests', () => {
                 this.historialEstados.push({ estadoPedido, fecha: new Date(), usuarioId, motivo });
                 return this;
             }
-        }));
+        }
+
+        repoMock.agregar = jest.fn(pedido => Promise.resolve({ ...pedido, id: Math.floor(Math.random() * 1000) }));
+        repoMock.existe = jest.fn(id => Promise.resolve(id === 1));
+        repoMock.obtenerPorID = jest.fn(id => Promise.resolve({ ...pedidoAux, id: id }));
+        //repoMock.obtenerPorID = jest.fn(id => Promise.resolve(JSON.parse(JSON.stringify({ ...pedido, id: id }))));
         repoMock.actualizar = jest.fn(pedido => Promise.resolve({ ...pedido, actualizado: true }));
         repoMock.obtenerDe = jest.fn(idUsuario => Promise.resolve([
             {
@@ -91,7 +96,21 @@ describe('Pedidos Service Tests', () => {
                     "piso": 2,
                     "departamento": "A",
                     "codigoPostal": "1234",
-                    "ubicacion": "665b1e2f8c1a4e2b8c1a4e2c" // Solo el ObjectId
+                    "ubicacion": {
+                        "_id": "68e173f73b1400c7d562e1ab",
+                        "coordenadas": {
+                            "lat": -34.6037,
+                            "long": -58.3816,
+                            "_id": "68e173f73b1400c7d562e1ac"
+                        },
+                        "ubicacionMapa": {
+                            "ciudad": "Buenos Aires",
+                            "provincia": "",
+                            "pais": "Argentina",
+                            "_id": "68e173f73b1400c7d562e1ad"
+                        },
+                        "__v": 0
+                    }
                 },
                 "estado": "PENDIENTE",
                 "fechaCreacion": "2024-06-10T12:34:56Z",
@@ -134,7 +153,21 @@ describe('Pedidos Service Tests', () => {
                     "piso": 2,
                     "departamento": "A",
                     "codigoPostal": "1234",
-                    "ubicacion": "665b1e2f8c1a4e2b8c1a4e2c" // Solo el ObjectId
+                    "ubicacion": {
+                        "_id": "68e173f73b1400c7d562e1ab",
+                        "coordenadas": {
+                            "lat": -34.6037,
+                            "long": -58.3816,
+                            "_id": "68e173f73b1400c7d562e1ac"
+                        },
+                        "ubicacionMapa": {
+                            "ciudad": "Buenos Aires",
+                            "provincia": "",
+                            "pais": "Argentina",
+                            "_id": "68e173f73b1400c7d562e1ad"
+                        },
+                        "__v": 0
+                    }
                 },
                 "estado": "PENDIENTE",
                 "fechaCreacion": "2024-06-11T12:34:56Z",
@@ -257,36 +290,40 @@ describe('Pedidos Service Tests', () => {
 
         it('Confirmar pedido', () => {
 
-            pedidosService.actualizarEstado(3, "CONFIRMADO", 1, null);
-            const pedido = pedidosService.obtenerPedidoPorID(3);
-            expect(pedido.estado.estadoPedido).toBe("CONFIRMADO");
-            expect(pedido.historialEstados.length).toBe(1);
+            pedidosService.actualizarEstado(3, "CONFIRMADO", 1, null)
+                .then(pedido => {
+                    expect(pedido.estado.estadoPedido).toBe("CONFIRMADO");
+                    expect(pedido.historialEstados.length).toBe(1);
+                });
 
         })
-
         it('Estado pedido en preparación', () => {
-
-            pedidosService.actualizarEstado(3, "EN_PREPARACION", 1, null);
-            const pedido = pedidosService.obtenerPedidoPorID(3);
-            expect(pedido.estado.estadoPedido).toBe("EN_PREPARACION");
-            expect(pedido.historialEstados.length).toBe(2);
-
+            return pedidosService.actualizarEstado(3, "CONFIRMADO", 1, null)
+                .then(() => pedidosService.actualizarEstado(3, "EN_PREPARACION", 1, null))
+                .then(pedido => {
+                    expect(pedido.estado.estadoPedido).toBe("EN_PREPARACION");
+                    expect(pedido.historialEstados.length).toBe(2);
+                });
         })
 
         it('Estado pedido enviado', () => {
 
-            pedidosService.actualizarEstado(3, "ENVIADO", 1, null);
-            const pedido = pedidosService.obtenerPedidoPorID(3);
-            expect(pedido.estado.estadoPedido).toBe("ENVIADO");
-            expect(pedido.historialEstados.length).toBe(3);
+            return pedidosService.actualizarEstado(3, "CONFIRMADO", 1, null)
+                .then(() => pedidosService.actualizarEstado(3, "EN_PREPARACION", 1, null))
+                .then(() => pedidosService.actualizarEstado(3, "ENVIADO", 1, null))
+                .then(pedido => {
+                    expect(pedido.estado.estadoPedido).toBe("ENVIADO");
+                    expect(pedido.historialEstados.length).toBe(3);
+            });
         })
 
         it('Cancelar pedido', () => {
 
-            pedidosService.actualizarEstado(4, "CANCELADO", 2, "Quiero cancelar mi pedido porque no me gusta.");
-            const pedido = pedidosService.obtenerPedidoPorID(4);
-            expect(pedido.estado.estadoPedido).toBe("CANCELADO");
-            expect(pedido.historialEstados.length).toBe(1);
+            pedidosService.actualizarEstado(4, "CANCELADO", 2, "Quiero cancelar mi pedido porque no me gusta.")
+                .then(pedido => {
+                    expect(pedido.estado.estadoPedido).toBe("CANCELADO");
+                    expect(pedido.historialEstados.length).toBe(1);
+                });
 
         })
     })

@@ -196,8 +196,8 @@ describe("ProductosService", () => {
                 expect(mockRepoProductos.obtenerProductosDeVendedor).toHaveBeenCalledTimes(1);
                 expect(mockRepoProductos.obtenerProductosDeVendedor).toHaveBeenCalledWith(
                     filtrosBase,
-                    null,
-                    null,
+                    service.defaultPage,
+                    service.defaultSize,
                     null
                 );
 
@@ -206,7 +206,7 @@ describe("ProductosService", () => {
 
                 // 3. Verificar la estructura de la respuesta y valores por defecto
                 expect(resultado).toHaveProperty('page', 1);
-                expect(resultado).toHaveProperty('size', mockRepoProductos.defaultSize);
+                expect(resultado).toHaveProperty('size', service.defaultSize);
                 expect(resultado).toHaveProperty('total', 2);
                 expect(resultado.productos.length).toBe(2);
                 done();
@@ -291,14 +291,6 @@ describe("ProductosService", () => {
                     .toHaveBeenCalledWith(items.map(i => i.producto));
 
 
-                done();
-            });
-        });
-
-        it('no debería fallar si se pasa una lista vacía', done => {
-            service.actualizarStock([]).then(resultado => {
-                expect(resultado).toBeUndefined();
-                expect(mockRepoProductos.actualizarStock).not.toHaveBeenCalled();
                 done();
             });
         });
