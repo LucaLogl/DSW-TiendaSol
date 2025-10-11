@@ -7,10 +7,10 @@ export function additionalRoutes() {
 
     // Lista de archivos y prefijos
     const docsInfo = [
-        { path: "../docs/api-pedidos.json", prefix: "Pedidos" },
-        { path: "../docs/api-productos.json", prefix: "Productos" },
-        { path: "../docs/api-usuarios.json", prefix: "Usuarios" },
-        { path: "../docs/api-notificaciones.json", prefix: "Notificaciones" }
+        { path: "../docs/api-pedidos.json"},
+        { path: "../docs/api-productos.json" },
+        { path: "../docs/api-usuarios.json"},
+        { path: "../docs/api-notificaciones.json"}
     ];
 
     // Leemos todos los JSON
@@ -30,11 +30,11 @@ export function additionalRoutes() {
 
             files.forEach((fileData, index) => {
                 const doc = JSON.parse(fileData.toString());
-                const prefix = docsInfo[index].prefix;
+                //const prefix = docsInfo[index].prefix;
 
                 // Prefijar y combinar paths
                 Object.keys(doc.paths).forEach(path => {
-                    const newPath = `/${prefix.toLowerCase()}${path}`;
+                    //const newPath = `/${prefix.toLowerCase()}${path}`;
                     const pathItem = JSON.parse(JSON.stringify(doc.paths[path])); // deep copy
 
                     // Actualizar $ref en request y response
@@ -44,7 +44,7 @@ export function additionalRoutes() {
                             op.parameters.forEach(param => {
                                 if (param.schema && param.schema.$ref) {
                                     const refName = param.schema.$ref.split("/").pop();
-                                    param.schema.$ref = `#/components/schemas/${prefix}_${refName}`;
+                                    param.schema.$ref = `#/components/schemas/${refName}`;
                                 }
                             });
                         }
@@ -54,7 +54,7 @@ export function additionalRoutes() {
                             Object.values(op.requestBody.content).forEach(media => {
                                 if (media.schema && media.schema.$ref) {
                                     const refName = media.schema.$ref.split("/").pop();
-                                    media.schema.$ref = `#/components/schemas/${prefix}_${refName}`;
+                                    media.schema.$ref = `#/components/schemas/${refName}`;
                                 }
                             });
                         }
@@ -66,7 +66,7 @@ export function additionalRoutes() {
                                     Object.values(resp.content).forEach(media => {
                                         if (media.schema && media.schema.$ref) {
                                             const refName = media.schema.$ref.split("/").pop();
-                                            media.schema.$ref = `#/components/schemas/${prefix}_${refName}`;
+                                            media.schema.$ref = `#/components/schemas/${refName}`;
                                         }
                                     });
                                 }
@@ -74,13 +74,13 @@ export function additionalRoutes() {
                         }
                     });
 
-                    combinedSwagger.paths[newPath] = pathItem;
+                    combinedSwagger.paths[path] = pathItem;
                 });
 
                 // Prefijar y combinar components.schemas
                 if (doc.components && doc.components.schemas) {
                     Object.keys(doc.components.schemas).forEach(name => {
-                        combinedSwagger.components.schemas[`${prefix}_${name}`] = doc.components.schemas[name];
+                        combinedSwagger.components.schemas[name] = doc.components.schemas[name];
                     });
                 }
             });

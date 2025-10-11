@@ -1,14 +1,16 @@
 import {UsuariosRepository} from "../../repository/UsuariosRepository.js";
-import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {Usuario} from "../../domain/usuario/Usuario.js";
-import {PedidosRepository} from "../../repository/PedidosRepository.js";
-import {pedidosService} from "./PedidosService.js";
-import {notificacionService} from "./NotificacionService.js";
+import {PedidosService} from "./PedidosService.js";
+import {NotificacionService} from "./NotificacionService.js";
+import {ProductosService} from "./ProductosService.js";
 
 export class UsuariosService {
 
     constructor() {
         this.usuariosRepository = UsuariosRepository.instance();
+        this.notificacionService = NotificacionService.instance();
+        this.productosService = ProductosService.instance();
+        this.pedidosService = PedidosService.instance();
     }
 
     static instance(){
@@ -39,13 +41,19 @@ export class UsuariosService {
     }
 
     obtenerPedidosDeUsuario(idUsuario) {
-        return pedidosService.obtenerPedidosDeUsuario(idUsuario)
+        return this.pedidosService.obtenerPedidosDeUsuario(idUsuario)
             .then(pedidos => pedidos);
     }
 
     obtenerNotisUsuario(idUsuario, estadoLeida) {
-        return notificacionService.obtenerNotisUsuario(idUsuario, estadoLeida);
+        return this.notificacionService.obtenerNotisUsuario(idUsuario, estadoLeida);
+    }
+
+    obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort){
+        return this.productosService.obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort);
     }
 
 }
+
+export const usuariosService = UsuariosService.instance();
 

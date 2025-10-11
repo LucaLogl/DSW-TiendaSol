@@ -1,6 +1,5 @@
 import {Repository} from "./Repository.js";
 import {PedidoModel} from "../domain/pedido/Pedido.js";
-import { ErrorNotFound } from "../validation/errores/ErrorNotFound.js";
 
 export class PedidosRepository extends Repository {
 

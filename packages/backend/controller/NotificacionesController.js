@@ -1,7 +1,5 @@
-
 import {Validator} from "../validation/Validator.js";
 import {NotificacionService} from "../services/services/NotificacionService.js";
-import {NotificacionDTO} from "../presentation/NotificacionDTO.js";
 
 export class NotificacionesController{
 
@@ -17,8 +15,9 @@ export class NotificacionesController{
 
     marcarComoLeida = (req, res, next) => {
         const idNoti = req.params.idNotificacion;
+        const { leida } = req.query;
 
-        this.validator.checkBodyNotiComoLeida(idNoti)
+        this.validator.checkBodyNotiComoLeida(idNoti, leida)
             .then(() => this.notificacionService.marcarComoLeida(idNoti))
             .then(notificacion => {
                 res.status(200).json(notificacion)

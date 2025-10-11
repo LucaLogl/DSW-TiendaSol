@@ -1,4 +1,3 @@
-
 export class NotificacionDTO {
 
     constructor(notificacion) {

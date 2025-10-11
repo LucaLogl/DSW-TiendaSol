@@ -1,7 +1,5 @@
 import {NotificacionFactory} from "../factories/NotificacionFactory.js";
 import {NotificacionRepository} from "../../repository/NotificacionRepository.js";
-import {ProductosRepository} from "../../repository/ProductosRepository.js";
-import {UsuariosRepository} from "../../repository/UsuariosRepository.js";
 import {NotificacionDTO} from "../../presentation/NotificacionDTO.js";
 
 export class NotificacionService {
@@ -54,5 +52,5 @@ export class NotificacionService {
 
 }
 
-export const notificacionService = NotificacionService.instance();
+//export const notificacionService = NotificacionService.instance();
 

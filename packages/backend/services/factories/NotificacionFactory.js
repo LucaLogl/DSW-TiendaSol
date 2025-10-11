@@ -1,5 +1,4 @@
 import {Notificacion} from "../../domain/Notificacion.js";
-import {Usuario} from "../../domain/usuario/Usuario.js";
 
 export class NotificacionFactory {
 

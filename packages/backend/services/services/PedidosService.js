@@ -1,13 +1,10 @@
-
 import {PedidosRepository} from "../../repository/PedidosRepository.js";
 import {EstadoPedidosService} from "./EstadoPedidosService.js";
 import {CambioEstadoPedido} from "../../domain/pedido/CambioEstadoPedido.js";
-import {UsuariosService} from "./UsuariosService.js";
 import {ErrorConflict} from "../../validation/errores/ErrorConflict.js";
 import {PedidosFactory} from "../factories/PedidosFactory.js";
 import {PedidoDTO} from "../../presentation/PedidoDTO.js";
 import {ProductosService} from "./ProductosService.js";
-
 
 export class PedidosService {
 
@@ -15,7 +12,6 @@ export class PedidosService {
 
         this.pedidosRepository = PedidosRepository.instance();
         this.estadoPedidosService = EstadoPedidosService.instance();
-        this.usuariosService = UsuariosService.instance();
         this.pedidosFactory = PedidosFactory.instance();
         this.productosService = ProductosService.instance();
     }
@@ -89,7 +85,7 @@ export class PedidosService {
     }
 
     obtenerUsuario(id) {
-        return this.usuariosService.obtenerPor(id).then(usuario => usuario);
+        return usuariosService.obtenerPor(id).then(usuario => usuario);
     }
 
     existePedido(idPedido) {
@@ -134,5 +130,5 @@ export class PedidosService {
 
 }
 
-export const pedidosService = PedidosService.instance(); //necesario para evitar dependencia circular en usuariosService
+//export const pedidosService = PedidosService.instance(); //necesario para evitar dependencia circular en usuariosService
 

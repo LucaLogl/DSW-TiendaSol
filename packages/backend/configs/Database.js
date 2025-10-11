@@ -1,6 +1,4 @@
 import mongoose from "mongoose";
-import {NotificacionRepository} from "../repository/NotificacionRepository.js";
-import {NotificacionFactory} from "../services/factories/NotificacionFactory.js";
 
 export class MongoDBClient{
 

@@ -1,4 +1,3 @@
-import {schemaProducto} from "../Producto.js";
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 

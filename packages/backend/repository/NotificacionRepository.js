@@ -1,6 +1,5 @@
 import {Repository} from './Repository.js';
 import {NotificacionModel} from "../domain/Notificacion.js";
-import {model} from "mongoose";
 
 export class NotificacionRepository extends Repository {
 

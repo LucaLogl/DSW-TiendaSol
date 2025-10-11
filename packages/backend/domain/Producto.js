@@ -1,10 +1,7 @@
-import {Moneda} from "./Moneda.js";
-import {schemaCategoria} from "./Categoria.js";
 import {monedaEnum} from "./Moneda.js";
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
-import {schemaUsuario} from "./usuario/Usuario.js";
-import {schemaItemPedido} from "./pedido/ItemPedido.js";
+
 
 export class Producto {
 

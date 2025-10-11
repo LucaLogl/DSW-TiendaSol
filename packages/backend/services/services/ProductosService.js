@@ -1,5 +1,4 @@
 import {ProductosRepository} from "../../repository/ProductosRepository.js";
-import {UsuariosService} from "./UsuariosService.js";
 import {Producto} from "../../domain/Producto.js";
 import {ProductoDTO} from "../../presentation/ProductoDTO.js";
 
@@ -7,7 +6,6 @@ export class ProductosService{
 
     constructor() {
         this.productosRepository = ProductosRepository.instance();
-        this.usuariosService = UsuariosService.instance();
         this.defaultPage = 0;
         this.defaultSize = 10;
     }
@@ -52,7 +50,7 @@ export class ProductosService{
     }
 
     obtenerUsuario(id) {
-        return this.usuariosService.obtenerPor(id);
+        return usuariosService.obtenerPor(id);
     }
 
     actualizarStock(items) {
@@ -71,12 +69,18 @@ export class ProductosService{
         return this.productosRepository.obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
             .then(productos => {
                 const productosDTO = productos.map(producto => this.toDTO(producto));
+                const totalProductos = productosDTO.length;
                 return {
                     productos: productosDTO,
-                    page: pageNumber === 0 ? 1 : pageNumber,
-                    size: sizeNumber,
-                    total: productosDTO.length
+                    metadata: {
+                        page: pageNumber === 0 ? 1 : pageNumber,
+                        size: sizeNumber,
+                        totalResults: totalProductos,
+                        totalPages: Math.ceil(totalProductos / sizeNumber)
+                    }
                 };
             });
     }
 }
+
+//export const productosService = ProductosService.instance();

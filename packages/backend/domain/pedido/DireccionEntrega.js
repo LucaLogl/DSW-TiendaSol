@@ -1,8 +1,6 @@
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 
-import {schemaUbicacion} from "../ubicacion/Ubicacion.js";
-
 export class DireccionEntrega {
     
     constructor(calle, altura, piso, departamento, codigoPostal, ubicacion) {

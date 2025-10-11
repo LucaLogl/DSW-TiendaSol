@@ -45,18 +45,7 @@ export class Validator {
     }
 
     checkObtenerPedidosUsuario(idUsuario) {
-
         return this.validarUsuario(idUsuario)
-            /*
-            .then(() => {
-                return this.usuariosService.esTipoUsuario(idUsuario, TipoUsuario.COMPRADOR);
-            })
-            .then(esComprador => {
-                if (!esComprador) {
-                    throw new ErrorForbidden("ERROR: No tiene permiso para consultar el historial de pedidos.");
-                }
-            });
-             */
     }
 
     checkBodyBuscarPedido(idPedido) {
@@ -75,7 +64,10 @@ export class Validator {
             });
     }
 
-    checkBodyNotiComoLeida(idNoti) {
+    checkBodyNotiComoLeida(idNoti, leida) {
+        if (typeof leida !== 'boolean') {
+            throw new ErrorForbidden("ERROR: El campo 'leida' debe ser booleano.");
+        }
         return this.validarNoti(idNoti);
     }
 

@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 import {estados} from "./estadoPedido/EstadoPedido.js";
-import {schemaUsuario} from "../usuario/Usuario.js";
 
 export class CambioEstadoPedido {
 

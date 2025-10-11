@@ -10,8 +10,5 @@ export default function productosRoutes(){
     //Crear un producto
     router.post(path, controller.crearProducto)
 
-    //Obtener un pedido por Vendedor y parametros extras
-    router.get(path + "/vendedor/:idVendedor", controller.obtenerPorVendedor);
-
     return router;
 }

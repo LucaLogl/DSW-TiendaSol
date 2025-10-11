@@ -1,9 +1,8 @@
 import {Validator} from "../validation/Validator.js";
 import {Mapper} from "./Mapper.js";
 import {UsuariosService} from "../services/services/UsuariosService.js";
-import {cambioEstadoPedidoSchema, usuarioSchema} from "./Schemas.js";
-import {PedidoDTO} from "../presentation/PedidoDTO.js";
-import {NotificacionDTO} from "../presentation/NotificacionDTO.js";
+import {usuarioSchema} from "./Schemas.js";
+
 
 export class UsuariosController{
      constructor() {
@@ -41,24 +40,6 @@ export class UsuariosController{
 
     }
 
-    /*obtenerNoLeidasDeUsuario = (req, res, next) => {
-        const idUsuario = req.params.idUsuario;
-
-        this.validator.checkObtenerNotiUsuario(idUsuario)
-            .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, false))
-            .then(notificaciones => res.status(200).json(notificaciones))
-            .catch(error => next(error));
-    }
-
-    obtenerLeidasDeUsuario = (req, res, next) => {
-        const idUsuario = req.params.idUsuario;
-
-        this.validator.checkObtenerNotiUsuario(idUsuario)
-            .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, true))
-            .then(notificaciones =>  res.status(200).json(notificaciones))
-            .catch(error => next(error));
-    }*/
-
     obtenerNotificacionesDeUsuario = (req, res, next) => {
         const idUsuario = req.params.idUsuario;
         //Es una string o undefined. hay que hacerlo bool
@@ -78,5 +59,32 @@ export class UsuariosController{
             .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, estadoLeidaFiltro))
             .then(notificaciones => res.status(200).json(notificaciones))
             .catch(error => next(error));
+    }
+
+    obtenerPorVendedor = (req, res, next) => {
+        const idVendedor  = req.params.idVendedor;
+        const {
+            search,
+            minPrice,
+            maxPrice,
+            page,
+            limit, //size pag
+            sort
+        } = req.query;
+
+        const filtros = {
+            vendedor: idVendedor,
+            term: search,
+            minPrecio: minPrice ? Number(minPrice) : undefined,
+            maxPrecio: maxPrice ? Number(maxPrice) : undefined
+        };
+        const pageNumber = page ? Number(page) : undefined;
+        const sizeNumber = limit ? Number(limit) : undefined;
+
+        this.validator.checkObtenerProductos(idVendedor)
+            .then(() => this.usuariosService.obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort))
+            .then(resultado => res.status(200).json(resultado))
+            .catch(error => next(error));
+
     }
 }

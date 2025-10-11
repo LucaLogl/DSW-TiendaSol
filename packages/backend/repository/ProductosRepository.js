@@ -1,4 +1,3 @@
-import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
 import { Repository } from "./Repository.js";
 import {ProductoModel} from "../domain/Producto.js";
 
@@ -75,11 +74,15 @@ export class ProductosRepository extends Repository {
 
         if (term) {
             term = term.replace(/^"+|"+$/g, '');
+            /*filtrado.$text = { $search: term };*/
+
             filtrado.$or = [
                 {nombre: {$regex: term, $options: 'i'}},
                 {categorias: {$in: [term]}},
                 {descripcion: {$regex: term, $options: 'i'}},
             ];
+
+
         }
 
         if (minPrecio !== undefined || maxPrecio !== undefined) {

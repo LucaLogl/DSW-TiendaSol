@@ -1,7 +1,6 @@
 import {PedidosController} from "../controller/PedidosController.js";
 import express from "express";
 
-
 export default function pedidosRoutes(){
     const path = "/pedidos";
     const router = express.Router();

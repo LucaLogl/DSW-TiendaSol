@@ -1,5 +1,3 @@
-
-
 export class ItemPedidoDTO {
 
     constructor(item) {

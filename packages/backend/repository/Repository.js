@@ -1,6 +1,4 @@
-import mongoose from 'mongoose';
-const { Schema } = mongoose;
-import {Types} from "mongoose";
+
 import {ErrorNotFound} from "../validation/errores/ErrorNotFound.js";
 
 export class Repository {

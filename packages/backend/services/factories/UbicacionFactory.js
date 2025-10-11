@@ -1,4 +1,3 @@
-import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
 import {Coordenadas} from "../../domain/ubicacion/Coordenadas.js";
 import {UbicacionMapa} from "../../domain/ubicacion/UbicacionMapa.js";

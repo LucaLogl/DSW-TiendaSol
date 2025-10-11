@@ -1,7 +1,5 @@
 import {Repository} from "./Repository.js";
 import {UbicacionModel} from "../domain/ubicacion/Ubicacion.js";
-import {UbicacionNotFound} from "../validation/errores/ErrorNotFound.js";
-
 
 export class UbicacionRepository extends Repository {
 
