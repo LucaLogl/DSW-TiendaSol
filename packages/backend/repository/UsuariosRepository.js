@@ -14,5 +14,14 @@ export class UsuariosRepository extends Repository {
         return this._singleton;
 
     }
+
+    obtenerVendedoresPorNombre(nombre) {
+        const filtro = {
+            tipo: "vendedor",
+            nombre: { $regex: nombre, $options: "i" }
+        };
+
+        return this.model.find(filtro, null, null);
+    }
 }
 

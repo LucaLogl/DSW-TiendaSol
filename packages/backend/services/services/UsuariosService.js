@@ -3,6 +3,7 @@ import {Usuario} from "../../domain/usuario/Usuario.js";
 import {PedidosService} from "./PedidosService.js";
 import {NotificacionService} from "./NotificacionService.js";
 import {ProductosService} from "./ProductosService.js";
+import {ErrorNotFound} from "../../validation/errores/ErrorNotFound.js";
 
 export class UsuariosService {
 
@@ -51,6 +52,16 @@ export class UsuariosService {
 
     obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort){
         return this.productosService.obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort);
+    }
+
+    obtenerPorNombre(nombre) {
+        return this.usuariosRepository.obtenerVendedoresPorNombre(nombre)
+            .then(usuarios => {
+                if (!usuarios || usuarios.length === 0) {
+                    throw new ErrorNotFound('No se encontraron vendedores con el nombre proporcionado.');
+                }
+                return usuarios;
+            });
     }
 
 }

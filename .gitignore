@@ -1,3 +1,6 @@
 node_modules/
 /packages/**/node_modules/
-#/packages/backend/.env
+.idea
+/packages/backend/.env
+/packages/backend/.env.dev
+/packages/backend/.env.prod

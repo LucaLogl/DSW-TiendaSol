@@ -2,9 +2,6 @@ import mongoose from "mongoose";
 
 export class MongoDBClient{
 
-    constructor() {
-    }
-
     static instance() {
         this._singleton ||= new this();
         return this._singleton;

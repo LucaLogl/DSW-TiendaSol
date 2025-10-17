@@ -43,7 +43,7 @@ export class UsuariosController{
     obtenerNotificacionesDeUsuario = (req, res, next) => {
         const idUsuario = req.params.idUsuario;
         //Es una string o undefined. hay que hacerlo bool
-        const estadoLeidaQuery = req.query.estadoLeida;
+        const estadoLeidaQuery = req.query.leida;
 
         let estadoLeidaFiltro = null;
 
@@ -87,4 +87,20 @@ export class UsuariosController{
             .catch(error => next(error));
 
     }
+
+    obtenerVendedor = (req, res, next) => {
+        const { nombre} = req.query;
+
+        const filtros = {
+            nombreVendedor: nombre
+        };
+
+        const pageNumber = page ? Number(page) : undefined;
+        const sizeNumber = limit ? Number(limit) : undefined;
+
+        this.usuariosService.obtenerPorNombre(filtros, pageNumber, sizeNumber, sort)
+            .then(resultado => res.status(200).json(resultado))
+            .catch(error => next(error));
+    };
+
 }

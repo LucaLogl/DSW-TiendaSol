@@ -15,7 +15,7 @@ export class NotificacionesController{
 
     marcarComoLeida = (req, res, next) => {
         const idNoti = req.params.idNotificacion;
-        const { leida } = req.query;
+        const leida = req.body.leida;
 
         this.validator.checkBodyNotiComoLeida(idNoti, leida)
             .then(() => this.notificacionService.marcarComoLeida(idNoti))
