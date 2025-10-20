@@ -20,16 +20,11 @@ export class UbicacionRepository extends Repository {
            return result;
        });
    }*/
-    obtenerUbicacion(latitud, longitud) {
-        return this.model.find({
-            ubicacion: {
-                $near: {
-                    $geometry: {type: "Point", coordinates: [longitud, latitud]},
-                    $distanceField: "dist.calculated",
-                    $spherical: true,
-                    $maxDistance: 1000 // metros
-                }
-            }
-        })
+    obtenerUbicacion(ciudad, provincia, pais) {
+        const filtro = { ciudad, provincia, pais };
+        return this.model.findOne(filtro)
+            .then(result => {
+                if (!result) return null;
+            });
     }
 }

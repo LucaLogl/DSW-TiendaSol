@@ -33,8 +33,9 @@ export class PedidosFactory {
 
     crearDireccionEntrega(direccion) {
         return this.ubicacionService.obtenerUbicacion(
-            direccion.coordenadas.lat,
-            direccion.coordenadas.lon
+            direccion.ciudad,
+            direccion.provincia,
+            direccion.pais
         ).then(ubicacion => {
             return new DireccionEntrega(
                 direccion.calle,

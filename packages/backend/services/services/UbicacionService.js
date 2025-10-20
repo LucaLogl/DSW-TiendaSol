@@ -1,5 +1,6 @@
 import {UbicacionFactory} from "../factories/UbicacionFactory.js";
 import {UbicacionRepository} from "../../repository/UbicacionRepository.js";
+import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
 
 export class UbicacionService {
 
@@ -14,19 +15,19 @@ export class UbicacionService {
         return this._singleton;
     }
 
-    obtenerUbicacion(lat, long) {
-        const ubicaciones = this.ubicacionRepository.obtenerUbicacion(lat, long);
+    obtenerUbicacion(ciudad, provincia, pais ) {
+        const ubicaciones = this.ubicacionRepository.obtenerUbicacion(ciudad, provincia, pais);
 
-        if (ubicaciones.length > 0) {
+        if (ubicaciones.length > 0 || !ubicaciones) {
             return Promise.resolve(ubicaciones.get(0));
         }
 
-        return this.crearUbicacion(lat, long);
+        return this.crearUbicacion(ciudad, provincia, pais);
     }
 
-    crearUbicacion(lat, long) {
-        return this.ubicacionFactory.crearUbicacion(lat, long).
-        then(ubicacion => this.ubicacionRepository.agregar(ubicacion))
+    crearUbicacion(ciudad, provincia, pais) {
+        const ubicacion = new Ubicacion(ciudad, provincia, pais);
+        return this.ubicacionRepository.agregar(ubicacion)
             .catch(error => {
             throw error;
         });

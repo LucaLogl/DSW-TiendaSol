@@ -5,15 +5,17 @@ const { Schema } = mongoose;
 
 export class Ubicacion{
 
-    constructor(coordenadas, ubicacionMapa) {
-        this.coordenadas = coordenadas;
-        this.ubicacionMapa = ubicacionMapa;
+    constructor(ciudad, provincia, pais) {
+        this.ciudad = ciudad;
+        this.provincia = provincia;
+        this.pais = pais;
     }
 }
 
 export const schemaUbicacion = new Schema({
-    coordenadas: {type: schemaCoordenadas, required: true},
-    ubicacionMapa: {type: schemaUbicacionMapa, required: true},
+    ciudad: { type: String, required: true },
+    provincia : { type: String, required: false },
+    pais: { type: String, required: true }
 });
 
 schemaUbicacion.loadClass(Ubicacion);

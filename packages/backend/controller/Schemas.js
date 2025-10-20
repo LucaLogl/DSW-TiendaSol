@@ -14,16 +14,20 @@ export const itemSchema = z.object({
 
 const listaDeItemsSchema = z.array(itemSchema);
 
+/*
 const coordenadasSchema = z.object({
     lat: z.number().min(-90).max(90),
     lon: z.number().min(-180).max(180),
 });
+*/
 
 const direccionEntregaSchema = z.object({
     calle: z.string().min(1),
     altura: z.number(),
     codigoPostal: z.string().min(1),
-    coordenadas: coordenadasSchema
+    ciudad: z.string().min(1),
+    provincia: z.string().min(1),
+    pais: z.string().min(1)
 }).loose();
 
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
