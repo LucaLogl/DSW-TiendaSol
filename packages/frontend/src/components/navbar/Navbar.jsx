@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import logo from '../../assets/logo-color.png';
 import {Link, useNavigate} from "react-router-dom";
 import {FaBell, FaRegUserCircle, FaShoppingCart} from "react-icons/fa";
-import {useAuth} from "../../features/AuthContext.jsx";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 import './Navbar.css';
 
 
