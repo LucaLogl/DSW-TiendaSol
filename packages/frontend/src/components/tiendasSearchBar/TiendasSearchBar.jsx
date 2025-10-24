@@ -3,6 +3,7 @@ import {FaSearch } from "react-icons/fa";
 import {Button, TextField} from "@mui/material";
 
 const TiendasSearchBar = () => {
+
     const [searchText, setSearchText] = useState("");
 
     return (

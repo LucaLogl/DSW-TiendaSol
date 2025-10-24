@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import "./Auth.css";
 import { Link, useNavigate } from "react-router-dom";
 import logo from '../../assets/logo-color.png';
+import { mockUsuarios } from "../../mockData/Usuario.js";
+import { AiOutlineMail } from "react-icons/ai";
+import { AiFillLock } from 'react-icons/ai';
+
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -9,6 +13,7 @@ const Login = () => {
         password: "",
     });
 
+    const [error, setError] = useState("");
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -17,14 +22,24 @@ const Login = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Login data:", formData);
-        navigate("/");
+
+        // Buscar el usuario en el mock
+        const user = mockUsuarios.find(
+            (u) => u.email === formData.email && u.password === formData.password
+        );
+
+        if (user) {
+            console.log(" Usuario logueado:", user);
+            localStorage.setItem("user", JSON.stringify(user)); // simula sesión
+            navigate("/"); // redirige al home
+        } else {
+            setError(" Correo o contraseña incorrectos");
+        }
     };
 
     return (
         <div className="auth-container">
             <div className="auth-wrapper">
-                {/* Left Side - Blue Background with Logo */}
                 <div className="auth-left">
                     <div className="auth-logo-container">
                         <img src={logo} alt="TiendaSol Logo" className="auth-logo" />
@@ -34,7 +49,6 @@ const Login = () => {
                     <p className="auth-tagline">Miles de productos al mejor precio</p>
                 </div>
 
-                {/* Right Side - Login Form */}
                 <div className="auth-right">
                     <div className="auth-form-container">
                         <h2 className="auth-title">Iniciar Sesión</h2>
@@ -53,7 +67,7 @@ const Login = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">📧</span>
+                                    <AiOutlineMail className="input-icon" />
                                 </div>
                             </div>
 
@@ -69,9 +83,11 @@ const Login = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">🔒</span>
+                                    <AiFillLock className="input-icon" />
                                 </div>
                             </div>
+
+                            {error && <p className="auth-error">{error}</p>}
 
                             <button type="submit" className="auth-btn">
                                 Iniciar Sesión
@@ -92,7 +108,6 @@ const Login = () => {
                 </div>
             </div>
 
-            {/* Footer */}
             <footer className="auth-footer">
                 <p>© 2025 TiendaSol. Todos los derechos reservados.</p>
                 <div className="footer-links">

@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import CantidadSelector from "../../components/CantidadSelector/CantidadSelector";
 import {useCart} from "../../contexts/CartContext.jsx";
+import {obtenerProductoPorId} from "../../services/ProductService.js";
 
 const ProductoDetalle = () => {
     const { id } = useParams();
@@ -18,50 +19,19 @@ const ProductoDetalle = () => {
     }, [id]);
 
     const cargarProducto = (productoId) => {
-        // Simulación de datos - reemplazar con llamada a API
-        const productoEjemplo = {
-            id: productoId,
-            nombre: 'Laptop Pro 15" - Intel i7',
-            descripcion: "Pantalla Full HD, 16GB RAM, 512GB SSD",
-            precio: 1299.999,
-            moneda: "USD",
-            stock: 15,
-            categoria: "Electrónica",
-            vendedor: {
-                nombre: "TechStore",
-                id: "vendor123",
-                logo: null
-            },
-            imagenes: [
-                "/path/to/image1.jpg",
-                "/path/to/image2.jpg",
-                "/path/to/image3.jpg",
-                "/path/to/image4.jpg"
-            ],
-            descripcionDetallada: "Laptop profesional de última generación diseñada para usuarios exigentes que buscan rendimiento y portabilidad. Perfecta para trabajo, diseño gráfico, edición de video y gaming.",
-            caracteristicas: [
-                "Procesador Intel Core i7 de 11va generación",
-                "Memoria RAM DDR4 de 16GB (expandible hasta 32GB)",
-                "Disco SSD NVMe de 512GB de alta velocidad",
-                'Pantalla Full HD IPS de 15.6" con tecnología anti-reflejo',
-                "Tarjeta gráfica NVIDIA GeForce GTX 1650 (4GB GDDR6)",
-                "Batería de larga duración (hasta 10 horas de uso)",
-                "Teclado retroiluminado con diseño ergonómico",
-                "Sistema operativo Windows 11 Pro incluido"
-            ]
-        };
-        setProducto(productoEjemplo);
+        obtenerProductoPorId(productoId)
+        .then((data) => setProducto(data));
     };
-    const [cantidad, setCantidad] = useState(cart.obtenerCantidad(producto));
+    const [cantidad, setCantidad] = useState(1);
 
     const handleAgregarCarrito = () => {
-        cart.agregarProducto(producto)
+        cart.agregarProducto(producto, cantidad)
     };
 
     const handleComprarAhora = () => {
         console.log(`Comprando ${cantidad} unidades`);
         // Aquí irá la lógica para comprar directamente
-        navigate("/checkout");
+        navigate("/carrito");
     };
 
     const handleVerTienda = () => {

@@ -64,7 +64,8 @@ const Navbar = () => {
                         </li>
                         {user ? (
                             <li>
-                                <Link to={`/usuarios/${user.id}/pedidos`} className="nav-link">
+                                <Link to={"/pedidos"} className="nav-link">
+
                                     <h3 className="link-name">Mis Pedidos</h3>
                                 </Link>
                             </li>
@@ -77,7 +78,7 @@ const Navbar = () => {
                         )}
                         {user?.type === 'vendedor' && (
                             <li>
-                                <Link to={`/usuarios/vendedores/${user.id}`} className="nav-link">
+                                <Link to={`/tienda/${user.id}`} className="nav-link">
                                     <h3 className="link-name">Mis Productos</h3>
                                 </Link>
                             </li>
@@ -88,7 +89,7 @@ const Navbar = () => {
 
                 <div className="navbar-right">
                     <div className="notifications">
-                        <Link to={"/"} className={"notifications-button"} aria-label="Notificaciones">
+                        <Link to={"/notificaciones"} className={"notifications-button"} aria-label="Notificaciones">
                             <FaBell color="black" />
                         </Link>
                     </div>

@@ -6,6 +6,7 @@ import Register from "./features/auth/Register.jsx";
 import CrearProducto from "./features/crearProducto/CrearProducto.jsx";
 import PedidoDetalle from "./features/pedidoDetalle/PedidoDetalle.jsx";
 import StoreSearch from "./features/search/StoreSearch.jsx";
+import Notificaciones from "./features/notificaciones/Notificaciones.jsx";
 
 function App() {
     return (
@@ -18,6 +19,7 @@ function App() {
                     <Route path="producto/create" element={<CrearProducto />} />
                     <Route path="tiendas/search" element={<StoreSearch />} />
                     <Route path="pedidos/:id" element={<PedidoDetalle />} />
+                    <Route path="notificaciones" element={<Notificaciones />} />
                 </Route>
             </Routes>
         </BrowserRouter>

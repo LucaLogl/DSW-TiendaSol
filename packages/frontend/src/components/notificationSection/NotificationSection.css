@@ -1,0 +1,50 @@
+.chevron {
+    margin-left: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.chevron.expanded {
+    transform: rotate(0deg);
+}
+
+.chevron:not(.expanded) {
+    transform: rotate(-90deg);
+}
+
+.icon-badge {
+    background-color: #fef3c7;
+    border-radius: 50%;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.icon-badge-read {
+    background-color: #dbeafe;
+    border-radius: 50%;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+}
+
+.notification-section {
+    margin-bottom: 32px;
+}
+
+.section-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    padding: 8px 0;
+    align-items: baseline;
+
+}
+
+.title-span {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.2;
+}

@@ -1,3 +1,28 @@
+
+/* Contenedor de tarjetas */
+.tiendas-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;                  /* espacio entre tarjetas */
+    justify-content: center;     /* centra las columnas si sobran */
+    padding: 0 16px;             /* un pequeño padding lateral */
+    margin-top: 24px;
+}
+
+/* Tarjeta de tienda */
+.tienda-card {
+    width: 100%;                /* ocupa todo el espacio de la columna */
+    max-width: 320px;           /* límite máximo de ancho */
+    background-color: var(--primary-white);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+
 /* === SEARCH BAR === */
 
 /* Contenedor principal */

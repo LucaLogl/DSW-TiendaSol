@@ -1,7 +1,7 @@
 import React from "react";
 import "./CantidadSelector.css";
 
-const CantidadSelector = ({ cantidad, setCantidad, max = 99, min = 1 }) => {
+const CantidadSelector = ({ cantidad, setCantidad, max, min = 1 }) => {
     const handleIncrement = () => {
         if (cantidad < max) {
             setCantidad(cantidad + 1);
