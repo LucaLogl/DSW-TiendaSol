@@ -16,7 +16,7 @@ export const productosMock = [
     },
     {
         id: "2",
-        vendedor: "vendedor002",
+        vendedor: "2",
         nombre: "Mochila Urbana Impermeable",
         titulo: "Mochila con compartimento para notebook",
         descripcion: "Mochila resistente al agua, con varios bolsillos y espacio para notebook de hasta 15 pulgadas. Ideal para uso diario o viajes.",

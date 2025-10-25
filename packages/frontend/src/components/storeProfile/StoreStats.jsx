@@ -2,6 +2,7 @@ import React from 'react';
 import StatCard from './StatCard';
 import { Package, TrendingUp, Star } from 'lucide-react';
 
+
 export default function StoreStats({ stats }) {
 
     const statConfig = [
@@ -20,7 +21,7 @@ export default function StoreStats({ stats }) {
                 <StatCard
                     key={stat.key}
                     icon={stat.icon}
-                    value={stats[stat.key]}
+                    value={stats?.[stat.key]}
                     label={stat.label}
                     color={stat.color}
                 />

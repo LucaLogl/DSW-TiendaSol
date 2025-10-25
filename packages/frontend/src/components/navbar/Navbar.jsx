@@ -49,7 +49,7 @@ const Navbar = () => {
                          alt="Logo TiendaSol"
                     />
                     <div className="name-brand">
-                        <Link to={"/"} className="link-home">
+                        <Link to={"/homePage"} className="link-home">
                             <h1 className="brand-name">TiendaSol</h1>
                         </Link>
                     </div>

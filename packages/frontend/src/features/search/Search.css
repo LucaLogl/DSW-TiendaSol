@@ -466,6 +466,7 @@ input:focus-visible, select:focus-visible, button:focus-visible {
     display: flex;
     flex-direction: column;
     flex: 1;
+
 }
 
 .tienda-name {
@@ -525,6 +526,7 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 /* Botón */
 .ver-tienda {
     margin-top: auto;
+    margin: auto;
 }
 
 .ver-tienda .link-no-style {

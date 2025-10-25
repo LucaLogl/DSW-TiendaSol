@@ -1,0 +1,92 @@
+.productos-section {
+    padding: 4rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.productos-section h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: var(--primary-gray);
+}
+
+/* Flex container para productos */
+.productos-grid {
+    display: flex;
+    flex-wrap: wrap;      /* permite que los productos bajen a la siguiente fila */
+    gap: 1.5rem;
+    justify-content: flex-start; /* puedes usar center o space-between si querés */
+}
+
+/* Cada producto */
+.producto-card {
+    background: var(--primary-white);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1 1 250px;      /* ancho mínimo 250px, se ajusta según el contenedor */
+    max-width: 300px;      /* opcional: limite para que no crezca demasiado */
+}
+
+.producto-card.hovered {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.producto-image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+}
+
+.producto-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.producto-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--primary-blue);
+    color: var(--primary-white);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+}
+
+.producto-info {
+    padding: 1rem;
+}
+
+.producto-info h3 {
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: var(--primary-gray);
+}
+
+.producto-titulo {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.producto-precio {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-blue);
+}
+
+
+@media (max-width: 480px) {
+    .producto-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+

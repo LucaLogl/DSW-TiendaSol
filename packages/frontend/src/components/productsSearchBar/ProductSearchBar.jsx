@@ -1,5 +1,6 @@
 import { Package } from 'lucide-react';
 import './ProductSearchBar.css';
+import { SearchButton } from "../buttons/SearchButton.jsx";
 
 const ProductSearchBar = ({
                               searchTerm,
@@ -10,6 +11,8 @@ const ProductSearchBar = ({
                               setMaxPrice,
                               sortBy,
                               setSortBy,
+                              moneda,
+                              setMoneda,
                               loading,
                               totalProductos,
                               error,
@@ -22,7 +25,9 @@ const ProductSearchBar = ({
                 <Package className="search-icon" size={24} />
                 <h2>Buscar Productos</h2>
                 {!loading && totalProductos > 0 && (
-                    <span className="results-count">{totalProductos} productos encontrados</span>
+                    <span className="results-count">
+                        {totalProductos} productos encontrados
+                    </span>
                 )}
             </div>
 
@@ -73,6 +78,23 @@ const ProductSearchBar = ({
                         <option value="mas_vendido">Más vendido</option>
                     </select>
                 </div>
+
+                <div className="currency-control">
+                    <label>Moneda:</label>
+                    <select
+                        value={moneda}
+                        onChange={(e) => setMoneda(e.target.value)}
+                        className="currency-select"
+                        disabled={loading}
+                    >
+                        <option value="ARS">ARS (Peso Argentino)</option>
+                        <option value="USD">USD (Dólar)</option>
+                        <option value="BRL">BRL (Real)</option>
+                    </select>
+                </div>
+
+                {/* Botón de búsqueda personalizado */}
+                <SearchButton onClick={fetchProductos} disabled={loading} />
             </div>
 
             {/* Loader */}

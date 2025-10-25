@@ -9,11 +9,10 @@ export default function StoreProfile({ store }) {
             <div className="store-profile-card">
                 <div className="store-profile-content">
                     <StoreInfo
-                        name={store.name}
+                        nombre={store.nombre}
                         initials={store.initials}
                         email={store.email}
                         location={store.location}
-                        manager={store.manager}
                     />
                     <StoreStats stats={store.stats} />
                 </div>

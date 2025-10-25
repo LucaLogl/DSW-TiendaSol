@@ -1,8 +1,9 @@
 import { useState } from "react";
 import {FaSearch } from "react-icons/fa";
 import {Button, TextField} from "@mui/material";
+import {SearchButton} from "../buttons/SearchButton.jsx";
 
-const TiendasSearchBar = () => {
+const TiendasSearchBar = ({ onSearch }) => {
 
     const [searchText, setSearchText] = useState("");
 
@@ -21,11 +22,7 @@ const TiendasSearchBar = () => {
                     placeholder="¿Qué tienda quieres buscar?"
                 />
             </div>
-
-            <Button variant="outlined" className="search-button">
-                <FaSearch className="button-icon" />
-                Buscar
-            </Button>
+            <SearchButton searchText={searchText} onSearch={onSearch} />
         </div>
     );
 };

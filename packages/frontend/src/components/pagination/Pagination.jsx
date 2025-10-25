@@ -1,5 +1,5 @@
 // src/components/pagination/Pagination.jsx
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import './Pagination.css';
 
 const Pagination = ({ currentPage, totalPages, onPageChange }) => {
@@ -26,7 +26,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
             >
-                <ChevronLeft size={20} />
+                <FaChevronLeft size={20} />
                 Anterior
             </button>
 
@@ -52,7 +52,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                 disabled={currentPage === totalPages}
             >
                 Siguiente
-                <ChevronRight size={20} />
+                <FaChevronRight size={20} />
             </button>
         </div>
     );

@@ -7,7 +7,7 @@ const TiendaCard = ({tienda}) => {
         <div key={tienda.id} className="tienda-card">
             <div className="tienda-struct">
                 <img
-                    src={tienda.imagen || '../assets/tienda-default.png'}
+                    src={tienda.imagen || "../../assets/logo-color.png"}
                     alt={tienda.nombre}
                     className="tienda-image"
                 />

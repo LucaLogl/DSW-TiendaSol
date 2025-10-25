@@ -4,11 +4,14 @@ import GridProductos from "../../components/GridProducto/GridProductos";
 import ProductSearchBar from "../../components/productsSearchBar/ProductSearchBar";
 import StoreProfile from "../../components/storeProfile/StoreProfile";
 import { productosApi } from './services/productosApi';
+import { productosMock } from '../../mockData/Producto.js';
+import {getVendedores} from "../../services/StoreService.js";
 
 const ProductSearch = ({ idVendedor }) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [minPrice, setMinPrice] = useState('');
     const [maxPrice, setMaxPrice] = useState('');
+    const [moneda, setMoneda] = useState('');
     const [sortBy, setSortBy] = useState('precio_asc');
     const [currentPage, setCurrentPage] = useState(1);
     const [productos, setProductos] = useState([]);
@@ -27,22 +30,78 @@ const ProductSearch = ({ idVendedor }) => {
 
         try {
             const params = {
-                search: searchTerm || undefined,
-                minPrice: minPrice || undefined,
-                maxPrice: maxPrice || undefined,
-                page: currentPage,
-                limit,
-                sort: sortBy
+                search: searchTerm?.toLowerCase() || "",
+                minPrice: minPrice || 0,
+                maxPrice: maxPrice || Infinity,
+                page: currentPage || 1,
+                limit: limit || 10,
+                sort: sortBy || null,
             };
 
-            const data = await productosApi.obtenerPorVendedor(idVendedor, params);
+            // simulamos delay de red
+            const data = await new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    try {
+                        // Filtrado
+                        let filtered = productosMock.filter((p) => {
+                            const matchesSearch =
+                                !params.search ||
+                                p.nombre.toLowerCase().includes(params.search) ||
+                                p.titulo.toLowerCase().includes(params.search) ||
+                                p.descripcion.toLowerCase().includes(params.search) ||
+                                p.categorias.some((c) =>
+                                    c.toLowerCase().includes(params.search)
+                                );
 
+                            const matchesPrice =
+                                p.precio >= params.minPrice && p.precio <= params.maxPrice;
+
+                            return matchesSearch && matchesPrice;
+                        });
+
+                        // Ordenamiento
+                        if (params.sort === "priceAsc") {
+                            filtered.sort((a, b) => a.precio - b.precio);
+                        } else if (params.sort === "priceDesc") {
+                            filtered.sort((a, b) => b.precio - a.precio);
+                        } else if (params.sort === "nameAsc") {
+                            filtered.sort((a, b) => a.nombre.localeCompare(b.nombre));
+                        } else if (params.sort === "nameDesc") {
+                            filtered.sort((a, b) => b.nombre.localeCompare(a.nombre));
+                        }
+
+                        // Paginación
+                        const startIndex = (params.page - 1) * params.limit;
+                        const paginated = filtered.slice(
+                            startIndex,
+                            startIndex + params.limit
+                        );
+
+                        // Simulación de respuesta
+                        resolve({
+                            productos: paginated,
+                            metadata: {
+                                totalPages: Math.ceil(filtered.length / params.limit),
+                                totalResults: filtered.length,
+                            },
+                        });
+                    } catch (error) {
+                        reject({ message: "Error al procesar productos mockeados" });
+                    }
+                }, 800);
+            });
+
+            // 5️⃣ Actualizamos el estado igual que la API real
             setProductos(data.productos || []);
             setTotalPages(data.metadata?.totalPages || 1);
             setTotalProductos(data.metadata?.totalResults || 0);
-
         } catch (err) {
-            setError(err.response?.data?.message || err.message || 'Error al cargar productos');
+            console.error(err);
+            setError(
+                err.response?.data?.message ||
+                err.message ||
+                "Error al cargar productos mockeados"
+            );
         } finally {
             setLoading(false);
         }
@@ -51,8 +110,24 @@ const ProductSearch = ({ idVendedor }) => {
     const fetchTienda = async () => {
         setLoadingTienda(true);
         try {
-            const data = await productosApi.obtenerTiendaPorVendedor(idVendedor);
-            setTienda(data);
+          //  const data = await productosApi.obtenerTiendaPorVendedor(idVendedor);
+           // getVendedoresPorId(idVendedor).then((data) => setTienda(data));
+
+            setTienda(    {
+                "id": 2,
+                "nombre": "Lio Messi2",
+                "initials": "LM",
+                "email": "lmessi@gmail.com",
+                "telefono": 123456789,
+                "tipo": "VENDEDOR",
+                "location": "Argentina",
+                "stats": {
+                    "totalSales": 1500,
+                    "activeProducts": 300,
+                    "rating": 4.9
+                }
+            });
+
         } catch (err) {
             console.error("Error al cargar datos de la tienda:", err);
         } finally {
@@ -75,9 +150,8 @@ const ProductSearch = ({ idVendedor }) => {
 
     return (
         <div className="productos-search-container">
-            {/* StoreProfile arriba */}
-            {tienda && <StoreProfile store={tienda} />}
 
+            {tienda && <StoreProfile store={tienda} />}
             <ProductSearchBar
                 searchTerm={searchTerm}
                 setSearchTerm={setSearchTerm}
@@ -106,3 +180,33 @@ const ProductSearch = ({ idVendedor }) => {
 };
 
 export default ProductSearch;
+
+/*
+para cuando debamos integrarlo con el backend
+const fetchProductos = async () => {
+        setLoading(true);
+        setError(null);
+
+        try {
+            const params = {
+                search: searchTerm || undefined,
+                minPrice: minPrice || undefined,
+                maxPrice: maxPrice || undefined,
+                page: currentPage,
+                limit,
+                sort: sortBy
+            };
+
+            const data = await productosApi.obtenerPorVendedor(idVendedor, params);
+
+            setProductos(data.productos || []);
+            setTotalPages(data.metadata?.totalPages || 1);
+            setTotalProductos(data.metadata?.totalResults || 0);
+
+        } catch (err) {
+            setError(err.response?.data?.message || err.message || 'Error al cargar productos');
+        } finally {
+            setLoading(false);
+        }
+    };
+ */
