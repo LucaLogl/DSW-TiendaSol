@@ -12,6 +12,10 @@ html{
     padding: 20px;
 }
 
+.form-group input{
+    color: black;
+}
+
 .auth-wrapper {
     display: flex;
     width: 100%;
@@ -168,14 +172,11 @@ html{
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 18px;
-    background-color: #e0e0e0;
     width: 30px;
     height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
     pointer-events: none;
 }
 

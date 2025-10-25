@@ -4,6 +4,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import ItemPedido from "../../components/ItemPedido/ItemPedido";
 import VendedorCardPedido from "../../components/VendedorCard/VendedorCardPedido";
 import pedidosEjemplo from "../../mockData/Pedido.js";
+import { FaMapMarkerAlt } from 'react-icons/fa';
+import HistorialEstados from "../../components/historialEstados/HistorialEstados.jsx";
 
 const PedidoDetalle = () => {
     const { id } = useParams();
@@ -86,14 +88,14 @@ const PedidoDetalle = () => {
             <div className="breadcrumb">
                 <span onClick={() => navigate("/mis-pedidos")}>Mis Pedidos</span>
                 <span> &gt; </span>
-                <span className="breadcrumb-active">#codigo</span>
+                <span className="breadcrumb-active">{pedido.id}</span>
             </div>
 
             <div className="pedido-content">
                 {/* Columna Izquierda - Detalles del Pedido */}
                 <div className="pedido-left">
                     <div className="pedido-header">
-                        <h2>Pedido #{pedido.numero}</h2>
+                        <h2>Pedido #{pedido.id}</h2>
                         <p className="pedido-info">
                             Realizado el {pedido.fechaCreacion} • {pedido.cantidadProductos} productos • {pedido.direccionEntrega.calle}
                         </p>
@@ -108,14 +110,7 @@ const PedidoDetalle = () => {
 
                     {/* Resumen de Costos */}
                     <div className="pedido-resumen">
-                        <div className="resumen-row">
-                            <span>Subtotal:</span>
-                            <span>${calcularSubtotal()}</span>
-                        </div>
-                        <div className="resumen-row">
-                            <span>Envío:</span>
-                            <span>${calcularEnvio()}</span>
-                        </div>
+
                         <div className="resumen-row total">
                             <span>Total:</span>
                             <span className="total-amount">${pedido.total}</span>
@@ -128,12 +123,12 @@ const PedidoDetalle = () => {
 
                         <div className="direccion-card">
                             <div className="direccion-header">
-                                <span className="direccion-icon">📍</span>
-                                <h3>Dirección de Entrega</h3>
+                                <h2>Dirección de Entrega</h2>
                             </div>
-                            <p className="direccion-text">
-                                📍 {pedido.direccionEntrega.calle}, {pedido.direccionEntrega.ciudad}
-                            </p>
+                            <FaMapMarkerAlt color="red" />
+                            <span className="direccion-text">
+                                {pedido.direccionEntrega.calle}, {pedido.direccionEntrega.ciudad}
+                            </span>
                             <p className="direccion-text">
                                 {pedido.direccionEntrega.provincia}, {pedido.direccionEntrega.codigoPostal}
                             </p>
@@ -144,29 +139,10 @@ const PedidoDetalle = () => {
                 {/* Columna Derecha - Historial del Pedido */}
                 <div className="pedido-right">
                     <div className="historial-card">
-                        <h3>Historial del Pedido</h3>
-                        <div className="historial-timeline">
-                            {pedido.historialEstados.map((hist, index) => (
-                                <div key={index} className={`timeline-item ${getEstadoColor(hist.estado)}`}>
-                                    <div className="timeline-icon">
-                                        {getEstadoIcon(hist.estado)}
-                                    </div>
-                                    <div className="timeline-content">
-                                        <p className="timeline-estado">
-                                            {hist.estado === "confirmado" && "Pedido confirmado"}
-                                            {hist.estado === "en preparación" && "En preparación"}
-                                            {hist.estado === "enviado" && "Enviado"}
-                                            {hist.estado === "entregado" && "Entregado"}
-                                        </p>
-                                        <p className="timeline-fecha">{hist.fecha}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        <button className="btn-cancelar" onClick={handleCancelar}>
-                            ✕ CANCELAR
-                        </button>
+                            <HistorialEstados
+                                pedido={pedido}
+                                handleCancelar={handleCancelar}
+                            />
                     </div>
                 </div>
             </div>

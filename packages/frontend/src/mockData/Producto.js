@@ -25,8 +25,8 @@ export const productosMock = [
         moneda: "ARS",
         stock: 40,
         imagenes: [
-            "https://example.com/mochila1.png",
-            "https://example.com/mochila2.png"
+            "https://http2.mlstatic.com/D_NQ_NP_2X_903396-MLA75753723283_042024-T.webp",
+            "https://http2.mlstatic.com/D_NQ_NP_2X_903396-MLA75753723283_042024-T.webp"
         ],
     }
 ];

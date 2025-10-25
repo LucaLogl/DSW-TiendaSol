@@ -62,9 +62,7 @@
 
 /* Resumen de Costos */
 .pedido-resumen {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    padding-top: 10px;
 }
 
 .resumen-row {
@@ -78,7 +76,7 @@
 .resumen-row.total {
     border-top: 1px solid #e0e0e0;
     margin-top: 10px;
-    padding-top: 15px;
+    padding-top: 10px;
     font-size: 18px;
     font-weight: bold;
     color: #333;
@@ -115,7 +113,7 @@
     font-size: 24px;
 }
 
-.direccion-header h3 {
+.direccion-header h2 {
     font-size: 16px;
     font-weight: 600;
     color: #333;
@@ -126,6 +124,7 @@
     font-size: 14px;
     color: #666;
     margin: 5px 0;
+    padding-left: 5px;
 }
 
 /* Columna Derecha - Historial */
@@ -148,90 +147,7 @@
     margin-bottom: 25px;
 }
 
-/* Timeline */
-.historial-timeline {
-    position: relative;
-    margin-bottom: 30px;
-}
 
-.timeline-item {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 30px;
-    position: relative;
-}
-
-.timeline-item:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: 14px;
-    top: 35px;
-    width: 2px;
-    height: calc(100% + 10px);
-    background-color: #e0e0e0;
-}
-
-.timeline-item.estado-completado::after {
-    background-color: #26a69a;
-}
-
-.timeline-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: #e0e0e0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    color: white;
-    font-weight: bold;
-    flex-shrink: 0;
-    z-index: 1;
-}
-
-.timeline-item.estado-completado .timeline-icon {
-    background-color: #26a69a;
-}
-
-.timeline-item.estado-actual .timeline-icon {
-    background-color: #64b5f6;
-}
-
-.timeline-content {
-    flex: 1;
-}
-
-.timeline-estado {
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
-    margin: 0 0 5px 0;
-}
-
-.timeline-fecha {
-    font-size: 12px;
-    color: #999;
-    margin: 0;
-}
-
-/* Botón Cancelar */
-.btn-cancelar {
-    width: 100%;
-    padding: 12px;
-    background-color: #ef5350;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.btn-cancelar:hover {
-    background-color: #e53935;
-}
 
 /* Modal */
 .modal-overlay {

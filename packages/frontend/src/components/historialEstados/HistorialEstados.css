@@ -1,0 +1,175 @@
+/* HistorialPedido.css */
+
+.historial-pedido-card {
+    background: white;
+    border: 3px solid #60A5FA;
+    border-radius: 16px;
+    padding: 32px 24px;
+    max-width: 400px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.historial-titulo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1F2937;
+    margin: 0 0 32px 0;
+}
+
+/* Timeline */
+.historial-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 32px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+}
+
+.timeline-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Icono circular */
+.timeline-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    z-index: 2;
+    position: relative;
+}
+
+.timeline-icon.completado {
+    /* Estilo para estados completados (con check) */
+}
+
+.timeline-icon.actual {
+    /* Estilo para el estado actual (círculo hueco) */
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 0 8px currentColor;
+    opacity: 0.9;
+}
+
+.timeline-icon .icon {
+    font-size: 20px;
+}
+
+/* Línea conectora */
+.timeline-line {
+    width: 3px;
+    height: 60px;
+    margin: 4px 0;
+    flex-shrink: 0;
+}
+
+/* Contenido del estado */
+.timeline-content {
+    padding-bottom: 40px;
+    flex: 1;
+}
+
+.estado-nombre {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1F2937;
+    margin: 0 0 4px 0;
+}
+
+.estado-fecha {
+    font-size: 14px;
+    color: #6B7280;
+    margin: 0;
+}
+
+/* Botón cancelar */
+.btn-cancelar {
+    width: 100%;
+    background: #FCA5A5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.btn-cancelar:hover {
+    background: #F87171;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.btn-cancelar:active {
+    transform: translateY(0);
+}
+
+.btn-cancelar .btn-icon {
+    font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .historial-pedido-card {
+        padding: 24px 16px;
+        max-width: 100%;
+    }
+
+    .historial-titulo {
+        font-size: 20px;
+        margin-bottom: 24px;
+    }
+
+    .timeline-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .timeline-icon .icon {
+        font-size: 16px;
+    }
+
+    .timeline-line {
+        height: 50px;
+    }
+
+    .estado-nombre {
+        font-size: 16px;
+    }
+
+    .estado-fecha {
+        font-size: 13px;
+    }
+
+    .timeline-content {
+        padding-bottom: 30px;
+    }
+}
+
+/* Variantes de estado actual con círculo hueco */
+.timeline-icon.actual.outline {
+    background: transparent !important;
+    border: 4px solid currentColor;
+}
+
+.timeline-icon.actual.outline .icon {
+    color: currentColor;
+}

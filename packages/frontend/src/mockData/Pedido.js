@@ -1,12 +1,12 @@
 const pedidosEjemplo = [
     {
         id: "91218",
-        numero: "ORD-2024-001",
         comprador: {
             nombre: "Juan Pérez",
             email: "juan@email.com"
         },
         vendedor: {
+            id: "1",
             nombre: "TechStore",
             gerente: "Juan Pérez",
             email: "info@techstore.com.ar",

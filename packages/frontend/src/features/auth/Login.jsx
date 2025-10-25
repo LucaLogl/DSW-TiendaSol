@@ -5,6 +5,7 @@ import logo from '../../assets/logo-color.png';
 import { mockUsuarios } from "../../mockData/Usuario.js";
 import { AiOutlineMail } from "react-icons/ai";
 import { AiFillLock } from 'react-icons/ai';
+import {useAuth} from "../../contexts/AuthContext.jsx";
 
 
 const Login = () => {
@@ -15,6 +16,7 @@ const Login = () => {
 
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const auth = useAuth();
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -29,9 +31,9 @@ const Login = () => {
         );
 
         if (user) {
-            console.log(" Usuario logueado:", user);
-            localStorage.setItem("user", JSON.stringify(user)); // simula sesión
-            navigate("/"); // redirige al home
+            const {password: _pwd, ...userSafe} = user;
+            auth.login(userSafe); // actualiza el contexto de autenticación
+            navigate("/", {replace: true}); // redirige al home
         } else {
             setError(" Correo o contraseña incorrectos");
         }
@@ -67,7 +69,8 @@ const Login = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <AiOutlineMail className="input-icon" />
+                                    <AiOutlineMail className="input-icon" color={"blue"}
+                                    />
                                 </div>
                             </div>
 
@@ -83,7 +86,7 @@ const Login = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <AiFillLock className="input-icon" />
+                                    <AiFillLock className="input-icon" color={"yellow"} />
                                 </div>
                             </div>
 
