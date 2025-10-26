@@ -117,7 +117,7 @@ const Navbar = () => {
                                 <ul className="popover-menu">
                                     <li role="none">
                                         <Link
-                                            to={user ? `/usuarios/${user.id}` : `/login`}
+                                            to={user ? `/users/${user.id}/profile` : `/login`}
                                             className="popover-item"
                                             id={"profile-link"}
                                             role="menuitem"

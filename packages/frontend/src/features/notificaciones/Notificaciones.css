@@ -1,0 +1,31 @@
+.notificaciones-container {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.notificaciones-header {
+    max-width: 1175px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 32px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1px ;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bell-icon {
+    color: #f59e0b;
+    flex-shrink: 0;
+}
+
+.notificaciones-header h1 {
+    font-size: 2rem;
+    color: #333;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}

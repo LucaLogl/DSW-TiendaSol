@@ -1,9 +1,9 @@
 /* Container */
 .notifications-container {
     min-height: 100vh;
-    background-color: #f5f5f5;
     padding: 24px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin-top: 1px;
 }
 
 .notifications-wrapper {
@@ -14,6 +14,7 @@
     position: relative;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
 }
 
 

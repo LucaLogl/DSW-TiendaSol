@@ -9,6 +9,8 @@ import StoreSearch from "./features/search/StoreSearch.jsx";
 import Notificaciones from "./features/notificaciones/Notificaciones.jsx";
 import ProductSearch from "./features/search/ProductSearch.jsx";
 import HomePage from "./features/homePage/HomePage.jsx";
+import UserProfile from "./features/userProfile/UserProfile.jsx";
+import HistorialPedidos from "./features/historialPedidos/HistorialPedidos.jsx";
 
 
 function App() {
@@ -25,6 +27,8 @@ function App() {
                     <Route path="pedidos/:id" element={<PedidoDetalle />} />
                     <Route path="notificaciones" element={<Notificaciones />} />
                     <Route path="tiendas/productos/search" element={<ProductSearch />} />
+                    <Route path="users/:id/profile" element={<UserProfile />} />
+                    <Route path="users/:id/historialPedidos" element={<HistorialPedidos />} />
                 </Route>
             </Routes>
         </BrowserRouter>

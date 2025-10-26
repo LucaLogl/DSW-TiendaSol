@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import NotificationsPanel from '../../components/notificationPanel/NotificationPanel.jsx';
 import { getNotificacionesLeidasMock, getNotificacionesSinLeerMock } from '../../services/NotificationsService.js';
 import NotificationDetail from "../../components/notificationDetail/NotificationDetail.jsx";
+import {FaBell} from "react-icons/fa";
+import './Notificaciones.css'
 
 export default function Notificaciones() {
     const [notificacionesSinLeer, setNotificacionesSinLeer] = useState([]);
@@ -23,21 +25,25 @@ export default function Notificaciones() {
     };
 
     return (
-        <>
-        <NotificationsPanel
-            notificacionesSinLeer={notificacionesSinLeer}
-            notificacionesLeidas={notificacionesLeidas}
-            onExtraDetails={handleAddAction}
-        />
+        <div className="notificaciones-container">
+            <div className="notificaciones-header">
+                <FaBell className="bell-icon" size={36} />
+                <h1>Notificaciones</h1>
+            </div>
 
-        {selectedNotification && (
-            <NotificationDetail
-                notification={selectedNotification}
-                onClose={() => setSelectedNotification(null)}
-                onExtraDetails={handleAddAction }
-
+            <NotificationsPanel
+                notificacionesSinLeer={notificacionesSinLeer}
+                notificacionesLeidas={notificacionesLeidas}
+                onExtraDetails={handleAddAction}
             />
-        )}
-        </>
+
+            {selectedNotification && (
+                <NotificationDetail
+                    notification={selectedNotification}
+                    onClose={() => setSelectedNotification(null)}
+                    onExtraDetails={handleAddAction}
+                />
+            )}
+        </div>
     );
 }

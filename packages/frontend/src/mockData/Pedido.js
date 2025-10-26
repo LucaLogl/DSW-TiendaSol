@@ -2,6 +2,7 @@ const pedidosEjemplo = [
     {
         id: "91218",
         comprador: {
+            id: "1",
             nombre: "Juan Pérez",
             email: "juan@email.com"
         },
