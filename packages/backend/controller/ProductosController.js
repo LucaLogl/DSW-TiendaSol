@@ -47,4 +47,14 @@ export class ProductosController{
             .catch(error => next(error));
     };
 
+    obtenerProductoPorId = (req, res, next) => {
+
+        const idProducto = req.params.id;
+
+        this.productosService.obtenerProductoPorID(idProducto)
+            .then(producto => res.status(200).json(this.productosService.toDTO(producto)))
+            .catch(error => next(error));
+
+    }
+
 }

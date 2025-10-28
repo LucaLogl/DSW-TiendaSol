@@ -21,6 +21,7 @@ const ProductCarousel = ({ producto }) => {
         setImagenActual(index);
     };
 
+
     return (
         <div className="carousel-container">
             {/* Imagen Principal */}

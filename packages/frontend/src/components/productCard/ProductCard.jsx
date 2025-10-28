@@ -1,4 +1,5 @@
 import { Image as ImageIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import './ProductCard.css';
 import { useState } from 'react';
 
@@ -61,7 +62,6 @@ const ProductCard = ({ producto }) => {
                 )}
             </div>
 
-            {/* Información */}
             <div className="product-info">
                 <div className="product-header">
                     <div className="product-titles">
@@ -87,13 +87,14 @@ const ProductCard = ({ producto }) => {
                     <span>{vendidos} vendidos</span>
                 </div>
 
-                <button
-                    className="add-to-cart-btn"
-                    onClick={handleVerProducto}
-                    disabled={stock === 0}
-                >
-                    {stock > 0 ? 'Ver Producto' : 'Sin stock'}
-                </button>
+                <div>
+                    <Link
+                        to={`/productos/${producto.id}`}
+                        className={`add-to-cart-btn ${stock === 0 ? 'disabled' : ''}`}
+                    >
+                        {stock > 0 ? 'Ver Producto' : 'Sin stock'}
+                    </Link>
+                </div>
             </div>
         </div>
     );

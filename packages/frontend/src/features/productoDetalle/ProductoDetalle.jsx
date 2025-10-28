@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import CantidadSelector from "../../components/CantidadSelector/CantidadSelector";
 import {useCart} from "../../contexts/CartContext.jsx";
-import {obtenerProductoPorId} from "../../services/ProductService.js";
+import {fetchProducto, obtenerProductoPorId} from "../../services/ProductService.js";
 import VendedorCardProduct from "../../components/vendedorCardProduct/VendedorCardProduct.jsx";
 
 const ProductoDetalle = () => {
@@ -15,13 +15,14 @@ const ProductoDetalle = () => {
 
 
     useEffect(() => {
-        // Aquí llamarías a tu API para obtener el producto
         cargarProducto(id);
+
     }, [id]);
 
-    const cargarProducto = (productoId) => {
-        obtenerProductoPorId(productoId)
-        .then((data) => setProducto(data));
+    const cargarProducto = (id) => {
+        fetchProducto(id)
+            .then(producto => setProducto(producto))
+            .catch(error => console.log(error));
     };
     const [cantidad, setCantidad] = useState(1);
 

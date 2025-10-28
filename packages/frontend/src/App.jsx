@@ -29,7 +29,7 @@ function App() {
                     <Route path="pedidos/:id" element={<PedidoDetalle />} />
                     <Route path="productos/:id" element={<ProductoDetalle />} />
                     <Route path="notificaciones" element={<Notificaciones />} />
-                    <Route path="users/vendedores/:id/productos/search" element={<ProductSearch />} />
+                    <Route path="users/vendedores/:idVendedor/productos/search" element={<ProductSearch />} />
                     <Route path="users/comprador/:id/profile" element={<CustomerProfile />} />
                     <Route path="users/:id/historialPedidos" element={<HistorialPedidos />} />
                     <Route path="users/vendedores/:id/profile" element={<StoreProfile />} />
