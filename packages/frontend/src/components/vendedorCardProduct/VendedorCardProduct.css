@@ -1,0 +1,66 @@
+.producto-vendedor {
+    background-color: #fef3c7;
+    border: 2px solid #fbbf24;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.vendedor-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.vendedor-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.vendedor-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-placeholder {
+    font-size: 28px;
+}
+
+.vendedor-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.vendedor-nombre {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    flex: 1;
+}
+
+.btn-ver-tienda {
+    padding: 8px 20px;
+    background-color: #fbbf24;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-ver-tienda:hover {
+    background-color: #f59e0b;
+}

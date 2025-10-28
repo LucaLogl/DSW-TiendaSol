@@ -5,7 +5,7 @@ import Address from '../../components/address/Address.jsx';
 import { getUserData } from '../../services/UsersService.js'
 import {useParams} from "react-router-dom";
 
-const UserProfile = () => {
+const CustomerProfile = () => {
     const [userData, setUserData] = useState({});
     const [loading, setLoading] = useState(true);
     const { id } = useParams();
@@ -28,4 +28,4 @@ const UserProfile = () => {
     );
 };
 
-export default UserProfile;
+export default CustomerProfile;

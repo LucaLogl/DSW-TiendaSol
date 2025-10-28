@@ -103,4 +103,12 @@ export class UsuariosController{
             .catch(error => next(error));
     };
 
+     obtenerUsuario = (req, res, next) => {
+         const idUsuario = req.params.idUsuario;
+
+         this.usuariosService.obtenerUsuario(idUsuario)
+             .then(usuario => res.status(200).json(usuario))
+             .catch(error => next(error));
+     }
+
 }

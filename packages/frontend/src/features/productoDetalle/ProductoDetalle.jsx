@@ -5,6 +5,7 @@ import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import CantidadSelector from "../../components/CantidadSelector/CantidadSelector";
 import {useCart} from "../../contexts/CartContext.jsx";
 import {obtenerProductoPorId} from "../../services/ProductService.js";
+import VendedorCardProduct from "../../components/vendedorCardProduct/VendedorCardProduct.jsx";
 
 const ProductoDetalle = () => {
     const { id } = useParams();
@@ -63,7 +64,7 @@ const ProductoDetalle = () => {
                 <div className="producto-right">
                     <div className="producto-info-card">
                         <h1 className="producto-titulo">{producto.nombre}</h1>
-                        <p className="producto-descripcion-corta">{producto.descripcion}</p>
+                        <p className="producto-descripcion-corta">{producto.titulo}</p>
 
                         {/* Precio */}
                         <div className="producto-precio-container">
@@ -98,31 +99,19 @@ const ProductoDetalle = () => {
                         </div>
 
                         {/* Vendedor */}
-                        <div className="producto-vendedor">
-                            <span className="vendedor-label">Vendido por:</span>
-                            <div className="vendedor-info">
-                                <div className="vendedor-logo">
-                                    {producto.vendedor.logo ? (
-                                        <img src={producto.vendedor.logo} alt={producto.vendedor.nombre} />
-                                    ) : (
-                                        <span className="logo-placeholder">☀️</span>
-                                    )}
-                                </div>
-                                <span className="vendedor-nombre">{producto.vendedor.nombre}</span>
-                                <button className="btn-ver-tienda" onClick={handleVerTienda}>
-                                    Ver Tienda
-                                </button>
-                            </div>
-                        </div>
+                        <VendedorCardProduct
+                            handleVerTienda={handleVerTienda}
+                            vendedor={producto.vendedor}
+                        />
 
                         {/* Descripción del Producto */}
                         <div className="producto-descripcion">
                             <h3>Descripción del Producto</h3>
-                            <p>{producto.descripcionDetallada}</p>
+                            <p>{producto.descripcion}</p>
 
                             <h4>Características principales:</h4>
                             <ul>
-                                {producto.caracteristicas.map((caracteristica, index) => (
+                                {producto.categorias.map((caracteristica, index) => (
                                     <li key={index}>{caracteristica}</li>
                                 ))}
                             </ul>

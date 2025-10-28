@@ -64,6 +64,16 @@ export class UsuariosService {
             });
     }
 
+    obtenerUsuario(idUsuario) {
+        return this.usuariosRepository.obtenerPorID(idUsuario)
+            .then(usuario => {
+                if (!usuario) {
+                    throw new ErrorNotFound('Usuario no encontrado.');
+                }
+                return usuario;
+            });
+    }
+
 }
 
 export const usuariosService = UsuariosService.instance();

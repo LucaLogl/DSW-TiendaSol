@@ -58,7 +58,7 @@ const Navbar = () => {
                 <div className="navbar-center">
                     <ul className="nav-links">
                         <li>
-                            <Link to={"/tiendas/search"} className="nav-link">
+                            <Link to={"/vendedores/search"} className="nav-link">
                                 <h3 className="link-name">Ver Tiendas</h3>
                             </Link>
                         </li>

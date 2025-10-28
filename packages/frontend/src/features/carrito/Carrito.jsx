@@ -1,6 +1,8 @@
 import ItemCarrito from "../../components/itemCarrito/ItemCarrito.jsx";
-import React, { useContext } from 'react';
-import { X, MapPin, RotateCw } from 'lucide-react';
+import React from 'react';
+import { MapPin, RotateCw } from 'lucide-react';
+import { useCart } from "../../contexts/CartContext.jsx";
+import "./Carrito.css";
 
 
 const UbicacionCard = ({ direccion, onCambiar }) => {
@@ -25,37 +27,15 @@ const UbicacionCard = ({ direccion, onCambiar }) => {
     );
 };
 
-const CarritoPage = () => {
-    // Simular CartContext - en tu app real usarías useContext(CartContext)
-    const carrito = new Map([
-        [1, {
-            producto: {
-                id: 1,
-                nombre: "Laptop Pro",
-                precio: 1200,
-                imagenes: ["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80"]
-            },
-            cantidad: 1
-        }],
-        [2, {
-            producto: {
-                id: 2,
-                nombre: "Mouse Inalámbrico",
-                precio: 50,
-                imagenes: ["https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80"]
-            },
-            cantidad: 2
-        }]
-    ]);
+const Carrito = () => {
+    const { carrito, agregarProducto, eliminarProducto } = useCart();
 
     const handleCantidadChange = (productoId, nuevaCantidad) => {
-        console.log(`Cambiar cantidad del producto ${productoId} a ${nuevaCantidad}`);
-        // Aquí actualizarías el CartContext
+        agregarProducto(productoId, nuevaCantidad);
     };
 
     const handleEliminar = (productoId) => {
-        console.log(`Eliminar producto ${productoId}`);
-        // Aquí eliminarías del CartContext
+       eliminarProducto(productoId);
     };
 
     const handleCambiarUbicacion = () => {
@@ -120,4 +100,4 @@ const CarritoPage = () => {
     );
 };
 
-export default CarritoPage;
+export default Carrito;

@@ -4,9 +4,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import ItemPedido from "../../components/ItemPedido/ItemPedido";
 import VendedorCardPedido from "../../components/VendedorCard/VendedorCardPedido";
 import pedidosEjemplo from "../../mockData/Pedido.js";
-import { FaMapMarkerAlt, FaTimes, FaCheck } from 'react-icons/fa';
 import HistorialEstados from "../../components/historialEstados/HistorialEstados.jsx";
 import ModalCancel from "../../modalCancel/ModalCancel.jsx";
+import DireccionEntregaCard from "../../components/DireccionEntregaCard/DireccionEntregaCard";
+
 
 const PedidoDetalle = () => {
     const { id } = useParams();
@@ -93,18 +94,8 @@ const PedidoDetalle = () => {
                     <div className="pedido-footer-cards">
                         <VendedorCardPedido vendedor={pedido.vendedor} />
 
-                        <div className="direccion-card">
-                            <div className="direccion-header">
-                                <h2>Dirección de Entrega</h2>
-                            </div>
-                            <FaMapMarkerAlt color="red" />
-                            <span className="direccion-text">
-                                {pedido.direccionEntrega.calle}, {pedido.direccionEntrega.ciudad}
-                            </span>
-                            <p className="direccion-text">
-                                {pedido.direccionEntrega.provincia}, {pedido.direccionEntrega.codigoPostal}
-                            </p>
-                        </div>
+                        <DireccionEntregaCard direccion={pedido.direccionEntrega} />
+
                     </div>
                 </div>
 

@@ -1,4 +1,8 @@
 import {productosMock} from "../mockData/Producto.js";
+import productosApi from "../features/search/services/productosApi.js";
+import axios from "axios";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 export const obtenerProductos = () => {
     new Promise(resolve => setTimeout(() => resolve(productosMock), 1000));
@@ -26,24 +30,35 @@ export const obtenerProductoPorNombre = (searchText = '') =>
     );
 
 
+export const fetchProductosDeVendedor = (idVendedor, filtros = {}) => {
+    return axios
+        .get(`${API_BASE_URL}/usuarios/vendedores/${idVendedor}`, { params: filtros })
+        .then((response) => response.data)
+        .catch((error) => {
+            console.error("Error al obtener los productos del vendedor:", error);
+            throw error;
+        });
+};
+
+
+
 
 /*
-para cuando debamos integrarlo con el backend
-const fetchProductos = async () => {
+
+const fetchProductos =  (idVendedor) => {
         setLoading(true);
         setError(null);
-
         try {
             const params = {
                 search: searchTerm || undefined,
                 minPrice: minPrice || undefined,
                 maxPrice: maxPrice || undefined,
                 page: currentPage,
-                limit,
+                limit: limit,
                 sort: sortBy
             };
 
-            const data = await productosApi.obtenerPorVendedor(idVendedor, params);
+            const data = productosApi.obtenerPorVendedor(idVendedor, params);
 
             setProductos(data.productos || []);
             setTotalPages(data.metadata?.totalPages || 1);

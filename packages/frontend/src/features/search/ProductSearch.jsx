@@ -2,29 +2,110 @@ import { useState, useEffect } from 'react';
 import './Search.css';
 import GridProductos from "../../components/GridProducto/GridProductos";
 import ProductSearchBar from "../../components/productsSearchBar/ProductSearchBar";
-import StoreProfile from "../../components/storeProfile/StoreProfile";
+import StoreProfileCard from "../../components/storeProfile/StoreProfileCard.jsx";
 import { productosApi } from './services/productosApi';
 import { productosMock } from '../../mockData/Producto.js';
-import {getVendedores} from "../../services/StoreService.js";
+import {getVendedorById, getVendedores} from "../../services/StoreService.js";
+import {useParams} from "react-router-dom";
+import {fetchProductosDeVendedor} from "../../services/ProductService.js";
+import {getUser} from "../../services/UsersService.js";
 
-const ProductSearch = ({ idVendedor }) => {
+const ProductSearch = () => {
+    const { idVendedor } = useParams();
+
     const [searchTerm, setSearchTerm] = useState('');
     const [minPrice, setMinPrice] = useState('');
     const [maxPrice, setMaxPrice] = useState('');
     const [moneda, setMoneda] = useState('');
     const [sortBy, setSortBy] = useState('precio_asc');
+    const [limit] = useState(6);
     const [currentPage, setCurrentPage] = useState(1);
+
     const [productos, setProductos] = useState([]);
     const [totalPages, setTotalPages] = useState(1);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
     const [totalProductos, setTotalProductos] = useState(0);
     const [tienda, setTienda] = useState(null);
     const [loadingTienda, setLoadingTienda] = useState(false);
 
-    const limit = 6;
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
-    const fetchProductos = async () => {
+    const fetchVendedor = () => {
+        setLoadingTienda(true);
+
+        getUser(idVendedor)
+            .then((data) => setTienda(data))
+            .catch((err) => console.error("Error al cargar vendedor:", err))
+            .finally(() => setLoadingTienda(false));
+    };
+
+    const fetchProductos = () => {
+        setLoading(true);
+
+        const filtros = {
+            moneda,
+            searchTerm,
+            minPrice,
+            maxPrice,
+            sortBy,
+            page: currentPage,
+            limit
+        };
+
+        fetchProductosDeVendedor(idVendedor, filtros)
+            .then((data) => {
+                setProductos(data.productos || []);
+                setTotalPages(data.metadata?.totalPages || 1);
+                setTotalProductos(data.metadata?.totalResults || 0);
+            })
+            .catch((err) => console.error(err))
+            .finally(() => setLoading(false));
+    };
+
+    useEffect(() => {
+        fetchVendedor();
+    }, [idVendedor]);
+
+    useEffect(() => {
+        const timeout = setTimeout(fetchProductos, 500);
+        return () => clearTimeout(timeout);
+    }, [idVendedor, searchTerm, minPrice, maxPrice, moneda, sortBy, currentPage]);
+
+
+    return (
+        <div className="productos-search-container">
+
+            {tienda && <StoreProfileCard store={tienda} />}
+            <ProductSearchBar
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+                minPrice={minPrice}
+                setMinPrice={setMinPrice}
+                maxPrice={maxPrice}
+                setMaxPrice={setMaxPrice}
+                sortBy={sortBy}
+                setSortBy={setSortBy}
+                loading={loading}
+                totalProductos={totalProductos}
+                error={error}
+                fetchProductos={fetchProductos}
+            />
+
+            <GridProductos
+                productos={productos}
+                loading={loading}
+                error={error}
+                totalPages={totalPages}
+                currentPage={currentPage}
+                onPageChange={setCurrentPage}
+            />
+        </div>
+    );
+};
+
+
+/*
+*     const fetchProductos = async () => {
         setLoading(true);
         setError(null);
 
@@ -46,12 +127,14 @@ const ProductSearch = ({ idVendedor }) => {
                         let filtered = productosMock.filter((p) => {
                             const matchesSearch =
                                 !params.search ||
+                                (p.vendedor === parseInt(idVendedor) && (
                                 p.nombre.toLowerCase().includes(params.search) ||
                                 p.titulo.toLowerCase().includes(params.search) ||
                                 p.descripcion.toLowerCase().includes(params.search) ||
                                 p.categorias.some((c) =>
                                     c.toLowerCase().includes(params.search)
-                                );
+                                )
+                            ));
 
                             const matchesPrice =
                                 p.precio >= params.minPrice && p.precio <= params.maxPrice;
@@ -91,7 +174,7 @@ const ProductSearch = ({ idVendedor }) => {
                 }, 800);
             });
 
-            // 5️⃣ Actualizamos el estado igual que la API real
+            // Actualizamos el estado igual que la API real
             setProductos(data.productos || []);
             setTotalPages(data.metadata?.totalPages || 1);
             setTotalProductos(data.metadata?.totalResults || 0);
@@ -110,10 +193,11 @@ const ProductSearch = ({ idVendedor }) => {
     const fetchTienda = async () => {
         setLoadingTienda(true);
         try {
-          //  const data = await productosApi.obtenerTiendaPorVendedor(idVendedor);
-           // getVendedoresPorId(idVendedor).then((data) => setTienda(data));
 
-            setTienda(    {
+          //  const data = await productosApi.obtenerTiendaPorVendedor(idVendedor);
+            getVendedorById(idVendedor).then((data) => setTienda(data));
+
+            /*setTienda(    {
                 "id": 2,
                 "nombre": "Lio Messi2",
                 "initials": "LM",
@@ -128,57 +212,56 @@ const ProductSearch = ({ idVendedor }) => {
                 }
             });
 
-        } catch (err) {
-            console.error("Error al cargar datos de la tienda:", err);
-        } finally {
-            setLoadingTienda(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchTienda();
-    }, [idVendedor]);
-
-    useEffect(() => {
-        const delayDebounce = setTimeout(() => fetchProductos(), 500);
-        return () => clearTimeout(delayDebounce);
-    }, [searchTerm, minPrice, maxPrice, sortBy, currentPage, idVendedor]);
-
-    useEffect(() => {
-        if (currentPage !== 1) setCurrentPage(1);
-    }, [searchTerm, minPrice, maxPrice, sortBy]);
-
-    return (
-        <div className="productos-search-container">
-
-            {tienda && <StoreProfile store={tienda} />}
-            <ProductSearchBar
-                searchTerm={searchTerm}
-                setSearchTerm={setSearchTerm}
-                minPrice={minPrice}
-                setMinPrice={setMinPrice}
-                maxPrice={maxPrice}
-                setMaxPrice={setMaxPrice}
-                sortBy={sortBy}
-                setSortBy={setSortBy}
-                loading={loading}
-                totalProductos={totalProductos}
-                error={error}
-                fetchProductos={fetchProductos}
-            />
-
-            <GridProductos
-                productos={productos}
-                loading={loading}
-                error={error}
-                totalPages={totalPages}
-                currentPage={currentPage}
-                onPageChange={setCurrentPage}
-            />
-        </div>
-    );
+} catch (err) {
+    console.error("Error al cargar datos de la tienda:", err);
+} finally {
+    setLoadingTienda(false);
+}
 };
 
+useEffect(() => {
+    fetchTienda();
+}, [idVendedor]);
+
+useEffect(() => {
+    const delayDebounce = setTimeout(() => fetchProductos(), 500);
+    return () => clearTimeout(delayDebounce);
+}, [searchTerm, minPrice, maxPrice, sortBy, currentPage, idVendedor]);
+
+useEffect(() => {
+    if (currentPage !== 1) setCurrentPage(1);
+}, [searchTerm, minPrice, maxPrice, sortBy]);
+
+return (
+    <div className="productos-search-container">
+
+        {tienda && <StoreProfileCard store={tienda} />}
+        <ProductSearchBar
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            minPrice={minPrice}
+            setMinPrice={setMinPrice}
+            maxPrice={maxPrice}
+            setMaxPrice={setMaxPrice}
+            sortBy={sortBy}
+            setSortBy={setSortBy}
+            loading={loading}
+            totalProductos={totalProductos}
+            error={error}
+            fetchProductos={fetchProductos}
+        />
+
+        <GridProductos
+            productos={productos}
+            loading={loading}
+            error={error}
+            totalPages={totalPages}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+        />
+    </div>
+);
+*/
 export default ProductSearch;
 
 /*

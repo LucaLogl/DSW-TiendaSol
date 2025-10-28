@@ -27,5 +27,7 @@ export default function usuariosRoutes(){
     //Obtener productos de un vendedor con nombre
     router.get(path + "/vendedores", controller.obtenerVendedor);
 
+    router.get(path + "/:idUsuario", controller.obtenerUsuario);
+
     return router;
 }

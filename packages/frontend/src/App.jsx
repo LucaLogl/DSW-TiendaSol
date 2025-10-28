@@ -9,9 +9,11 @@ import StoreSearch from "./features/search/StoreSearch.jsx";
 import Notificaciones from "./features/notificaciones/Notificaciones.jsx";
 import ProductSearch from "./features/search/ProductSearch.jsx";
 import HomePage from "./features/homePage/HomePage.jsx";
-import UserProfile from "./features/userProfile/UserProfile.jsx";
+import CustomerProfile from "./features/userProfile/CustomerProfile.jsx";
 import HistorialPedidos from "./features/historialPedidos/HistorialPedidos.jsx";
-
+import StoreProfile from "./features/userProfile/StoreProfile.jsx";
+import ProductoDetalle from "./features/productoDetalle/ProductoDetalle.jsx";
+import Carrito from "./features/carrito/Carrito.jsx";
 
 function App() {
     return (
@@ -21,13 +23,16 @@ function App() {
                     <Route index element={< HomePage />} />
                     <Route path="login" element={<Login />} />
                     <Route path="register" element={<Register />} />
+                    <Route path="carrito" element={<Carrito />} />
                     <Route path="producto/create" element={<CrearProducto />} />
-                    <Route path="tiendas/search" element={<StoreSearch />} />
+                    <Route path="vendedores/search" element={<StoreSearch />} />
                     <Route path="pedidos/:id" element={<PedidoDetalle />} />
+                    <Route path="productos/:id" element={<ProductoDetalle />} />
                     <Route path="notificaciones" element={<Notificaciones />} />
-                    <Route path="tiendas/productos/search" element={<ProductSearch />} />
-                    <Route path="users/:id/profile" element={<UserProfile />} />
+                    <Route path="users/vendedores/:id/productos/search" element={<ProductSearch />} />
+                    <Route path="users/comprador/:id/profile" element={<CustomerProfile />} />
                     <Route path="users/:id/historialPedidos" element={<HistorialPedidos />} />
+                    <Route path="users/vendedores/:id/profile" element={<StoreProfile />} />
                 </Route>
             </Routes>
         </BrowserRouter>

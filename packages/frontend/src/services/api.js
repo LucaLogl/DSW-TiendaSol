@@ -2,7 +2,7 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export const apiClient = {
-    async get(endpoint, params = {}) {
+    get(endpoint, params = {}) {
         const queryParams = new URLSearchParams();
 
         Object.entries(params).forEach(([key, value]) => {
@@ -14,37 +14,38 @@ export const apiClient = {
         const queryString = queryParams.toString();
         const url = `${API_BASE_URL}${endpoint}${queryString ? `?${queryString}` : ''}`;
 
-        const response = await fetch(url, {
+        return fetch(url, {
             method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json().catch(() => ({}));
-            throw new Error(errorData.message || `Error ${response.status}`);
-        }
-
-
-        return await response.json();
+            headers: { 'Content-Type': 'application/json' },
+        })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json()
+                        .catch(() => ({}))
+                        .then(errorData => {
+                            throw new Error(errorData.message || `Error ${response.status}`);
+                        });
+                }
+                return response.json();
+            });
     },
 
-    async post(endpoint, data) {
-        const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    post(endpoint, data) {
+        return fetch(`${API_BASE_URL}${endpoint}`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data),
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json().catch(() => ({}));
-            throw new Error(errorData.message || `Error ${response.status}`);
-        }
-
-        return await response.json();
+        })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json()
+                        .catch(() => ({}))
+                        .then(errorData => {
+                            throw new Error(errorData.message || `Error ${response.status}`);
+                        });
+                }
+                return response.json();
+            });
     }
 };
 

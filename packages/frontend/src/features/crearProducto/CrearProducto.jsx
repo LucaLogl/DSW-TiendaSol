@@ -3,6 +3,7 @@ import "./CrearProducto.css";
 import { useNavigate } from "react-router-dom";
 import CancelButton from "../../components/buttons/CancelButton.jsx";
 import SubmitButton from "../../components/buttons/SubmitButton.jsx";
+import { FaPlus } from 'react-icons/fa';
 
 const CrearProducto = () => {
     const [formData, setFormData] = useState({
@@ -11,7 +12,7 @@ const CrearProducto = () => {
         categoria: "",
         stock: "",
         precio: "",
-        moneda: "USD",
+        moneda: "PESOS_ARG",
         imagenes: [],
     });
 
@@ -39,8 +40,6 @@ const CrearProducto = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Datos del producto:", formData);
-        // Aquí irá la lógica para enviar al backend
         navigate("/mis-productos"); // Redirige después de crear
     };
 
@@ -143,9 +142,9 @@ const CrearProducto = () => {
                                 onChange={handleChange}
                                 required
                             >
-                                <option value="USD">USD</option>
-                                <option value="ARS">Peso</option>
-                                <option value="BRL">Real</option>
+                                <option value="DOLAR">USD</option>
+                                <option value="PESOS_ARG">Peso</option>
+                                <option value="REAL">Real</option>
                             </select>
                         </div>
                     </div>
@@ -164,7 +163,7 @@ const CrearProducto = () => {
                                 style={{ display: "none" }}
                             />
                             <label htmlFor="imagenes" className="upload-label">
-                                <div className="upload-icon">+</div>
+                                <FaPlus className={"upload-icon"} />
                                 <p className="upload-text">Haz clic para subir</p>
                                 <p className="upload-subtext">o arrastra y suelta</p>
                                 <p className="upload-info">PNG, JPG (máx. 5MB)</p>

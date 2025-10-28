@@ -24,7 +24,7 @@ const TiendaCard = ({tienda}) => {
                     </div>
                     <div className="ver-tienda">
                         <span className="ver-detalles">
-                        <Link to={`/productos-tienda/${tienda.id}`} className="link-no-style">Ver Tienda</Link>
+                        <Link to={`/users/vendedores/${tienda.id}/productos/search`} className="link-no-style">Ver Tienda</Link>
                     </span>
                     </div>
                 </div>

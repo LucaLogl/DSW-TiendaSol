@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Auth.css";
 import { Link, useNavigate } from "react-router-dom";
+import { FaUser, FaEnvelope, FaPhoneAlt, FaMapPin, FaLock } from 'react-icons/fa';
 import logo from '../../assets/logo-color.png';
 
 const Register = () => {
@@ -57,7 +58,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">👤</span>
+                                    <FaUser className={"input-icon"} color={"#000"}/>
                                 </div>
                             </div>
 
@@ -73,7 +74,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">📧</span>
+                                    <FaEnvelope className={"input-icon"} color={"#000"}/>
                                 </div>
                             </div>
 
@@ -109,7 +110,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">📱</span>
+                                    <FaPhoneAlt className="input-icon" color={"#000"}/>
                                 </div>
                             </div>
 
@@ -125,7 +126,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">📍</span>
+                                    <FaMapPin className="input-icon" color={"#F00"}/>
                                 </div>
                             </div>
 
@@ -141,7 +142,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <span className="input-icon">🔒</span>
+                                    <FaLock className="input-icon" color={"#FA0"}/>
                                 </div>
                             </div>
 
