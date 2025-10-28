@@ -2,33 +2,18 @@ import ItemCarrito from "../../components/itemCarrito/ItemCarrito.jsx";
 import React from 'react';
 import { MapPin, RotateCw } from 'lucide-react';
 import { useCart } from "../../contexts/CartContext.jsx";
+import { FaCartPlus } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+import {useAuth} from "../../contexts/AuthContext.jsx";
+
 import "./Carrito.css";
-
-
-const UbicacionCard = ({ direccion, onCambiar }) => {
-    return (
-        <div className="ubicacion-card">
-            <div className="ubicacion-header">
-                <div className="ubicacion-icono-mapa">
-                    <div className="mapa-placeholder">🗺️</div>
-                </div>
-                <div className="ubicacion-info">
-                    <h3 className="ubicacion-titulo">Dirección de Entrega</h3>
-                    <div className="ubicacion-direccion">
-                        <MapPin size={16} className="ubicacion-pin" />
-                        <span>{direccion}</span>
-                    </div>
-                </div>
-            </div>
-            <button className="ubicacion-cambiar" onClick={onCambiar}>
-                <RotateCw size={20} />
-            </button>
-        </div>
-    );
-};
+import DireccionEntregaCard from "../../components/direccionEntregaCard/DireccionEntregaCard.jsx";
 
 const Carrito = () => {
     const { carrito, agregarProducto, eliminarProducto } = useCart();
+    const { user } = useAuth();
+
+    const navigate = useNavigate();
 
     const handleCantidadChange = (productoId, nuevaCantidad) => {
         agregarProducto(productoId, nuevaCantidad);
@@ -62,24 +47,41 @@ const Carrito = () => {
 
                 {/* Lista de items */}
                 <div className="carrito-items">
-                    {itemsCarrito.map(({ producto, cantidad }) => (
-                        <ItemCarrito
-                            key={producto.id}
-                            producto={producto}
-                            cantidad={cantidad}
-                            onCantidadChange={handleCantidadChange}
-                            onEliminar={handleEliminar}
-                        />
-                    ))}
+                    {itemsCarrito.length === 0 ? (
+                        <div className="carrito-empty">
+                            <FaCartPlus color={"#444"} size={32} />
+                            <h2>No hay productos en el carrito</h2>
+                            <p>Agrega productos desde la tienda para comenzar.</p>
+                            <button
+                                className="btn-seguir-comprando"
+                                onClick={() => {
+                                    navigate("/vendedores/search");
+                                }}
+                            >
+                                Seguir comprando
+                            </button>
+                        </div>
+                    ) : (
+                        itemsCarrito.map(({ producto, cantidad }) => (
+                            <ItemCarrito
+                                key={producto.id}
+                                producto={producto}
+                                cantidad={cantidad}
+                                onCantidadChange={handleCantidadChange}
+                                onEliminar={handleEliminar}
+                            />
+                        ))
+                    )}
                 </div>
 
                 {/* Separador */}
                 <div className="carrito-separador"></div>
 
                 {/* Ubicación */}
-                <UbicacionCard
-                    direccion="Av. Corrientes 1234, Hurlingham"
-                    onCambiar={handleCambiarUbicacion}
+                <DireccionEntregaCard
+                    direccion={user ? user.direccion : null}
+                    handleOnChange={handleCambiarUbicacion}
+                    showActions={true}
                 />
 
                 {/* Separador */}

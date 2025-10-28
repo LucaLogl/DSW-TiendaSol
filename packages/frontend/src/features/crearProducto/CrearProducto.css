@@ -1,6 +1,5 @@
 .crear-producto-container {
     min-height: calc(100vh - 70px);
-    background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
     padding: 40px 20px;
     display: flex;
     justify-content: center;
@@ -46,6 +45,7 @@
 .form-group select,
 .form-group textarea {
     padding: 12px 15px;
+    color: #333;
     border: 1px solid #e0e0e0;
     border-radius: 6px;
     font-size: 14px;

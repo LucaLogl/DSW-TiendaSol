@@ -1,10 +1,13 @@
 .stats-section {
     display: grid;
+    background-color: var(--primary-white);
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
-    padding: 4rem 1rem;
-    max-width: 1200px;
+    padding: 4rem 2rem;
+    max-width: 1800px; /* Mismo max-width que el hero */
+    width: 99%; /* Mismo width que el hero */
     margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra opcional */
 }
 
 .stat-card {
@@ -26,12 +29,12 @@
 .stat-card h2 {
     font-size: 2.5rem;
     font-weight: bold;
-    color: var(--primary-yellow); /* reemplaza el naranja por tu variable */
+    color: var(--primary-yellow);
     margin-bottom: 0.5rem;
 }
 
 .stat-card p {
-    color: #6b7280; /* podrías reemplazar por una variable si quieres */
+    color: #6b7280;
     font-size: 1rem;
 }
 
@@ -40,5 +43,6 @@
     .stats-section {
         gap: 1rem;
         padding: 2rem 1rem;
+        width: 98%; /* Más ancho en móvil */
     }
 }

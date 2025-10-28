@@ -14,6 +14,14 @@
 
 .direccion-icon {
     font-size: 24px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+.direccion-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
 }
 
 .direccion-header h2 {
@@ -23,9 +31,41 @@
     margin: 0;
 }
 
+.direccion-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .direccion-text {
     font-size: 14px;
     color: #666;
     margin: 5px 0;
     padding-left: 5px;
+}
+
+.actions-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: 10px;
+
+}
+
+.ubicacion-cambiar {
+    background: #F97316;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ubicacion-cambiar:hover {
+    background: #EA580C;
+    transform: rotate(90deg);
 }

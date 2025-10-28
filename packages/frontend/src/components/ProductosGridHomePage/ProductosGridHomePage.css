@@ -1,7 +1,10 @@
 .productos-section {
     padding: 4rem 1rem;
-    max-width: 1200px;
+    background-color: var(--primary-white);
     margin: 0 auto;
+    max-width: 1800px; /* Mismo max-width que el hero */
+    width: 99%; /* Mismo width que el hero */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra opcional */
 }
 
 .productos-section h2 {
