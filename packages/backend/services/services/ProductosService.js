@@ -5,6 +5,7 @@ import {ProductoDTO} from "../../presentation/ProductoDTO.js";
 export class ProductosService{
 
     constructor() {
+
         this.productosRepository = ProductosRepository.instance();
         this.defaultPage = 0;
         this.defaultSize = 10;
@@ -22,6 +23,14 @@ export class ProductosService{
     obtenerPorID(idProducto) {
         return this.productosRepository.obtenerPorID(idProducto)
             .then(producto => producto);
+    }
+
+    obtenerProductoPorID(idProducto) {
+        return this.productosRepository.obtenerPorID(idProducto)
+            .then(producto => {
+                if (!producto) throw new Error('Producto no encontrado');
+                return this.toDTO(producto);
+            });
     }
 
     crearProducto(body) {
@@ -46,11 +55,11 @@ export class ProductosService{
     }
 
     toDTO(producto) {
-        return new ProductoDTO(producto);
+        this.obtenerUsuario(producto.vendedor).then(usuario =>  new ProductoDTO(producto, usuario));
     }
 
     obtenerUsuario(id) {
-        return usuariosService.obtenerPor(id);
+        return usuariosService.obtenerUsuario(id);
     }
 
     actualizarStock(items) {
@@ -83,4 +92,3 @@ export class ProductosService{
     }
 }
 
-//export const productosService = ProductosService.instance();

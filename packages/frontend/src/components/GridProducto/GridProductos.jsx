@@ -3,6 +3,7 @@ import './GridProductos.css';
 import ProductCard from '../../components/productCard/ProductCard';
 import { Package, Loader2 } from 'lucide-react';
 import Pagination from '../../components/pagination/Pagination';
+import {FaCross} from "react-icons/fa";
 
 const GridProductos = ({
                            productos = [],
@@ -25,7 +26,7 @@ const GridProductos = ({
     if (error) {
         return (
             <div className="error-state">
-                <p>❌ {error}</p>
+                <FaCross color="red" size={16} />
             </div>
         );
     }
