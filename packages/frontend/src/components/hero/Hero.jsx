@@ -1,6 +1,9 @@
 import React, {useEffect, useState} from "react";
 import "./Hero.css"
 
+// FALTA REVISAR ESTE, YA QUE ES DIFERENTE AL MAQUETADO
+
+
 const Hero = () => {
     const [isVisible, setIsVisible] = useState(false);
 

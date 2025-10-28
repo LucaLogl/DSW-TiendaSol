@@ -39,5 +39,47 @@ function App() {
     );
 }
 
-
 export default App;
+
+
+/*
+
+function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Layout />}>
+                    <Route index element={< HomePage />} />
+                    <Route path="login" element={<Login />} />
+                    <Route path="register" element={<Register />} />
+                    <Route path="carrito/:id" element={<Carrito />} />
+                    <Route path="producto/create" element={<CrearProducto />} />
+                    <Route path="vendedores/search" element={<StoreSearch />} />
+                    <Route path="pedidos/:id" element={<PedidoDetalle />} />
+                    <Route path="productos/:id" element={<ProductoDetalle />} />
+                    <Route path="notificaciones/:id" element={<Notificaciones />} />
+                    <Route path="users/vendedores/:idVendedor/productos/search" element={<ProductSearch />} />
+                    <Route path="users/comprador/:id/profile" element={<CustomerProfile />} />
+                    <Route path="users/:id/historialPedidos" element={<HistorialPedidos />} />
+                    <Route path="users/vendedores/:id/profile" element={<StoreProfile />} />
+                </Route>
+            </Routes>
+        </BrowserRouter>
+    );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+* */
