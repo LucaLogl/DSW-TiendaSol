@@ -10,6 +10,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
+  background: linear-gradient(to bottom, #60A5FA 0%, #BFDBFE 50%, #FFFFFF 100%);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -23,8 +24,10 @@
     --primary-yellow: #FBBF24;
     --secondary-yellow: #FFD872;
     --primary-gray: #333333;
+    --red-cancel: #FF6B6B;
 
 }
+
 
 a {
   font-weight: 500;

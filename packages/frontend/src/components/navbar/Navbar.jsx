@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import logo from '../../assets/logo-color.png';
 import {Link, useNavigate} from "react-router-dom";
-import {FaBell, FaRegUserCircle, FaShoppingCart} from "react-icons/fa";
+import {FaBell, FaUserAlt, FaShoppingCart} from "react-icons/fa";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 import './Navbar.css';
 
@@ -49,7 +49,7 @@ const Navbar = () => {
                          alt="Logo TiendaSol"
                     />
                     <div className="name-brand">
-                        <Link to={"/homePage"} className="link-home">
+                        <Link to={"/"} className="link-home">
                             <h1 className="brand-name">TiendaSol</h1>
                         </Link>
                     </div>
@@ -89,42 +89,56 @@ const Navbar = () => {
 
                 <div className="navbar-right">
                     <div className="notifications">
-                        <Link to={"/notificaciones"} className={"notifications-button"} aria-label="Notificaciones">
+                        <button
+                            className="nav-right-button"
+                            onClick={() => navigate("/notificaciones")}
+                            aria-label="Notificaciones"
+                            type="button"
+                        >
                             <FaBell color="black" />
-                        </Link>
+                        </button>
                     </div>
 
                     <div className="shopping-cart">
-                        <Link to="/carrito" className="shopping-cart-button" aria-label="Carrito">
+                        <button
+                            className="nav-right-button"
+                            onClick={() => navigate("/carrito")}
+                            aria-label="Carrito de compras"
+                            type="button"
+                        >
                             <FaShoppingCart color="black" />
-                        </Link>
+                        </button>
                     </div>
 
                     <div className="profile" ref={profileRef}>
                         <button
-                            className="profile-button"
+                            className="nav-right-button"
                             onClick={() => setProfileOpen((s) => !s)}
                             aria-haspopup="true"
                             aria-expanded={profileOpen}
                             aria-label="Perfil"
                             type="button"
                         >
-                            <FaRegUserCircle color="black" />
+                            <FaUserAlt color="black" />
                         </button>
 
                         {profileOpen && (
                             <div className="profile-popover" role="menu" aria-label="Opciones de perfil">
                                 <ul className="popover-menu">
                                     <li role="none">
-                                        <Link
-                                            to={user ? `/users/${user.id}/profile` : `/login`}
+                                        <button
+                                            id={"view-profile-button"}
                                             className="popover-item"
-                                            id={"profile-link"}
                                             role="menuitem"
-                                            onClick={() => setProfileOpen(false)}
+                                            type="button"
+                                            onClick={() => {
+                                                const path = user ? `/users/${user.id}/profile` : `/login`;
+                                                navigate(path);
+                                                setProfileOpen(false);
+                                            }}
                                         >
                                             Ver Perfil
-                                        </Link>
+                                        </button>
                                     </li>
                                     <li role="none">
                                         <button

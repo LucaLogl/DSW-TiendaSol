@@ -96,7 +96,7 @@
 /* Botón cancelar */
 .btn-cancelar {
     width: 100%;
-    background: #FCA5A5;
+    background: var(--red-cancel);
     color: white;
     border: none;
     border-radius: 8px;

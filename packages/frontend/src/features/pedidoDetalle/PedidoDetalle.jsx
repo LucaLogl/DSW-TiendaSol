@@ -4,8 +4,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import ItemPedido from "../../components/ItemPedido/ItemPedido";
 import VendedorCardPedido from "../../components/VendedorCard/VendedorCardPedido";
 import pedidosEjemplo from "../../mockData/Pedido.js";
-import { FaMapMarkerAlt } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaTimes, FaCheck } from 'react-icons/fa';
 import HistorialEstados from "../../components/historialEstados/HistorialEstados.jsx";
+import ModalCancel from "../../modalCancel/ModalCancel.jsx";
 
 const PedidoDetalle = () => {
     const { id } = useParams();
@@ -35,7 +36,7 @@ const PedidoDetalle = () => {
             return;
         }
         console.log("Pedido cancelado. Motivo:", motivoCancelacion);
-        // Aquí llamarías a tu API para cancelar el pedido
+        // Cambiar estado a cancelado
         setShowCancelModal(false);
         navigate("/mis-pedidos");
     };
@@ -48,35 +49,6 @@ const PedidoDetalle = () => {
     const calcularSubtotal = () => {
         if (!pedido) return 0;
         return pedido.items.reduce((sum, item) => sum + (item.cantidad * item.precioUnitario), 0);
-    };
-
-    const calcularEnvio = () => {
-        return 50; // Valor fijo o calculado
-    };
-
-    const getEstadoIcon = (estado) => {
-        const estadosCompletados = ["confirmado", "en preparación", "enviado", "entregado"];
-        const indexActual = pedido.historialEstados.findIndex(h => h.estado === estado);
-        const indexUltimo = pedido.historialEstados.length - 1;
-
-        if (indexActual <= indexUltimo) {
-            return "✓";
-        }
-        return "";
-    };
-
-    const getEstadoColor = (estado) => {
-        const estadosCompletados = ["confirmado", "en preparación", "enviado"];
-        const indexActual = pedido.historialEstados.findIndex(h => h.estado === estado);
-        const indexUltimo = pedido.historialEstados.length - 1;
-
-        if (estado === "entregado" && indexActual === indexUltimo) {
-            return "estado-actual";
-        }
-        if (indexActual <= indexUltimo) {
-            return "estado-completado";
-        }
-        return "";
     };
 
     if (!pedido) {
@@ -149,23 +121,21 @@ const PedidoDetalle = () => {
 
             {/* Modal de Cancelación */}
             {showCancelModal && (
-                <div className="modal-overlay" onClick={cerrarModal}>
-                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-                        <button className="modal-close" onClick={cerrarModal}>
-                            ✕
-                        </button>
-                        <h3>Cancelar Pedido</h3>
-                        <textarea
-                            placeholder="Motivo"
-                            value={motivoCancelacion}
-                            onChange={(e) => setMotivoCancelacion(e.target.value)}
-                            rows="6"
-                        />
-                        <button className="btn-confirmar" onClick={confirmarCancelacion}>
-                            Confirmar ✓
-                        </button>
-                    </div>
-                </div>
+                <ModalCancel
+                    isOpen={showCancelModal}
+                    onClose={cerrarModal}
+                    title="Cancelar Pedido"
+                    onConfirm={confirmarCancelacion}
+                    confirmLabel="Confirmar"
+                    cancelLabel="Cerrar"
+                >
+                    <textarea
+                        placeholder="Motivo"
+                        value={motivoCancelacion}
+                        onChange={(e) => setMotivoCancelacion(e.target.value)}
+                        rows={6}
+                    />
+                </ModalCancel>
             )}
         </div>
     );

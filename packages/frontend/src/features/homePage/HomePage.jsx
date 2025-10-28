@@ -54,6 +54,7 @@ const HomePage = () => {
         fetchVendedores().then(setVendedores);
         fetchStats().then(setStats);
 
+        //TODO: ?
         return () => {
             console.log('Home component unmounted');
         };

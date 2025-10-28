@@ -69,7 +69,7 @@ const Login = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <AiOutlineMail className="input-icon" color={"blue"}
+                                    <AiOutlineMail className="input-icon" color={"#6AF"}
                                     />
                                 </div>
                             </div>
@@ -86,7 +86,7 @@ const Login = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <AiFillLock className="input-icon" color={"yellow"} />
+                                    <AiFillLock className="input-icon" color={"orange"} />
                                 </div>
                             </div>
 

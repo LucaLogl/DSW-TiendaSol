@@ -18,8 +18,7 @@ function App() {
         <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Layout />}>
-                    <Route path="homePage" element={< HomePage />} />
-                    <Route index element={null} />
+                    <Route index element={< HomePage />} />
                     <Route path="login" element={<Login />} />
                     <Route path="register" element={<Register />} />
                     <Route path="producto/create" element={<CrearProducto />} />
