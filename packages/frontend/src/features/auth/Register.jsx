@@ -126,7 +126,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <FaMapPin className="input-icon" color={"#F00"}/>
+                                    <FaMapPin className="input-icon" color={"#000"}/>
                                 </div>
                             </div>
 
@@ -142,7 +142,7 @@ const Register = () => {
                                         onChange={handleChange}
                                         required
                                     />
-                                    <FaLock className="input-icon" color={"#FA0"}/>
+                                    <FaLock className="input-icon" color={"#000"}/>
                                 </div>
                             </div>
 

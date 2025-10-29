@@ -23,16 +23,16 @@ function App() {
                     <Route index element={< HomePage />} />
                     <Route path="login" element={<Login />} />
                     <Route path="register" element={<Register />} />
-                    <Route path="carrito" element={<Carrito />} />
+                    <Route path="carrito/:idComprador" element={<Carrito />} />
                     <Route path="producto/create" element={<CrearProducto />} />
                     <Route path="vendedores/search" element={<StoreSearch />} />
-                    <Route path="pedidos/:id" element={<PedidoDetalle />} />
-                    <Route path="productos/:id" element={<ProductoDetalle />} />
-                    <Route path="notificaciones" element={<Notificaciones />} />
-                    <Route path="users/vendedores/:idVendedor/productos/search" element={<ProductSearch />} />
-                    <Route path="users/comprador/:id/profile" element={<CustomerProfile />} />
-                    <Route path="users/:id/historialPedidos" element={<HistorialPedidos />} />
-                    <Route path="users/vendedores/:id/profile" element={<StoreProfile />} />
+                    <Route path="pedidos/:idPedido" element={<PedidoDetalle />} />
+                    <Route path="productos/:idProducto" element={<ProductoDetalle />} />
+                    <Route path="notificaciones/:idUsuario" element={<Notificaciones />} />
+                    <Route path="productos/:idVendedor/search" element={<ProductSearch />} />
+                    <Route path="profile/:idComprador" element={<CustomerProfile />} />
+                    <Route path="profile/:idVendedor" element={<StoreProfile />} />
+                    <Route path="historialPedidos/:idComprador" element={<HistorialPedidos />} />
                 </Route>
             </Routes>
         </BrowserRouter>
@@ -40,46 +40,3 @@ function App() {
 }
 
 export default App;
-
-
-/*
-
-function App() {
-    return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Layout />}>
-                    <Route index element={< HomePage />} />
-                    <Route path="login" element={<Login />} />
-                    <Route path="register" element={<Register />} />
-                    <Route path="carrito/:id" element={<Carrito />} />
-                    <Route path="producto/create" element={<CrearProducto />} />
-                    <Route path="vendedores/search" element={<StoreSearch />} />
-                    <Route path="pedidos/:id" element={<PedidoDetalle />} />
-                    <Route path="productos/:id" element={<ProductoDetalle />} />
-                    <Route path="notificaciones/:id" element={<Notificaciones />} />
-                    <Route path="users/vendedores/:idVendedor/productos/search" element={<ProductSearch />} />
-                    <Route path="users/comprador/:id/profile" element={<CustomerProfile />} />
-                    <Route path="users/:id/historialPedidos" element={<HistorialPedidos />} />
-                    <Route path="users/vendedores/:id/profile" element={<StoreProfile />} />
-                </Route>
-            </Routes>
-        </BrowserRouter>
-    );
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-* */

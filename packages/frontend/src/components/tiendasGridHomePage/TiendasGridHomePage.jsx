@@ -1,7 +1,9 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const TiendasGridHomePage = ({ vendedores }) => {
     const [selectedTienda, setSelectedTienda] = useState(null);
+    const navigate = useNavigate();
 
     const getInitials = (nombre) => {
         return nombre
@@ -15,9 +17,13 @@ const TiendasGridHomePage = ({ vendedores }) => {
     const handleVisitarTienda = (vendedor) => {
         setSelectedTienda(vendedor);
         setTimeout(() => {
-            alert(`Visitando tienda: ${vendedor.nombre}`);
+            navigate(`/productos/${vendedor.id}/search`);
             setSelectedTienda(null);
         }, 300);
+    };
+
+    const handleVerTodas = () => {
+        navigate('/vendedores/search');
     };
 
     if (!vendedores || vendedores.length === 0) {
@@ -39,7 +45,13 @@ const TiendasGridHomePage = ({ vendedores }) => {
         <div className="tiendas-section">
             <div className="tiendas-header">
                 <h2>Tiendas más populares</h2>
-                <a href="#" className="ver-todas">Ver todas →</a>
+                <span
+                    className="ver-todas"
+                    onClick={handleVerTodas}
+                    style={{ cursor: 'pointer' }}
+                >
+                    Ver todas →
+                </span>
             </div>
             <div className="tiendas-grid">
                 {vendedores.map((vendedor) => (

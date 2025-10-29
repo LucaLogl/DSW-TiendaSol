@@ -1,5 +1,7 @@
 import React from 'react';
 import './Footer.css';
+import { AiFillPhone } from 'react-icons/ai';
+import { AiFillPushpin } from 'react-icons/ai';
 
 const Footer = () => {
     return (
@@ -41,11 +43,11 @@ const Footer = () => {
                             <a href="mailto:info@tiendasol.com">info@tiendasol.com</a>
                         </li>
                         <li>
-                            <span className="icon">📞</span>
+                            <AiFillPhone className="icon"></AiFillPhone>
                             <a href="tel:+5411123456789">+54 11 1234-5678</a>
                         </li>
                         <li>
-                            <span className="icon">📍</span>
+                            <AiFillPushpin className="icon"></AiFillPushpin>
                             <span>Buenos Aires, Argentina</span>
                         </li>
                     </ul>
@@ -58,5 +60,7 @@ const Footer = () => {
         </footer>
     );
 };
+
+
 
 export default Footer;

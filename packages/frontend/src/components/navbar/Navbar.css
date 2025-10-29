@@ -1,23 +1,21 @@
 /* ===== NAVBAR GENERAL ===== */
 .navbar-background {
     width: 100%;
-    /*padding: 0.5rem 0;*/
+    background-color: var(--primary-white);
+    box-shadow: 0 3px 0 var(--primary-yellow);
     display: flex;
     justify-content: center;
-    align-items: center;
 }
 
 /* ===== CONTENEDOR PRINCIPAL ===== */
 .navbar-container {
-    background-color: var(--primary-white);
-    width: 98%;
+    width: 100%;
+    max-width: 100%; /* Cambiado para usar todo el ancho */
     height: 70px;
-    border-radius: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 2rem;
-    box-shadow: 0 3px 0 var(--primary-yellow);
 }
 
 /* ===== LADO IZQUIERDO ===== */
@@ -25,6 +23,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex: 0 0 auto; /* No crece ni se encoge */
 }
 
 .navbar-left img {
@@ -45,9 +44,10 @@
 
 /* ===== CENTRO ===== */
 .navbar-center {
-    flex: 1;
+    flex: 1; /* Toma el espacio disponible */
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .nav-links {
@@ -76,11 +76,11 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 6px;                      /* grosor de la "sombra" */
-    background: rgba(0, 0, 0, 0.3);   /* color/opacity de la sombra */
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
     border-bottom-right-radius: 6px;
     pointer-events: none;
-    filter: blur(6px);                 /* suaviza la sombra */
+    filter: blur(6px);
 }
 
 .link-name:hover {
@@ -92,6 +92,7 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
+    flex: 0 0 auto; /* No crece ni se encoge */
 }
 
 .navbar-right > * {
@@ -110,7 +111,7 @@
     transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.nav-right-button :hover {
+.nav-right-button:hover {
     transform: scale(1.1);
     color: var(--primary-yellow);
 }
@@ -130,7 +131,6 @@
     padding: 0.5rem 0;
     width: 180px;
     z-index: 10;
-
     overflow: hidden;
     box-sizing: border-box;
 }
@@ -141,7 +141,6 @@
     margin: 0;
 }
 
-.popover-item,
 .popover-item {
     display: block;
     width: 100%;
@@ -159,17 +158,19 @@
     line-height: 1.2;
 }
 
-.popover-item:hover{
+.popover-item:hover {
     background-color: var(--primary-yellow);
 }
 
-
-/* ===== RESPONSIVE (solo reduce espaciado si se achica la pantalla) ===== */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
     .navbar-container {
         padding: 0 1rem;
     }
     .nav-links {
         gap: 1.2rem;
+    }
+    .navbar-right {
+        gap: 1rem;
     }
 }

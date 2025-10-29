@@ -1,11 +1,13 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './ProductosGridHomePage.css';
 
 const ProductosGridHomePage = ({ productos }) => {
     const [hoveredId, setHoveredId] = useState(null);
+    const navigate = useNavigate();
 
     const handleProductClick = (producto) => {
-        alert(`Ver detalles de: ${producto.nombre}`);
+        navigate(`/productos/${producto.id}`);
     };
 
     if (!productos || productos.length === 0) {
@@ -31,7 +33,7 @@ const ProductosGridHomePage = ({ productos }) => {
                         className={`producto-card ${hoveredId === producto.id ? 'hovered' : ''}`}
                         onMouseEnter={() => setHoveredId(producto.id)}
                         onMouseLeave={() => setHoveredId(null)}
-                        onClick={() => handleProductClick(producto)}
+                        onClick={() => handleProductClick(producto)} // 👈 ahora navega
                     >
                         <div className="producto-image-container">
                             <span className="producto-badge">#{producto.id}</span>

@@ -142,8 +142,8 @@ const CrearProducto = () => {
                                 onChange={handleChange}
                                 required
                             >
-                                <option value="DOLAR">USD</option>
-                                <option value="PESOS_ARG">Peso</option>
+                                <option value="DOLAR">Dolar</option>
+                                <option value="PESOS_ARG">Pesos</option>
                                 <option value="REAL">Real</option>
                             </select>
                         </div>

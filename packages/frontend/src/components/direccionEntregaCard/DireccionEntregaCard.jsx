@@ -1,8 +1,9 @@
 import React from "react";
 import "./DireccionEntregaCard.css";
 import { FaMapMarkerAlt } from "react-icons/fa";
+import {RotateCw} from "lucide-react";
 
-const DireccionEntregaCard = ({ direccion }) => {
+const DireccionEntregaCard = ({ direccion, handleOnChange=null, showActions=false }) => {
     if (!direccion) return null;
 
     return (
@@ -20,7 +21,16 @@ const DireccionEntregaCard = ({ direccion }) => {
                         {direccion.provincia}, {direccion.codigoPostal}
                     </p>
                 </div>
+
+                {showActions && (
+                    <div className={"actions-wrapper"}>
+                        <button className="ubicacion-cambiar" onClick={handleOnChange}>
+                            <RotateCw size={20} />
+                        </button>
+                    </div>
+                )}
             </div>
+
         </div>
     );
 };

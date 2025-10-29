@@ -11,8 +11,10 @@ export const mockUsuarios = [
         tipo: "vendedor",
         direccion: {
             calle: "Av. Corrientes 1234, CABA",
-            ciudad: "Buenos Aires",
-            pais: "Argentina"
+            ciudad: "Palermo",
+            pais: "Argentina",
+            provincia: "Ciudad de Buenos Aires",
+            codigoPostal: "1043"
         },
         fechaAlta: new Date("2024-03-12"),
         pedidosRealizados: 15,
@@ -34,8 +36,10 @@ export const mockUsuarios = [
         tipo: "comprador",
         direccion: {
             calle: "Calle Falsa 123",
-            ciudad: " Buenos Aires",
-            pais: "Argentina"
+            ciudad: "La Plata",
+            pais: "Argentina",
+            provincia: "Buenos Aires",
+            codigoPostal: "1406"
         },
         fechaAlta: new Date("2024-04-10"),
         pedidosRealizados: 8

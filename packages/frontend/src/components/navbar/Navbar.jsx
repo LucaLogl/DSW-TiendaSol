@@ -76,7 +76,7 @@ const Navbar = () => {
                                 </Link>
                             </li>
                         )}
-                        {user?.type === 'vendedor' && (
+                        {user?.tipo === 'vendedor' && (
                             <li>
                                 <Link to={`/tienda/${user.id}`} className="nav-link">
                                     <h3 className="link-name">Mis Productos</h3>

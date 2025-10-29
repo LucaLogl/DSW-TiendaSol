@@ -59,7 +59,7 @@ const PedidoDetalle = () => {
     return (
         <div className="pedido-detalle-container">
             <div className="breadcrumb">
-                <span onClick={() => navigate("/mis-pedidos")}>Mis Pedidos</span>
+                <span className="breadcrumb-active" onClick={() => navigate("/mis-pedidos")}>Mis Pedidos</span>
                 <span> &gt; </span>
                 <span className="breadcrumb-active">{pedido.id}</span>
             </div>
