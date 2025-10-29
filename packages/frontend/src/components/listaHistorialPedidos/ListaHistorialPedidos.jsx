@@ -8,11 +8,16 @@ const ListaHistorialPedidos = ({ orders }) => {
     }
 
     return (
-        <div className="orders-container">
+        <div
+            className="orders-container"
+            role="list"
+            aria-label="Lista de pedidos filtrados"
+        >
             {orders.map((order) => (
-                <PedidoCard key={order.id} order={order} />
+                <PedidoCard key={order.id} order={order} role="listitem" />
             ))}
         </div>
+
     );
 };
 

@@ -24,32 +24,39 @@ const ProductosGridHomePage = ({ productos }) => {
     }
 
     return (
-        <div className="productos-section">
-            <h2>Los Más Vendidos</h2>
-            <div className="productos-grid">
+        <section className="productos-section" aria-labelledby="productos-heading">
+            <h2 id="productos-heading">Los Más Vendidos</h2>
+            <div className="productos-grid" role="list">
                 {productos.map((producto) => (
-                    <div
+                    <article
                         key={producto.id}
+                        role="listitem"
                         className={`producto-card ${hoveredId === producto.id ? 'hovered' : ''}`}
                         onMouseEnter={() => setHoveredId(producto.id)}
                         onMouseLeave={() => setHoveredId(null)}
-                        onClick={() => handleProductClick(producto)} // 👈 ahora navega
+                        onClick={() => handleProductClick(producto)}
+                        tabIndex={0} // 👈 permite navegar con teclado
+                        aria-label={`Ver detalles de ${producto.nombre}`}
                     >
                         <div className="producto-image-container">
-                            <span className="producto-badge">#{producto.id}</span>
-                            <img src={producto.imagenes[0]} alt={producto.nombre} />
+                            <span className="producto-badge" aria-hidden="true">#{producto.id}</span>
+                            <img
+                                src={producto.imagenes[0]}
+                                alt={`Imagen del producto ${producto.nombre}`}
+                            />
                         </div>
                         <div className="producto-info">
                             <h3>{producto.nombre}</h3>
                             <p className="producto-titulo">{producto.titulo}</p>
                             <span className="producto-precio">
-                                ${producto.precio.toLocaleString('es-AR')}
-                            </span>
+                        ${producto.precio.toLocaleString('es-AR')}
+                    </span>
                         </div>
-                    </div>
+                    </article>
                 ))}
             </div>
-        </div>
+        </section>
+
     );
 };
 

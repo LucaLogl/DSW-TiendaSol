@@ -4,12 +4,12 @@ import {UsuariosService} from "../services/services/UsuariosService.js";
 import {usuarioSchema} from "./Schemas.js";
 
 
-export class UsuariosController{
-     constructor() {
-         this.mapper = new Mapper();
-         this.validator = new Validator();
-         this.usuariosService = new UsuariosService();
-     }
+export class UsuariosController {
+    constructor() {
+        this.mapper = new Mapper();
+        this.validator = new Validator();
+        this.usuariosService = new UsuariosService();
+    }
 
     crearUsuario = (req, res, next) => {
         const body = req.body;
@@ -27,16 +27,16 @@ export class UsuariosController{
 
     getPedidosDeUsuario = (req, res, next) => {
 
-         const idUsuario = req.params.id;
+        const idUsuario = req.params.id;
 
-         this.validator.checkObtenerPedidosUsuario(idUsuario)
-             .then(() => {
-             return this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
-             })
-             .then(pedidosUsuario => res.status(200).json(pedidosUsuario))
-             .catch(error => {
-                 next(error);
-             });
+        this.validator.checkObtenerPedidosUsuario(idUsuario)
+            .then(() => {
+                return this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
+            })
+            .then(pedidosUsuario => res.status(200).json(pedidosUsuario))
+            .catch(error => {
+                next(error);
+            });
 
     }
 
@@ -50,8 +50,7 @@ export class UsuariosController{
         // Convertir la string del query parameter a booleano, si está presente.
         if (estadoLeidaQuery !== undefined) {
             estadoLeidaFiltro = estadoLeidaQuery.toLowerCase() === 'true';
-        }
-        else estadoLeidaFiltro = false;
+        } else estadoLeidaFiltro = false;
         //si es undefined, trae las no leidas por defecto
 
         this.validator.checkObtenerNotiUsuario(idUsuario)
@@ -62,7 +61,7 @@ export class UsuariosController{
     }
 
     obtenerPorVendedor = (req, res, next) => {
-        const idVendedor  = req.params.idVendedor;
+        const idVendedor = req.params.idVendedor;
         const {
             search,
             minPrice,
@@ -89,7 +88,7 @@ export class UsuariosController{
     }
 
     obtenerVendedor = (req, res, next) => {
-        const { nombre} = req.query;
+        const {nombre} = req.query;
 
         const filtros = {
             nombreVendedor: nombre
@@ -103,15 +102,18 @@ export class UsuariosController{
             .catch(error => next(error));
     };
 
-     obtenerUsuario = (req, res, next) => {
-         const idUsuario = req.params.idUsuario;
+    obtenerUsuario = (req, res, next) => {
+        const idUsuario = req.params.idUsuario;
 
-         this.usuariosService.obtenerUsuario(idUsuario)
-             .then(usuario => res.status(200).json(usuario))
-             .catch(error => next(error));
-     }
+        this.usuariosService.obtenerUsuario(idUsuario)
+            .then(usuario => res.status(200).json(usuario))
+            .catch(error => next(error));
+    }
 
-
-
+    obtenerVendedores = (req, res, next) => {
+        this.usuariosService.obtenerTodos("VENDEDOR")
+            .then(vendedores => res.status(200).json(vendedores))
+            .catch(error => next(error));
+    }
 
 }

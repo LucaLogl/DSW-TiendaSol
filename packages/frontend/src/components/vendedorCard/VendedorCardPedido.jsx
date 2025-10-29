@@ -28,7 +28,7 @@ const VendedorCardPedido = ({ vendedor }) => {
                 <button
                     className="btn-tienda"
                     type="button"
-                    onClick={() => navigate(`/vendedores/${vendedor.id}`)}
+                    onClick={() => navigate(`/productos/${vendedor.id}/search`)}
                     aria-label={`Ver tienda de ${vendedor.nombre}`}
                 >
                     <HiHome className="icon" color="black" />

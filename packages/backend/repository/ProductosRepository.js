@@ -47,9 +47,9 @@ export class ProductosRepository extends Repository {
         if (sort == null || sort === undefined) sort = "";
         else sort = sort.replace(/^"+|"+$/g, '');
         if (sort === "precio_asc") {
-            return Promise.resolve(productos.sort({ precio: 1 }));
+            return Promise.resolve(productos.sort({precio: 1}));
         } else if (sort === "precio_desc") {
-            return Promise.resolve(productos.sort({ precio: -1 }));
+            return Promise.resolve(productos.sort({precio: -1}));
         } else if (sort === "mas_vendido") {
             return productos.then(arr =>
                 arr.sort((a, b) => {
@@ -93,7 +93,21 @@ export class ProductosRepository extends Repository {
 
         return this.model.find(filtrado, null, null);
     }
+
+    contarProductosActivos(idUsuario) {
+        return this.model.countDocuments({vendedor: idUsuario, activo: true});
+    }
+
+    contarProductosVendidos(idUsuario) {
+        return this.model.aggregate([
+            { $match: { vendedor: idUsuario } },
+            { $project: { vendidos: { $subtract: ["$cantInicial", "$stock"] } } },
+            { $group: { _id: null, totalVendidos: { $sum: "$vendidos" } } }
+        ]).then(result => result.length > 0 ? result[0].totalVendidos : 0);
+    }
+
 }
+
 
 
 

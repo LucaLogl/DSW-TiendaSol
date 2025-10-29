@@ -4,18 +4,21 @@ import { useEffect, useState } from "react";
 import Pagination from "../../components/pagination/Pagination.jsx";
 import { getVendedores } from "../../services/StoreService.js";
 import "./Search.css";
+import {getAllVendedores} from "../../services/UsersService.js";
 
 const StoreSearch = () => {
     const [tiendas, setTiendas] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
     const [searchText, setSearchText] = useState("");
     const itemsPerPage = 6;
-
+/*
     useEffect(() => {
         getVendedores("")
             .then((stores) => setTiendas(stores))
             .catch((error) => console.log(error));
     }, []);
+*/
+
 
     const totalPages = Math.ceil(tiendas.length / itemsPerPage);
     const indexOfLastItem = currentPage * itemsPerPage;
@@ -29,18 +32,27 @@ const StoreSearch = () => {
         }
     };
 
+    const fetchVendedores = () => {
+        return getAllVendedores()
+            .then((vendedores) => {
+                setTiendas(vendedores);
+                setCurrentPage(1);
+            })
+            .catch((error) => console.log(error));
+    };
+
+    useEffect (() => {
+        fetchVendedores();
+    }, [searchText]);
+
+
     return (
         <div className="store-search-page">
             <div className="store-search">
                 <TiendasSearchBar
                     onSearch={(text) => {
                         setSearchText(text);
-                        getVendedores(text)
-                            .then((stores) => {
-                                setTiendas(stores);
-                                setCurrentPage(1);
-                            })
-                            .catch((error) => console.log(error));
+                        
                     }}
                 />
             </div>

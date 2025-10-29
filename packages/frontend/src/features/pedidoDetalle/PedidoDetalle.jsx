@@ -5,7 +5,7 @@ import ItemPedido from "../../components/ItemPedido/ItemPedido";
 import VendedorCardPedido from "../../components/VendedorCard/VendedorCardPedido";
 import pedidosEjemplo from "../../mockData/Pedido.js";
 import HistorialEstados from "../../components/historialEstados/HistorialEstados.jsx";
-import ModalCancel from "../../modalCancel/ModalCancel.jsx";
+import ModalCancel from "../../components/modalCancel/ModalCancel.jsx";
 import DireccionEntregaCard from "../../components/DireccionEntregaCard/DireccionEntregaCard";
 
 
@@ -39,8 +39,9 @@ const PedidoDetalle = () => {
         console.log("Pedido cancelado. Motivo:", motivoCancelacion);
         // Cambiar estado a cancelado
         setShowCancelModal(false);
-        navigate("/mis-pedidos");
+        navigate("/");
     };
+
 
     const cerrarModal = () => {
         setShowCancelModal(false);
@@ -58,11 +59,6 @@ const PedidoDetalle = () => {
 
     return (
         <div className="pedido-detalle-container">
-            <div className="breadcrumb">
-                <span className="breadcrumb-active" onClick={() => navigate("/mis-pedidos")}>Mis Pedidos</span>
-                <span> &gt; </span>
-                <span className="breadcrumb-active">{pedido.id}</span>
-            </div>
 
             <div className="pedido-content">
                 {/* Columna Izquierda - Detalles del Pedido */}

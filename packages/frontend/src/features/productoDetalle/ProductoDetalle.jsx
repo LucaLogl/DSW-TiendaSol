@@ -6,11 +6,13 @@ import CantidadSelector from "../../components/CantidadSelector/CantidadSelector
 import {useCart} from "../../contexts/CartContext.jsx";
 import {fetchProducto, obtenerProductoPorId} from "../../services/ProductService.js";
 import VendedorCardProduct from "../../components/vendedorCardProduct/VendedorCardProduct.jsx";
+import {getUser} from "../../services/UsersService.js";
 
 const ProductoDetalle = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [producto, setProducto] = useState(null);
+    const [vendedor, setVendedor] = useState(null);
     const cart = useCart();
 
 
@@ -32,12 +34,27 @@ const ProductoDetalle = () => {
 
     const handleComprarAhora = () => {
         console.log(`Comprando ${cantidad} unidades`);
-        // Aquí irá la lógica para comprar directamente
         navigate("/carrito");
     };
 
+    const fetchVendedor = () => {
+        getUser("68e173b43b1400c7d562e193")
+            .then(data => {
+                setVendedor(data)
+                console.log("Vendedor cargado:", data);
+
+            })
+            .catch((err) => console.error("Error al cargar vendedor:", err))
+    };
+
+    useEffect(() => {
+        if (producto?.vendedor) {
+            fetchVendedor();
+        }
+    }, [producto]);
+
     const handleVerTienda = () => {
-        navigate(`/tienda/${producto.vendedor.id}`);
+        navigate(`/productos/${vendedor.id}/search`);
     };
 
     if (!producto) {
@@ -50,7 +67,7 @@ const ProductoDetalle = () => {
             <div className="breadcrumb">
                 <span onClick={() => navigate("/")}>Inicio</span>
                 <span> › </span>
-                <span onClick={() => navigate(`/tienda/${producto.vendedor.id}`)}>{producto.vendedor.nombre}</span>
+                <span onClick={() => navigate(`/productos/${producto.vendedor.id}/search`)}>{producto.vendedor.nombre}</span>
                 <span> › </span>
                 <span className="breadcrumb-active">{producto.nombre}</span>
             </div>
@@ -102,7 +119,7 @@ const ProductoDetalle = () => {
                         {/* Vendedor */}
                         <VendedorCardProduct
                             handleVerTienda={handleVerTienda}
-                            vendedor={producto.vendedor}
+                            vendedor={vendedor}
                         />
 
                         {/* Descripción del Producto */}

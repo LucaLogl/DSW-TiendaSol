@@ -40,19 +40,38 @@ const CrearProducto = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        navigate("/mis-productos"); // Redirige después de crear
+        console.log("Producto creado:", formData);
+        navigate("/", { replace: true });
     };
 
     const handleCancel = () => {
-        navigate(-1); // Vuelve a la página anterior
+        navigate("/");
     };
 
     return (
-        <div className="crear-producto-container">
-            <div className="crear-producto-card">
-                <h2 className="crear-producto-title">Crear Nuevo Producto</h2>
+        <div
+            className="crear-producto-container"
+            role="main"
+            aria-labelledby="titulo-crear-producto"
+        >
+            <div
+                className="crear-producto-card"
+                role="form"
+                aria-describedby="instrucciones-formulario"
+            >
+                <h2 id="titulo-crear-producto" className="crear-producto-title">
+                    Crear Nuevo Producto
+                </h2>
 
-                <form className="crear-producto-form" onSubmit={handleSubmit}>
+                <p id="instrucciones-formulario" className="visually-hidden">
+                    Complete todos los campos requeridos para crear un nuevo producto.
+                </p>
+
+                <form
+                    className="crear-producto-form"
+                    onSubmit={handleSubmit}
+                    aria-live="polite"
+                >
                     {/* Nombre del Producto */}
                     <div className="form-group">
                         <label htmlFor="nombre">Nombre del Producto</label>
@@ -64,6 +83,8 @@ const CrearProducto = () => {
                             value={formData.nombre}
                             onChange={handleChange}
                             required
+                            aria-required="true"
+                            aria-label="Nombre del producto"
                         />
                     </div>
 
@@ -78,10 +99,12 @@ const CrearProducto = () => {
                             onChange={handleChange}
                             rows="4"
                             required
+                            aria-required="true"
+                            aria-label="Descripción del producto"
                         />
                     </div>
 
-                    {/* Categoría y Stock en fila */}
+                    {/* Categoría y Stock */}
                     <div className="form-row">
                         <div className="form-group">
                             <label htmlFor="categoria">Categoría</label>
@@ -91,6 +114,8 @@ const CrearProducto = () => {
                                 value={formData.categoria}
                                 onChange={handleChange}
                                 required
+                                aria-required="true"
+                                aria-label="Seleccionar categoría del producto"
                             >
                                 <option value="">Seleccione una categoría</option>
                                 {categorias.map((cat) => (
@@ -112,11 +137,13 @@ const CrearProducto = () => {
                                 onChange={handleChange}
                                 min="0"
                                 required
+                                aria-required="true"
+                                aria-label="Cantidad disponible en stock"
                             />
                         </div>
                     </div>
 
-                    {/* Precio y Moneda en fila */}
+                    {/* Precio y Moneda */}
                     <div className="form-row">
                         <div className="form-group">
                             <label htmlFor="precio">Precio</label>
@@ -130,6 +157,8 @@ const CrearProducto = () => {
                                 step="0.01"
                                 min="0"
                                 required
+                                aria-required="true"
+                                aria-label="Precio del producto"
                             />
                         </div>
 
@@ -141,18 +170,24 @@ const CrearProducto = () => {
                                 value={formData.moneda}
                                 onChange={handleChange}
                                 required
+                                aria-required="true"
+                                aria-label="Seleccionar moneda"
                             >
-                                <option value="DOLAR">Dolar</option>
-                                <option value="PESOS_ARG">Pesos</option>
+                                <option value="DOLAR">Dólar</option>
+                                <option value="PESOS_ARG">Pesos Argentinos</option>
                                 <option value="REAL">Real</option>
                             </select>
                         </div>
                     </div>
 
                     {/* Imágenes del Producto */}
-                    <div className="form-group">
-                        <label>Imágenes del Producto</label>
-                        <div className="image-upload-area">
+                    <div className="form-group" aria-labelledby="label-imagenes">
+                        <label id="label-imagenes">Imágenes del Producto</label>
+                        <div
+                            className="image-upload-area"
+                            role="region"
+                            aria-label="Subida de imágenes del producto"
+                        >
                             <input
                                 type="file"
                                 id="imagenes"
@@ -161,23 +196,40 @@ const CrearProducto = () => {
                                 multiple
                                 onChange={handleImageUpload}
                                 style={{ display: "none" }}
+                                aria-describedby="instrucciones-imagenes"
                             />
-                            <label htmlFor="imagenes" className="upload-label">
-                                <FaPlus className={"upload-icon"} />
+                            <label
+                                htmlFor="imagenes"
+                                className="upload-label"
+                                role="button"
+                                tabIndex={0}
+                                aria-controls="imagenes"
+                                aria-label="Haz clic o arrastra para subir imágenes"
+                            >
+                                <FaPlus className="upload-icon" aria-hidden="true" />
                                 <p className="upload-text">Haz clic para subir</p>
                                 <p className="upload-subtext">o arrastra y suelta</p>
-                                <p className="upload-info">PNG, JPG (máx. 5MB)</p>
+                                <p id="instrucciones-imagenes" className="upload-info">
+                                    PNG, JPG (máx. 5MB)
+                                </p>
                             </label>
                         </div>
 
-                        {/* Preview de imágenes subidas */}
                         {formData.imagenes.length > 0 && (
-                            <div className="images-preview">
+                            <div
+                                className="images-preview"
+                                role="list"
+                                aria-label="Vista previa de imágenes cargadas"
+                            >
                                 {formData.imagenes.map((img, index) => (
-                                    <div key={index} className="image-preview-item">
+                                    <div
+                                        key={index}
+                                        className="image-preview-item"
+                                        role="listitem"
+                                    >
                                         <img
                                             src={URL.createObjectURL(img)}
-                                            alt={`Preview ${index + 1}`}
+                                            alt={`Vista previa de imagen ${index + 1}`}
                                         />
                                     </div>
                                 ))}
@@ -185,10 +237,20 @@ const CrearProducto = () => {
                         )}
                     </div>
 
-                    {/* Botones de acción */}
-                    <div className="form-actions">
-                        <CancelButton className={"btn-cancel"} handle={handleCancel} text={"Cancelar"}/>
-                        <SubmitButton className={"btn-crear"} handle={handleSubmit} text={"Crear Producto"}/>
+                    {/* Botones */}
+                    <div className="form-actions" role="group" aria-label="Acciones del formulario">
+                        <CancelButton
+                            className="btn-cancel"
+                            handle={handleCancel}
+                            text="Cancelar"
+                            aria-label="Cancelar creación de producto"
+                        />
+                        <SubmitButton
+                            className="btn-crear"
+                            handle={handleSubmit}
+                            text="Crear Producto"
+                            aria-label="Crear nuevo producto"
+                        />
                     </div>
                 </form>
             </div>
@@ -197,4 +259,3 @@ const CrearProducto = () => {
 };
 
 export default CrearProducto;
-

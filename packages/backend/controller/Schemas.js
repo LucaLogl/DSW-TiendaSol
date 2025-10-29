@@ -45,6 +45,7 @@ export const usuarioSchema = z.object({
     email: z.string().min(1),
     telefono: z.number().min(1),
     tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"]),
+    imagenPerfil: z.string().max(1).optional(),
 });
 export const productoSchema = z.object({
     vendedor: z.string().min(1),

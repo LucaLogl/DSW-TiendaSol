@@ -1,11 +1,8 @@
 /* Contenedor principal */
 .productos-search-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-    background-color: #f5f5f5;
     min-height: 100vh;
-    color: var(--primary-gray);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-white) 100%);
+    padding: 40px 20px;
 }
 
 /* Grid de productos */

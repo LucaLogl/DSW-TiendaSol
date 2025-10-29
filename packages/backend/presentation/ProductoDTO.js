@@ -1,7 +1,7 @@
 export class ProductoDTO {
-    constructor({ _id, store, nombre, titulo, descripcion, categorias, precio, moneda, stock, imagenes, fechaAlta, fechaModificacion, activo }, vendedor) {
+    constructor({ _id, vendedor, nombre, titulo, descripcion, categorias, precio, moneda, stock, imagenes, fechaAlta, fechaModificacion, activo }) {
         this.id = _id;
-        this.vendedor = vendedor?.nombre ?? vendedor;
+        this.vendedor = vendedor.id;
         this.nombre = nombre;
         this.titulo = titulo;
         this.descripcion = descripcion;

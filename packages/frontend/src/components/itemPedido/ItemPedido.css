@@ -9,6 +9,12 @@
     background-color: #fafafa;
 }
 
+.item-pedido-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
 .item-imagen {
     width: 80px;
     height: 80px;

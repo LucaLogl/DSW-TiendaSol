@@ -18,16 +18,16 @@ const Hero = () => {
     };
 
     return (
-        <div className={`hero-section ${isVisible ? 'visible' : ''}`}>
-            <div className="hero-background"></div>
-            <div className="hero-background-fill"></div>
+        <section className={`hero-section ${isVisible ? 'visible' : ''}`} aria-labelledby="hero-heading">
+            <div className="hero-background" aria-hidden="true"></div>
+            <div className="hero-background-fill" aria-hidden="true"></div>
             <div className="hero-content-wrapper">
                 <div className="hero-content">
-                    <h1>¡Bienvenido a TiendaSol!</h1>
+                    <h1 id="hero-heading">¡Bienvenido a TiendaSol!</h1>
                     <p>Los mejores productos al mejor precio</p>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 

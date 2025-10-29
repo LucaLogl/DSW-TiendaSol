@@ -4,6 +4,7 @@ import {PedidosService} from "./PedidosService.js";
 import {NotificacionService} from "./NotificacionService.js";
 import {ProductosService} from "./ProductosService.js";
 import {ErrorNotFound} from "../../validation/errores/ErrorNotFound.js";
+import {UsuarioDTO} from "../../presentation/UsuarioDTO.js";
 
 export class UsuariosService {
 
@@ -70,9 +71,35 @@ export class UsuariosService {
                 if (!usuario) {
                     throw new ErrorNotFound('Usuario no encontrado.');
                 }
-                return usuario;
+
+                // Calculamos ambos conteos en paralelo
+                return Promise.all([
+                    this.calcularProductosActivosUsuario(idUsuario),
+                    this.calcularProductosVendidosUsuario(idUsuario)
+                ]).then(([cantProdsActivos, cantProdsVendidos]) => {
+
+                    return new UsuarioDTO(usuario, cantProdsActivos, cantProdsVendidos);
+                });
             });
     }
+
+
+    calcularProductosActivosUsuario(idUsuario) {
+        return this.productosService.contarProductosActivosPor(idUsuario)
+            .then(cantidad => cantidad);
+    }
+
+    calcularProductosVendidosUsuario(idUsuario) {
+        return this.productosService.contarProductosVendidosPor(idUsuario)
+            .then(cantidad => cantidad);
+    }
+
+    obtenerTodos(tipoUsuario) {
+        return this.usuariosRepository.obtenerTodosPorTipo(tipoUsuario)
+            .then(usuarios => usuarios);
+    }
+
+
 
 }
 

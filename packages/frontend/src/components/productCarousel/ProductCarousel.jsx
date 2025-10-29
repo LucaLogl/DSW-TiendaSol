@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaArrowCircleRight, FaArrowCircleLeft } from 'react-icons/fa';
+import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import "./ProductCarousel.css"
 
 const ProductCarousel = ({ producto }) => {
@@ -31,7 +31,7 @@ const ProductCarousel = ({ producto }) => {
                     onClick={imagenAnterior}
                     aria-label="Imagen anterior"
                 >
-                    <FaArrowCircleLeft size={32}/>
+                    <FaArrowLeft size={32} color={"#000"}/>
                 </button>
 
                 <div className="carousel-image-wrapper">
@@ -48,7 +48,7 @@ const ProductCarousel = ({ producto }) => {
                     onClick={siguienteImagen}
                     aria-label="Imagen siguiente"
                 >
-                    <FaArrowCircleRight size={32} />
+                    <FaArrowRight size={32} color={"#000"} />
                 </button>
             </div>
 

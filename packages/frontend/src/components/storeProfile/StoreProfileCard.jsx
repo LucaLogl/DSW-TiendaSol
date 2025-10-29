@@ -12,7 +12,7 @@ export default function StoreProfileCard({ user }) {
                         nombre={user?.nombre}
                         initials={user?.initials}
                         email={user?.email}
-                       // location={user?.direccion.calle + ', ' + user?.direccion.ciudad}
+                        //location={user?.direccion.calle + ', ' + user?.direccion.ciudad}
                     />
                     <StoreStats stats={user?.stats} />
                 </div>

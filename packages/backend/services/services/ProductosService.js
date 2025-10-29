@@ -46,8 +46,7 @@ export class ProductosService{
                     body.precio,
                     body.moneda,
                     body.stock,
-                    body.imagenes,
-                    //body.archivos ??
+                    body.imagenes
                 );
                 return this.productosRepository.agregar(nuevoProducto)
                     .then(producto => producto );
@@ -56,14 +55,12 @@ export class ProductosService{
     }
 
     toDTO(producto) {
-        return this.obtenerUsuario(producto.vendedor)
-            .then(usuario => new ProductoDTO(producto, usuario));
+        return new ProductoDTO(producto);
     }
 
 
     obtenerUsuario(id) {
-        return import("./UsuariosService.js")
-            .then(({usuariosService}) => usuariosService.obtenerUsuario(id));
+        return usuariosService.obtenerUsuario(id);
     }
 
     actualizarStock(items) {
@@ -100,6 +97,16 @@ export class ProductosService{
                         };
                     });
             });
+    }
+
+    contarProductosVendidosPor(idUsuario) {
+        return this.productosRepository.contarProductosVendidos(idUsuario)
+            .then(cantidad => cantidad);
+    }
+
+    contarProductosActivosPor(idUsuario) {
+        return this.productosRepository.contarProductosActivos(idUsuario)
+            .then(cantidad => cantidad);
     }
 
 }

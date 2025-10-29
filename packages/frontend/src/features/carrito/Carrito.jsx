@@ -1,96 +1,118 @@
-import ItemCarrito from "../../components/itemCarrito/ItemCarrito.jsx";
-import React from 'react';
-import { MapPin, RotateCw } from 'lucide-react';
+import React from "react";
+import { FaCartPlus } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../../contexts/CartContext.jsx";
-import { FaCartPlus } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
-import {useAuth} from "../../contexts/AuthContext.jsx";
-
-import "./Carrito.css";
+import { useAuth } from "../../contexts/AuthContext.jsx";
+import ItemCarrito from "../../components/itemCarrito/ItemCarrito.jsx";
 import DireccionEntregaCard from "../../components/direccionEntregaCard/DireccionEntregaCard.jsx";
+import "./Carrito.css";
 
 const Carrito = () => {
-    const { carrito, total, agregarProducto, eliminarProducto } = useCart();
+    const { carrito, total, agregarProducto, eliminarProducto, actualizarCantidad } = useCart();
     const { user } = useAuth();
-
     const navigate = useNavigate();
 
     const handleCantidadChange = (productoId, nuevaCantidad) => {
-        agregarProducto(productoId, nuevaCantidad);
+        const cantidadNum = Number(nuevaCantidad) || 0;
+        actualizarCantidad(productoId, cantidadNum);
     };
 
     const handleEliminar = (productoId) => {
-       eliminarProducto(productoId);
+        eliminarProducto(productoId);
     };
 
     const handleCambiarUbicacion = () => {
-        console.log('Cambiar ubicación');
-        // Aquí abrirías un modal o navegarías a la página de direcciones
+        // Si el usuario no está logueado, redirigimos al login
+        if (!user) {
+            navigate("/login", { replace: true });
+            return;
+        }
+
+        // Si está logueado, podría ir a una pantalla de direcciones
+        navigate("/usuario/direcciones");
     };
 
     const handleRealizarPedido = () => {
-        console.log('Realizar pedido');
-        // Aquí procesarías el pedido
+        if (!user) {
+            navigate("/login", { replace: true });
+            return;
+        }
+
+        if (carrito.size === 0) {
+            alert("Tu carrito está vacío.");
+            return;
+        }
+
+        // Redirigimos a la pantalla de confirmación de pedido
+        navigate("/pedido/confirmar");
     };
 
-
-    const itemsCarrito = Array.from(carrito.values());
-
+   // const itemsCarrito = Array.from(carrito.values());
+    const itemsCarrito = carrito;
     return (
-        <div className="carrito-page">
+        <div className="carrito-page" role="main" aria-label="Página del carrito de compras">
             <div className="carrito-container">
+
                 <h1 className="carrito-titulo">Carrito de Compras</h1>
 
                 {/* Lista de items */}
-                <div className="carrito-items">
+                <div
+                    className="carrito-items"
+                    role="list"
+                    aria-label="Lista de productos en el carrito"
+                >
                     {itemsCarrito.length === 0 ? (
-                        <div className="carrito-empty">
-                            <FaCartPlus color={"#444"} size={32} />
+                        <div
+                            className="carrito-empty"
+                            role="alert"
+                            aria-live="polite"
+                        >
+                            <FaCartPlus aria-hidden="true" color={"#444"} size={32} />
                             <h2>No hay productos en el carrito</h2>
                             <p>Agrega productos desde la tienda para comenzar.</p>
                             <button
                                 className="btn-seguir-comprando"
-                                onClick={() => {
-                                    navigate("/vendedores/search");
-                                }}
+                                onClick={() => navigate("/vendedores/search", { replace: true })}
+                                aria-label="Seguir comprando productos"
                             >
                                 Seguir comprando
                             </button>
                         </div>
                     ) : (
-                        itemsCarrito.map(({ producto, cantidad }) => (
+
+
+                        itemsCarrito.map((item) => (
                             <ItemCarrito
-                                key={producto.id}
-                                producto={producto}
-                                cantidad={cantidad}
+                                key={item.id}
+                                producto={item}
+                                cantidad={item.cantidad}
                                 onCantidadChange={handleCantidadChange}
                                 onEliminar={handleEliminar}
+                                aria-label={`Producto ${item.nombre}, cantidad ${item.cantidad}`}
                             />
                         ))
                     )}
                 </div>
 
-                {/* Separador */}
-                <div className="carrito-separador"></div>
-
-                {/* Ubicación */}
+                {/* Dirección de entrega */}
                 <DireccionEntregaCard
                     direccion={user ? user.direccion : null}
                     handleOnChange={handleCambiarUbicacion}
                     showActions={true}
+                    aria-label="Dirección de entrega seleccionada"
                 />
 
-                {/* Separador */}
-                <div className="carrito-separador"></div>
-
                 {/* Total */}
-                <div className="carrito-total">
+                <div className="carrito-total" aria-label={`Total del carrito ${total} pesos`}>
                     <span className="total-label">Total:</span>
                     <span className="total-valor">${total}</span>
                 </div>
 
-                {/* Botón realizar pedido */}
-                <button className="btn-realizar-pedido" onClick={handleRealizarPedido}>
+                <button
+                    className="btn-realizar-pedido"
+                    onClick={handleRealizarPedido}
+                    aria-label="Realizar pedido con los productos seleccionados"
+                >
                     Realizar Pedido
                 </button>
             </div>

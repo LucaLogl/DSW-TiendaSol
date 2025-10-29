@@ -28,18 +28,26 @@ const HistorialPedidos = () => {
             );
 
     return (
-        <div className="page-container">
+        <div className="page-container" role="main">
             <div className="order-history">
                 <div className="header">
-                    <Package className="header-icon" size={36} />
-                    <h1>Historial de Pedidos</h1>
+                    <Package className="header-icon" size={36} aria-hidden="true" />
+                    <h1 id="order-history-title">Historial de Pedidos</h1>
                 </div>
 
-                <FiltroHistorialPedidos filter={filter} setFilter={setFilter} />
+                <FiltroHistorialPedidos
+                    filter={filter}
+                    setFilter={setFilter}
+                    aria-labelledby="order-history-title"
+                />
 
-                <ListaHistorialPedidos orders={filteredOrders} />
+                <ListaHistorialPedidos
+                    orders={filteredOrders}
+                    aria-labelledby="order-history-title"
+                />
             </div>
         </div>
+
     );
 };
 

@@ -1,6 +1,7 @@
 import "./TiendaCard.css";
-import { Link } from "react-router-dom";
+import {Link, Route} from "react-router-dom";
 import "../../index.css"
+import ProductSearch from "../../features/search/ProductSearch.jsx";
 
 const TiendaCard = ({tienda}) => {
     return (
@@ -24,7 +25,7 @@ const TiendaCard = ({tienda}) => {
                     </div>
                     <div className="ver-tienda">
                         <span className="ver-detalles">
-                        <Link to={`/profile/${tienda.id}`} className="link-no-style">Ver Tienda</Link>
+                        <Link to={`/productos/${tienda.id}/search`} className="link-no-style">Ver Tienda</Link>
                     </span>
                     </div>
                 </div>

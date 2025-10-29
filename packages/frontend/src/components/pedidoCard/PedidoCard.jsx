@@ -40,18 +40,18 @@ const PedidoCard = ({ order }) => {
         });
 
     return (
-        <div className="order-card">
+        <div className="order-card" role="listitem" aria-labelledby={`order-${order.id}-title`}>
             <div className="order-content">
                 <div className="order-left">
-                    <h2>Pedido #{order.id}</h2>
+                    <h2 id={`order-${order.id}-title`}>Pedido #{order.id}</h2>
                     <div className="order-info">
                         <span>{order.fechaCreacion}</span>
-                        <span className="dot">•</span>
+                        <span className="dot" aria-hidden="true">•</span>
                         <span>{order.cantidadProductos} productos</span>
-                        <span className="dot">•</span>
+                        <span className="dot" aria-hidden="true">•</span>
                         <span>
-                            {order.direccionEntrega.calle}, {order.direccionEntrega.ciudad}
-                        </span>
+                    {order.direccionEntrega.calle}, {order.direccionEntrega.ciudad}
+                </span>
                     </div>
                     <div className="order-total">
                         Total: {formatCurrency(order.total, order.moneda)}
@@ -59,18 +59,24 @@ const PedidoCard = ({ order }) => {
                 </div>
 
                 <div className="order-right">
-                    <span className={`status-badge ${getStatusClass(order.estado)}`}>
-                        {getStatusIcon(order.estado)} {order.estado.toUpperCase()}
-                    </span>
+            <span
+                className={`status-badge ${getStatusClass(order.estado)}`}
+                role="status"
+                aria-label={`Estado del pedido: ${order.estado}`}
+            >
+                {getStatusIcon(order.estado)} {order.estado.toUpperCase()}
+            </span>
                     <button
                         className="arrow-btn"
                         onClick={() => navigate(`/pedidos/${order.id}`)}
+                        aria-label={`Ver detalles del pedido ${order.id}`}
                     >
-                        <ChevronRight size={22} />
+                        <ChevronRight size={22} aria-hidden="true" />
                     </button>
                 </div>
             </div>
         </div>
+
     );
 };
 

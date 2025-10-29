@@ -1,6 +1,7 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from "./features/Layout.jsx";
+import AuthLayout from "./features/AuthLayout.jsx";
 import Login from "./features/auth/Login.jsx";
 import Register from "./features/auth/Register.jsx";
 import CrearProducto from "./features/crearProducto/CrearProducto.jsx";
@@ -19,10 +20,9 @@ function App() {
     return (
         <BrowserRouter>
             <Routes>
+                {/* Layout con Navbar y Footer */}
                 <Route path="/" element={<Layout />}>
-                    <Route index element={< HomePage />} />
-                    <Route path="login" element={<Login />} />
-                    <Route path="register" element={<Register />} />
+                    <Route index element={<HomePage />} />
                     <Route path="carrito" element={<Carrito />} />
                     <Route path="producto/create" element={<CrearProducto />} />
                     <Route path="vendedores/search" element={<StoreSearch />} />
@@ -32,6 +32,12 @@ function App() {
                     <Route path="productos/:idVendedor/search" element={<ProductSearch />} />
                     <Route path="profile/:id" element={<CustomerProfile />} />
                     <Route path="historialPedidos/:id" element={<HistorialPedidos />} />
+                </Route>
+
+                {/* Layout sin Navbar ni Footer */}
+                <Route element={<AuthLayout />}>
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
                 </Route>
             </Routes>
         </BrowserRouter>

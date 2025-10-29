@@ -11,12 +11,27 @@ export const getUserData = (id) => {
     });
 }
 
-export const getUser = (idVendedor) => {
-    return axios.get(`${API_BASE_URL}/usuarios/${idVendedor}`)
-        .then(response => response.data)
+export const getUser = (id) => {
+    return axios
+        .get(`${API_BASE_URL}/usuarios/${id}`)
+        .then((response) => {
+            return response.data;
+        })
         .catch(error => {
             console.error('Error al obtener el vendedor:', error);
             throw error;
         });
 };
+
+
+export const getAllVendedores = (id) => {
+    return axios.get(`${API_BASE_URL}/usuarios/vendedores`)
+        .then((response) => response.data)
+        .catch((error) => {
+            console.error('Error al obtener los vendedores:', error);
+            throw error;
+        });
+};
+
+
 

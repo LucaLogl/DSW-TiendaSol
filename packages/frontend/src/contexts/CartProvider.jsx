@@ -21,6 +21,11 @@ const cartReducer = (state, action) => {
             }
         }
 
+        case "ACTUALIZAR":
+            return state.map(p =>
+                p.id === action.id ? { ...p, cantidad: action.cantidad } : p
+            );
+
         case "ELIMINAR":
             return state.filter(p => p.id !== action.id);
 
@@ -56,6 +61,9 @@ export function CartProvider({ children }) {
     const agregarProducto = (producto, cantidad) =>
         dispatch({ type: "AGREGAR", producto, cantidad });
 
+    const actualizarCantidad = (id, cantidad) =>
+        dispatch({ type: "ACTUALIZAR", id, cantidad });
+
     const eliminarProducto = (id) =>
         dispatch({ type: "ELIMINAR", id });
 
@@ -69,7 +77,7 @@ export function CartProvider({ children }) {
 
 
     return (
-        <CartContext.Provider value={{ carrito, total, agregarProducto, eliminarProducto, vaciarCarrito }}>
+        <CartContext.Provider value={{ carrito, total, agregarProducto, actualizarCantidad, eliminarProducto, vaciarCarrito }}>
             {children}
         </CartContext.Provider>
     );

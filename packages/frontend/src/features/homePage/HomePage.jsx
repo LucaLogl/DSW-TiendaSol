@@ -60,19 +60,16 @@ const HomePage = () => {
     }, []);
 
     return (
-        <div className={`home-container ${isLoaded ? 'loaded' : ''}`}>
+        <div className={`home-container ${isLoaded ? 'loaded' : ''}`} role="main" aria-label="Página principal de TiendaSol">
             <Hero />
-
             <StatsHomePage
                 productosCount={stats.productos}
                 vendedoresCount={stats.vendedores}
                 ventasCount={stats.ventas}
             />
-
             <ProductosGridHomePage
                 productos={productos}
             />
-
             <TiendasGridHomePage
                 vendedores={vendedores}
             />

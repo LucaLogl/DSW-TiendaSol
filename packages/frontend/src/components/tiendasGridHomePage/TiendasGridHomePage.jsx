@@ -43,29 +43,35 @@ const TiendasGridHomePage = ({ vendedores }) => {
     }
 
     return (
-        <div className="tiendas-section">
+        <section className="tiendas-section" aria-labelledby="tiendas-heading">
             <div className="tiendas-header">
-                <h2>Tiendas más populares</h2>
-                <span
+                <h2 id="tiendas-heading">Tiendas más populares</h2>
+                <button
                     className="ver-todas"
                     onClick={handleVerTodas}
-                    style={{ cursor: 'pointer' }}
+                    aria-label="Ver todas las tiendas"
                 >
                     Ver todas →
-                </span>
+                </button>
             </div>
-            <div className="tiendas-grid">
+            <div className="tiendas-grid" role="list">
                 {vendedores.map((vendedor) => (
-                    <div key={vendedor.id} className="tienda-card">
+                    <article key={vendedor.id} role="listitem" className="tienda-card">
                         <div className="tienda-logo-container">
-                            <div className="tienda-logo">
+                            <div
+                                className="tienda-logo"
+                                aria-label={`Logo de ${vendedor.nombre}`}
+                            >
                                 {getInitials(vendedor.nombre)}
-                                <div className="tienda-status-badge"></div>
+                                <div className="tienda-status-badge" aria-hidden="true"></div>
                             </div>
                         </div>
                         <h3>{vendedor.nombre}</h3>
                         <div className="tienda-rating">
-                            ⭐ {vendedor.stats?.rating || 0} · {vendedor.stats?.totalSales?.toLocaleString() || 0} ventas
+                    <span aria-label={`Calificación ${vendedor.stats?.rating || 0} estrellas`}>
+                        ⭐ {vendedor.stats?.rating || 0}
+                    </span>
+                            · {vendedor.stats?.totalSales?.toLocaleString() || 0} ventas
                         </div>
                         <div className="tienda-info">
                             {vendedor.stats?.totalProducts || 0} productos · {vendedor.location}
@@ -73,14 +79,16 @@ const TiendasGridHomePage = ({ vendedores }) => {
                         <button
                             onClick={() => handleVisitarTienda(vendedor)}
                             disabled={selectedTienda?.id === vendedor.id}
+                            aria-label={`Visitar la tienda ${vendedor.nombre}`}
                             className={`tienda-button ${selectedTienda?.id === vendedor.id ? 'loading' : ''}`}
                         >
                             {selectedTienda?.id === vendedor.id ? 'Cargando...' : 'Visitar tienda →'}
                         </button>
-                    </div>
+                    </article>
                 ))}
             </div>
-        </div>
+        </section>
+
     );
 };
 

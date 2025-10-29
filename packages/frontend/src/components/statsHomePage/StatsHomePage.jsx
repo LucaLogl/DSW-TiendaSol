@@ -36,20 +36,26 @@ const StatsHomePage = ({ productosCount, vendedoresCount, ventasCount }) => {
     }
 
     return (
-        <div className="stats-section">
-            <div className="stat-card">
-                <h2>{animatedStats.productos.toLocaleString()}+</h2>
+        <section className="stats-section" aria-label="Estadísticas de la tienda">
+            <div className="stat-card" role="status" aria-live="polite">
+                <h2 aria-label={`Más de ${animatedStats.productos.toLocaleString()} productos disponibles`}>
+                    {animatedStats.productos.toLocaleString()}+
+                </h2>
                 <p>Productos disponibles</p>
             </div>
-            <div className="stat-card">
-                <h2>{animatedStats.vendedores.toLocaleString()}+</h2>
+            <div className="stat-card" role="status" aria-live="polite">
+                <h2 aria-label={`Más de ${animatedStats.vendedores.toLocaleString()} vendedores verificados`}>
+                    {animatedStats.vendedores.toLocaleString()}+
+                </h2>
                 <p>Vendedores verificados</p>
             </div>
-            <div className="stat-card">
-                <h2>{animatedStats.ventas.toLocaleString()}+</h2>
+            <div className="stat-card" role="status" aria-live="polite">
+                <h2 aria-label={`Más de ${animatedStats.ventas.toLocaleString()} ventas completadas`}>
+                    {animatedStats.ventas.toLocaleString()}+
+                </h2>
                 <p>Ventas completadas</p>
             </div>
-        </div>
+        </section>
     );
 };
 
