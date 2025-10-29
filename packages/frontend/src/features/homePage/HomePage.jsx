@@ -27,7 +27,10 @@ const HomePage = () => {
     const fetchVendedores = () => {
         return new Promise((resolve) => {
             setTimeout(() => {
-                resolve(vendedoresMock);
+                const topVendedores = vendedoresMock
+                    .sort((a, b) => b.stats.totalSales - a.stats.totalSales) // Orden descendente por ventas
+                    .slice(0, 4); // Tomar los primeros 4
+                resolve(topVendedores);
             }, 1200);
         });
     };

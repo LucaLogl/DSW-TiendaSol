@@ -9,16 +9,16 @@ import ListaHistorialPedidos from "../../components/listaHistorialPedidos/ListaH
 import "./HistorialPedidos.css";
 
 const HistorialPedidos = () => {
-    const { id } = useParams(); // <-- extrae el id del usuario de la URL
-    const [expandedOrder, setExpandedOrder] = useState(null);
+    const { id } = useParams();
     const [filter, setFilter] = useState("TODOS");
 
-    const toggleExpand = (id) => {
-        setExpandedOrder(expandedOrder === id ? null : id);
-    };
-
     // Filtra solo los pedidos del usuario correspondiente
-    const userOrders = pedidosMock.filter((p) => p.comprador.id === id);
+
+    const userOrders = pedidosMock.filter(
+        (p) =>
+            String(p.comprador.id) === String(id) ||
+            String(p.vendedor.id) === String(id)
+    );
 
     const filteredOrders =
         filter === "TODOS"
@@ -37,11 +37,7 @@ const HistorialPedidos = () => {
 
                 <FiltroHistorialPedidos filter={filter} setFilter={setFilter} />
 
-                <ListaHistorialPedidos
-                    orders={filteredOrders}
-                    expandedOrder={expandedOrder}
-                    toggleExpand={toggleExpand}
-                />
+                <ListaHistorialPedidos orders={filteredOrders} />
             </div>
         </div>
     );

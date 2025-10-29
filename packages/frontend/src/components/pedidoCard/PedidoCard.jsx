@@ -1,10 +1,11 @@
 import React from "react";
-import { ChevronRight, ChevronDown, Truck, XCircle, Clock } from "lucide-react";
-import DetallesPedido from "../detallesPedido/DetallesPedido";
-
+import { ChevronRight, Truck, XCircle, Clock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import './PedidoCard.css';
 
-const PedidoCard = ({ order, expandedOrder, toggleExpand }) => {
+const PedidoCard = ({ order }) => {
+    const navigate = useNavigate();
+
     const getStatusClass = (estado) => {
         switch (estado.toLowerCase()) {
             case "enviado":
@@ -39,10 +40,7 @@ const PedidoCard = ({ order, expandedOrder, toggleExpand }) => {
         });
 
     return (
-        <div
-            className={`order-card ${expandedOrder === order.id ? "expanded" : ""}`}
-            onClick={() => toggleExpand(order.id)}
-        >
+        <div className="order-card">
             <div className="order-content">
                 <div className="order-left">
                     <h2>Pedido #{order.id}</h2>
@@ -66,21 +64,12 @@ const PedidoCard = ({ order, expandedOrder, toggleExpand }) => {
                     </span>
                     <button
                         className="arrow-btn"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            toggleExpand(order.id);
-                        }}
+                        onClick={() => navigate(`/pedidos/${order.id}`)}
                     >
-                        {expandedOrder === order.id ? (
-                            <ChevronDown size={22} />
-                        ) : (
-                            <ChevronRight size={22} />
-                        )}
+                        <ChevronRight size={22} />
                     </button>
                 </div>
             </div>
-
-            {expandedOrder === order.id && <DetallesPedido order={order} />}
         </div>
     );
 };

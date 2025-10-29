@@ -36,8 +36,8 @@ const ProductCarousel = ({ producto }) => {
 
                 <div className="carousel-image-wrapper">
                     <img
-                        src={producto.imagenes[imagenActual]}
-                        alt={`${producto.nombre} - Vista ${imagenActual + 1}`}
+                        src={producto?.imagenes[imagenActual]}
+                        alt={`${producto?.nombre} - Vista ${imagenActual + 1}`}
                         className="carousel-image"
                     />
                     <div className="carousel-label">Imagen Principal</div>

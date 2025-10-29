@@ -28,7 +28,7 @@ export class ProductosController{
             minPrice,
             maxPrice,
             page,
-            limit, //size pag
+            limit,
             sort
         } = req.query;
 
@@ -52,7 +52,7 @@ export class ProductosController{
         const idProducto = req.params.id;
 
         this.productosService.obtenerProductoPorID(idProducto)
-            .then(producto => res.status(200).json(this.productosService.toDTO(producto)))
+            .then(producto => res.status(200).json(producto))
             .catch(error => next(error));
 
     }

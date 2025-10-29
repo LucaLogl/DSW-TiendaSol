@@ -58,7 +58,7 @@ const ProductoDetalle = () => {
             <div className="producto-content">
                 {/* Columna Izquierda - Imágenes */}
                 <div className="producto-left">
-                    <ProductCarousel imagenes={producto.imagenes} />
+                    <ProductCarousel producto={producto} />
                 </div>
 
                 {/* Columna Derecha - Información */}

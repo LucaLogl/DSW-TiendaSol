@@ -10,7 +10,7 @@ import "./Carrito.css";
 import DireccionEntregaCard from "../../components/direccionEntregaCard/DireccionEntregaCard.jsx";
 
 const Carrito = () => {
-    const { carrito, agregarProducto, eliminarProducto } = useCart();
+    const { carrito, total, agregarProducto, eliminarProducto } = useCart();
     const { user } = useAuth();
 
     const navigate = useNavigate();
@@ -33,10 +33,6 @@ const Carrito = () => {
         // Aquí procesarías el pedido
     };
 
-    // Calcular total
-    const total = Array.from(carrito.values()).reduce((sum, item) => {
-        return sum + (item.producto.precio * item.cantidad);
-    }, 0);
 
     const itemsCarrito = Array.from(carrito.values());
 

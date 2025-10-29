@@ -1,7 +1,7 @@
 import TiendasSearchBar from "../../components/tiendasSearchBar/TiendasSearchBar.jsx";
 import TiendaCard from "../../components/tiendaCard/TiendaCard.jsx";
 import { useEffect, useState } from "react";
-import Pagination from "../../components/pagination/Pagination.jsx"; // 👈 tu componente
+import Pagination from "../../components/pagination/Pagination.jsx";
 import { getVendedores } from "../../services/StoreService.js";
 import "./Search.css";
 

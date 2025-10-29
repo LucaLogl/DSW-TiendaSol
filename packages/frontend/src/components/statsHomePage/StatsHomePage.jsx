@@ -7,20 +7,16 @@ const StatsHomePage = ({ productosCount, vendedoresCount, ventasCount }) => {
     useEffect(() => {
         const duration = 2000;
         const steps = 60;
-        const increment = {
-            productos: productosCount / steps,
-            vendedores: vendedoresCount / steps,
-            ventas: ventasCount / steps
-        };
-
         let step = 0;
+
         const timer = setInterval(() => {
             step++;
-            setAnimatedStats({
-                productos: Math.min(Math.floor(increment.productos * step), productosCount),
-                vendedores: Math.min(Math.floor(increment.vendedores * step), vendedoresCount),
-                ventas: Math.min(Math.floor(increment.ventas * step), ventasCount)
-            });
+
+            setAnimatedStats(prev => ({
+                productos: Math.min(prev.productos + productosCount / steps, productosCount),
+                vendedores: Math.min(prev.vendedores + vendedoresCount / steps, vendedoresCount),
+                ventas: Math.min(prev.ventas + ventasCount / steps, ventasCount)
+            }));
 
             if (step >= steps) clearInterval(timer);
         }, duration / steps);

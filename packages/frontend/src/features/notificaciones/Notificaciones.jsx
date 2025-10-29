@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FaBell } from "react-icons/fa";
-import { getNotificacionesSinLeerMock, getNotificacionesLeidasMock } from "../mockData/NotificacionesMocks.js"; // ajustá la ruta
-import NotificationsPanel from "../components/NotificationsPanel";
-import NotificationDetail from "../components/NotificationDetail";
+import { getNotificacionesSinLeerMock, getNotificacionesLeidasMock } from "../../services/NotificationsService.js"; // ajustá la ruta
+import NotificationsPanel from "../../components/notificationPanel/NotificationPanel.jsx";
+import NotificationDetail from "../../components/notificationDetail/NotificationDetail.jsx";
+import "./Notificaciones.css";
 
 export default function Notificaciones() {
     const { id } = useParams();
@@ -15,8 +16,8 @@ export default function Notificaciones() {
         if (!id) return;
 
         Promise.all([
-            getNotificacionesSinLeerMock(id.toLowerCase()),
-            getNotificacionesLeidasMock(id.toLowerCase())
+            getNotificacionesSinLeerMock(id),
+            getNotificacionesLeidasMock(id)
         ])
             .then(([sinLeer, leidas]) => {
                 setNotificacionesSinLeer(sinLeer);
@@ -29,6 +30,15 @@ export default function Notificaciones() {
         setSelectedNotification(notif);
     };
 
+    const handleMarkAsRead = (notif) => {
+        if (!notif.esLeida) {
+            const updatedNotif = { ...notif, esLeida: true };
+            setNotificacionesSinLeer(prev => prev.filter(n => n.id !== notif.id));
+            setNotificacionesLeidas(prev => [updatedNotif, ...prev]);
+        }
+    };
+
+
     return (
         <div className="notificaciones-container">
             <div className="notificaciones-header">
@@ -40,7 +50,9 @@ export default function Notificaciones() {
                 notificacionesSinLeer={notificacionesSinLeer}
                 notificacionesLeidas={notificacionesLeidas}
                 onExtraDetails={handleAddAction}
+                onMarkAsRead={handleMarkAsRead}
             />
+
 
             {selectedNotification && (
                 <NotificationDetail

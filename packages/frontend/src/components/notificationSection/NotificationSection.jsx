@@ -3,7 +3,7 @@ import {FaClock, FaCheck, FaChevronDown} from 'react-icons/fa';
 import NotificationCard from '../notificationCard/NotificationCard.jsx';
 import "./NotificationSection.css"
 
-export default function NotificationSection({ title, notifications, state, count, onExtraDetails, isExpanded, onToggle  }) {
+export default function NotificationSection({ title, notifications, state, count, onExtraDetails, isExpanded, onToggle, onMarkAsRead }) {
     return (
         <div className="notification-section">
             <div className="section-header" onClick={onToggle}>
@@ -26,9 +26,10 @@ export default function NotificationSection({ title, notifications, state, count
                     key={notif.id}
                     notification={notif}
                     onExtraDetails={onExtraDetails}
+                    onMarkAsRead={onMarkAsRead} // <-- aquí
                 />
             ))}
-
         </div>
     );
 }
+

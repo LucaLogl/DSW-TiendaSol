@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from "react";
 import "./Hero.css"
 
-// FALTA REVISAR ESTE, YA QUE ES DIFERENTE AL MAQUETADO
 
 
 const Hero = () => {
@@ -26,9 +25,6 @@ const Hero = () => {
                 <div className="hero-content">
                     <h1>¡Bienvenido a TiendaSol!</h1>
                     <p>Los mejores productos al mejor precio</p>
-                    <div className="hero-buttons">
-                        <a href="/tiendas" className="hero-cta">Ver Tiendas</a>
-                    </div>
                 </div>
             </div>
         </div>

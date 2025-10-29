@@ -132,7 +132,7 @@ const Navbar = () => {
                                             role="menuitem"
                                             type="button"
                                             onClick={() => {
-                                                const path = user ? `/users/${user.id}/profile` : `/login`;
+                                                const path = user ? `/profile/${user.id}` : `/login`;
                                                 navigate(path);
                                                 setProfileOpen(false);
                                             }}

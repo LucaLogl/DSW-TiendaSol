@@ -32,7 +32,7 @@ const cartReducer = (state, action) => {
     }
 };
 
-/*
+
 const init = () => {
   try {
     const data = localStorage.getItem("carrito");
@@ -42,17 +42,16 @@ const init = () => {
     return [];
   }
 };
-*/
+
 
 export function CartProvider({ children }) {
-    const [carrito, dispatch] = useReducer(cartReducer, []);
-    //const [carrito, dispatch] = useReducer(cartReducer, [], init);
+    const [carrito, dispatch] = useReducer(cartReducer, [], init);
     
-    /*
+
     useEffect(() => {
     localStorage.setItem("carrito", JSON.stringify(carrito));
     }, [carrito]);
-    */
+
 
     const agregarProducto = (producto, cantidad) =>
         dispatch({ type: "AGREGAR", producto, cantidad });
@@ -62,18 +61,17 @@ export function CartProvider({ children }) {
 
     const vaciarCarrito = () => dispatch({ type: "VACIAR" });
 
-    /*
+
     const total = carrito.reduce(
     (acc, item) => acc + item.precio * item.cantidad,
     0
   );
-    */
+
 
     return (
-        <CartContext.Provider value={{ carrito, agregarProducto, eliminarProducto, vaciarCarrito }}>
+        <CartContext.Provider value={{ carrito, total, agregarProducto, eliminarProducto, vaciarCarrito }}>
             {children}
         </CartContext.Provider>
     );
 }
 
-//{ carrito, total, agregarProducto, eliminarProducto, vaciarCarrito }

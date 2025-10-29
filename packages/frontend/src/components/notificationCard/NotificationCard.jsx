@@ -1,8 +1,8 @@
-import React from 'react';
-import { FaCheck, FaPlus } from "react-icons/fa";
+import React from 'react'
+import { FaCheck, FaPlus } from "react-icons/fa"
 import './NotificationCard.css';
 
-export default function NotificationCard({ notification, onExtraDetails }) {
+export default function NotificationCard({ notification, onExtraDetails, onMarkAsRead }) {
     return (
         <div className={`notification-card ${notification.esLeida ? 'read' : 'unread'}`}>
             <div className="notification-content">
@@ -18,7 +18,10 @@ export default function NotificationCard({ notification, onExtraDetails }) {
                 {!notification.esLeida && (
                     <button
                         className="btn-check"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onMarkAsRead(notification); // <-- aquí
+                        }}
                         title="Marcar como leída"
                     >
                         <FaCheck size={16} />

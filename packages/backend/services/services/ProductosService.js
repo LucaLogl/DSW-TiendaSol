@@ -30,7 +30,8 @@ export class ProductosService{
             .then(producto => {
                 if (!producto) throw new Error('Producto no encontrado');
                 return this.toDTO(producto);
-            });
+            })
+
     }
 
     crearProducto(body) {
@@ -55,11 +56,14 @@ export class ProductosService{
     }
 
     toDTO(producto) {
-        this.obtenerUsuario(producto.vendedor).then(usuario =>  new ProductoDTO(producto, usuario));
+        return this.obtenerUsuario(producto.vendedor)
+            .then(usuario => new ProductoDTO(producto, usuario));
     }
 
+
     obtenerUsuario(id) {
-        return usuariosService.obtenerUsuario(id);
+        return import("./UsuariosService.js")
+            .then(({usuariosService}) => usuariosService.obtenerUsuario(id));
     }
 
     actualizarStock(items) {
@@ -71,24 +75,32 @@ export class ProductosService{
 
     }
 
-     obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort) {
+    obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort) {
         pageNumber = pageNumber ?? this.defaultPage;
         sizeNumber = sizeNumber ?? this.defaultSize;
 
-        return this.productosRepository.obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
+        return this.productosRepository
+            .obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
             .then(productos => {
-                const productosDTO = productos.map(producto => this.toDTO(producto));
-                const totalProductos = productosDTO.length;
-                return {
-                    productos: productosDTO,
-                    metadata: {
-                        page: pageNumber === 0 ? 1 : pageNumber,
-                        size: sizeNumber,
-                        totalResults: totalProductos,
-                        totalPages: Math.ceil(totalProductos / sizeNumber)
-                    }
-                };
+                // Array de promesas para convertir cada producto a DTO
+                const dtoPromises = productos.map(producto => this.toDTO(producto));
+
+                // Esperamos a que todas las promesas se resuelvan
+                return Promise.all(dtoPromises)
+                    .then(productosDTO => {
+                        const totalProductos = productosDTO.length;
+                        return {
+                            productos: productosDTO,
+                            metadata: {
+                                page: pageNumber === 0 ? 1 : pageNumber,
+                                size: sizeNumber,
+                                totalResults: totalProductos,
+                                totalPages: Math.ceil(totalProductos / sizeNumber)
+                            }
+                        };
+                    });
             });
     }
+
 }
 

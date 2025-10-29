@@ -4,7 +4,11 @@ export const getVendedores = (searchText = '') =>
     new Promise(resolve =>
         setTimeout(() => {
             const q = String(searchText).toLowerCase();
-            resolve(mockUsuarios.filter(v => v.nombre.toLowerCase().includes(q)));
+            resolve(
+                mockUsuarios.filter(
+                    v => v.tipo === "vendedor" && v.nombre.toLowerCase().includes(q)
+                )
+            );
         }, 500)
     );
 
