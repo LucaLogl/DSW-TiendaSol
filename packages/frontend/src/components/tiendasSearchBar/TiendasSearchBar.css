@@ -11,23 +11,12 @@
     margin-bottom: 10px;
 }
 
-.field-label {
-    font-size: 15px;
+.field-label-store {
+    font-size: 18px;
     font-weight: 600;
     color: var(--primary-gray);
     display: block;
 }
-
-/* Wrapper del input con icono */
-.input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 40%;
-    max-width: 500px;
-    min-width: 300px;
-}
-
 
 .search-icon {
     position: absolute;
@@ -71,5 +60,10 @@
     color: #9ca3af;
     opacity: 1;
     font-size: 14px;
+}
+
+.input-text {
+    font-size: 15px;
+    color: var(--primary-gray);
 }
 

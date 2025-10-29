@@ -36,10 +36,12 @@
 
 /* Columna Izquierda */
 .producto-left {
-    background-color: white;
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+    height: 70vh;
+;
 }
 
 /* Columna Derecha */

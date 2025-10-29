@@ -46,7 +46,6 @@
 .carousel-button {
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
     background-color: white;
     border: 2px solid #D1D5DB;
     border-radius: 50%;
@@ -125,6 +124,36 @@
     font-size: 11px;
     font-weight: 500;
     white-space: nowrap;
+}
+
+.carousel-no-images-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-color: #F9FAFB;
+    border-radius: 12px;
+    border: 2px solid #D1D5DB;
+    overflow: hidden;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.no-images-icon {
+    width: 48px;
+    height: 48px;
+    color: #9CA3AF;
+}
+
+.no-images-info {
+    color: #6B7280;
+    font-size: 20px;
+    text-align: center;
+
 }
 
 /* Scrollbar personalizada para miniaturas */

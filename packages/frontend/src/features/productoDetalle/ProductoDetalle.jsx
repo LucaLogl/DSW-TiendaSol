@@ -18,7 +18,6 @@ const ProductoDetalle = () => {
 
     useEffect(() => {
         cargarProducto(id);
-
     }, [id]);
 
     const cargarProducto = (id) => {
@@ -37,8 +36,8 @@ const ProductoDetalle = () => {
         navigate("/carrito");
     };
 
-    const fetchVendedor = () => {
-        getUser("68e173b43b1400c7d562e193")
+    const fetchVendedor = (id) => {
+        getUser(id)
             .then(data => {
                 setVendedor(data)
                 console.log("Vendedor cargado:", data);
@@ -49,7 +48,7 @@ const ProductoDetalle = () => {
 
     useEffect(() => {
         if (producto?.vendedor) {
-            fetchVendedor();
+            fetchVendedor(producto.vendedor);
         }
     }, [producto]);
 
@@ -63,14 +62,7 @@ const ProductoDetalle = () => {
 
     return (
         <div className="producto-detalle-container">
-            {/* Breadcrumb */}
-            <div className="breadcrumb">
-                <span onClick={() => navigate("/")}>Inicio</span>
-                <span> › </span>
-                <span onClick={() => navigate(`/productos/${producto.vendedor.id}/search`)}>{producto.vendedor.nombre}</span>
-                <span> › </span>
-                <span className="breadcrumb-active">{producto.nombre}</span>
-            </div>
+
 
             <div className="producto-content">
                 {/* Columna Izquierda - Imágenes */}

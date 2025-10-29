@@ -18,14 +18,16 @@ const ProductCard = ({ producto }) => {
         vendedor = {}
     } = producto;
 
+
+    //console.log(vendedor);
     const nombreVendedor = vendedor?.nombre || 'Sin Vendedor';
 
     const [imageError, setImageError] = useState(false);
 
     const MONEDAS = {
-        PESO_ARG: 'ARS',
-        DOLAR_USA: 'USD',
-        REAL: 'BRL',
+        PESO_ARG: 'PESOS_ARG',
+        DOLAR_USA: 'DOLAR_USA',
+        REAL: 'REAL',
     };
 
     const formatPrecio = (precio, moneda) => {

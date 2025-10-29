@@ -18,13 +18,15 @@ export const getUser = (id) => {
             return response.data;
         })
         .catch(error => {
-            console.error('Error al obtener el vendedor:', error);
+            console.error(`Error al obtener el vendedor ${id}:`, error);
             throw error;
         });
 };
 
 
-export const getAllVendedores = (id) => {
+export const getAllVendedores = () => {
+    //const path=`${API_BASE_URL}/vendedores`;
+    //console.log(path);
     return axios.get(`${API_BASE_URL}/usuarios/vendedores`)
         .then((response) => response.data)
         .catch((error) => {

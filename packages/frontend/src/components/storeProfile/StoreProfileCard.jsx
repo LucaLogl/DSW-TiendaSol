@@ -4,6 +4,10 @@ import StoreInfo from './StoreInfo';
 import StoreStats from './StoreStats';
 
 export default function StoreProfileCard({ user }) {
+    const stats = {
+        productosVendidos: user.productosVendidos,
+        productosActivos: user.productosActivos
+    };
     return (
         <div className="store-profile-container">
             <div className="store-profile-card">
@@ -14,7 +18,7 @@ export default function StoreProfileCard({ user }) {
                         email={user?.email}
                         //location={user?.direccion.calle + ', ' + user?.direccion.ciudad}
                     />
-                    <StoreStats stats={user?.stats} />
+                    <StoreStats stats={stats} />
                 </div>
             </div>
         </div>

@@ -3,7 +3,7 @@ import { Mail, MapPin } from 'lucide-react';
 import "./StoreProfileCard.css";
 
 export default function StoreInfo({ nombre, initials, email, location, manager }) {
-    console.log("StoreInfo props:", { nombre, initials, email, location, manager });
+    //console.log("StoreInfo props:", { nombre, initials, email, location, manager });
 
     return (
         <div className="store-info">

@@ -91,7 +91,8 @@ export class ProductosRepository extends Repository {
             if (maxPrecio !== undefined) filtrado.precio.$lte = maxPrecio;
         }
 
-        return this.model.find(filtrado, null, null);
+        return this.model.find(filtrado, null, null)
+            .populate('vendedor');
     }
 
     contarProductosActivos(idUsuario) {

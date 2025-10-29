@@ -109,7 +109,6 @@
 
 /* === TARJETAS DE TIENDAS === */
 
-/* Grid de resultados */
 .tiendas-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
@@ -119,7 +118,6 @@
     justify-content: center;
 }
 
-/* Tarjeta de tienda */
 .tienda-card {
     width: 100%;
     max-width: 320px;
@@ -138,14 +136,12 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Estructura de la tarjeta */
 .tienda-struct {
     display: flex;
     flex-direction: column;
     height: 100%;
 }
 
-/* Imagen de la tienda */
 .tienda-image {
     width: 100%;
     height: 200px;
@@ -154,7 +150,6 @@
     display: block;
 }
 
-/* Información de la tienda */
 .tienda-info {
     padding: 20px;
     display: flex;
@@ -163,7 +158,6 @@
     flex: 1;
 }
 
-/* Nombre de la tienda */
 .tienda-name {
     font-size: 18px;
     font-weight: 700;
@@ -172,7 +166,6 @@
     line-height: 1.3;
 }
 
-/* Categoría */
 .tienda-category {
     font-size: 12px;
     color: #FF6B35;
@@ -182,7 +175,6 @@
     margin-bottom: 4px;
 }
 
-/* Descripción */
 .tienda-description {
     font-size: 13px;
     color: #6b7280;
@@ -190,7 +182,6 @@
     margin: 4px 0 8px 0;
 }
 
-/* Rating */
 .tienda-rating {
     display: flex;
     align-items: center;
@@ -205,22 +196,45 @@
     letter-spacing: 2px;
 }
 
-/* Estadísticas de la tienda */
 .tienda-statistics {
     display: flex;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
-    margin: 8px 0 12px 0;
-    gap: 8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
 }
+
+.tienda-stat-row {
+    display: flex;
+    gap: 2rem;
+}
+
+.tienda-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: black;
+}
+
+.tienda-stat-number {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #6B7280;
+}
+
+.tienda-stat-desc {
+    font-size: 1.1rem;
+    color: #6B7280;
+    margin-top: 4px;
+}
+
+
 
 .tienda-statistics > span {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 11px;
+    font-size: 16px;
     color: #9ca3af;
     text-transform: uppercase;
     letter-spacing: 0.3px;

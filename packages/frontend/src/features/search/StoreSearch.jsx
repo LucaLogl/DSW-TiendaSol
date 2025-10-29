@@ -35,7 +35,8 @@ const StoreSearch = () => {
     const fetchVendedores = () => {
         return getAllVendedores()
             .then((vendedores) => {
-                setTiendas(vendedores);
+                const vendedoresFiltrados = vendedores.filter((vendedor) => vendedor.nombre.toLowerCase().includes(searchText.toLowerCase()));
+                setTiendas(vendedoresFiltrados);
                 setCurrentPage(1);
             })
             .catch((error) => console.log(error));
@@ -52,7 +53,7 @@ const StoreSearch = () => {
                 <TiendasSearchBar
                     onSearch={(text) => {
                         setSearchText(text);
-                        
+
                     }}
                 />
             </div>

@@ -85,21 +85,24 @@ const ProductSearch = () => {
                 setMaxPrice={setMaxPrice}
                 sortBy={sortBy}
                 setSortBy={setSortBy}
-                moneda={setMoneda}
+                moneda={moneda}
+                setMoneda={setMoneda}
                 loading={loading}
                 totalProductos={totalProductos}
                 error={error}
                 fetchProductos={fetchProductos}
             />
 
-            <GridProductos
-                productos={productos}
-                loading={loading}
-                error={error}
-                totalPages={totalPages}
-                currentPage={currentPage}
-                onPageChange={setCurrentPage}
-            />
+            <div className={"grid-container"}>
+                <GridProductos
+                    productos={productos}
+                    loading={loading}
+                    error={error}
+                    totalPages={totalPages}
+                    currentPage={currentPage}
+                    onPageChange={setCurrentPage}
+                />
+            </div>
         </div>
     );
 };

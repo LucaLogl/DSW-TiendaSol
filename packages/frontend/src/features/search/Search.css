@@ -1,10 +1,14 @@
 /* Contenedor principal */
 .productos-search-container {
     min-height: 100vh;
-    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-white) 100%);
     padding: 40px 20px;
 }
 
+.grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 1.3rem;
+}
 /* Grid de productos */
 .products-grid {
     display: grid;
@@ -306,9 +310,9 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 /* === CONTENEDOR PRINCIPAL === */
 .store-search-page {
     max-width: 1400px;
-    margin: 0 auto;
+    margin: 1.5rem auto;
     padding: 40px 20px;
-    background-color: #f8f9fa;
+    background-color: rgba(256, 256, 256, 0.7);
     min-height: 100vh;
 }
 

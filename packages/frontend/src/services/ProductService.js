@@ -34,8 +34,8 @@ export const fetchProductosDeVendedor = (idVendedor, filtros = {}) => {
     return axios
         .get(`${API_BASE_URL}/usuarios/vendedores/${idVendedor}`, { params: filtros })
         .then((response) => {
-            console.log("Filtros que se enviarán al backend:", response.data);
-            console.log("Filtros enviados:", filtros);
+            //console.log("Filtros que se enviarán al backend:", response.data);
+            //console.log("Filtros enviados:", filtros);
             console.log("URL que se está llamando:", `${API_BASE_URL}/usuarios/vendedores/${idVendedor}`, filtros);
             return response.data
         })

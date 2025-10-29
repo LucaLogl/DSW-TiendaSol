@@ -95,8 +95,20 @@ export class UsuariosService {
     }
 
     obtenerTodos(tipoUsuario) {
-        return this.usuariosRepository.obtenerTodosPorTipo(tipoUsuario)
-            .then(usuarios => usuarios);
+        return this.usuariosRepository.obtenerTodos(tipoUsuario)
+            .then(usuarios => {
+                if (!usuarios || usuarios.length === 0) {
+                    throw new ErrorNotFound('No se encontraron usuarios.');
+                }
+                return Promise.all(usuarios.map(usuario =>
+                    Promise.all([
+                        this.calcularProductosActivosUsuario(usuario._id),
+                        this.calcularProductosVendidosUsuario(usuario._id)
+                    ]).then(([cantProdsActivos, cantProdsVendidos]) =>
+                        new UsuarioDTO(usuario, cantProdsActivos, cantProdsVendidos)
+                    )
+                ));
+            });
     }
 
 

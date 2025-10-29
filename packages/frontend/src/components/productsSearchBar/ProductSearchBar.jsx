@@ -1,6 +1,7 @@
 import { Package } from 'lucide-react';
 import './ProductSearchBar.css';
 import { SearchButton } from "../buttons/SearchButton.jsx";
+import {FaCross} from "react-icons/fa";
 
 const ProductSearchBar = ({
                               searchTerm,
@@ -87,9 +88,9 @@ const ProductSearchBar = ({
                         className="currency-select"
                         disabled={loading}
                     >
-                        <option value="ARS">ARS (Peso Argentino)</option>
-                        <option value="USD">USD (Dólar)</option>
-                        <option value="BRL">BRL (Real)</option>
+                        <option value="PESOS_ARG">ARS (Peso Argentino)</option>
+                        <option value="DOLAR_USA">USD (Dólar Estadounidense)</option>
+                        <option value="REAL">Real (Brasil)</option>
                     </select>
                 </div>
 
@@ -108,7 +109,8 @@ const ProductSearchBar = ({
             {/* Error */}
             {error && !loading && (
                 <div className="error-state">
-                    <p>❌ {error}</p>
+                    <FaCross size={16}  />
+                    {error}
                     <button onClick={fetchProductos} className="retry-btn">
                         Intentar de nuevo
                     </button>

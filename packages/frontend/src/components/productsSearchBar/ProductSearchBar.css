@@ -4,6 +4,7 @@
     gap: 1rem;
     padding: 0.7rem;
     background-color: var(--primary-white);
+    color: #000000;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -18,6 +19,20 @@
     padding-left: 0.75rem;
 }
 
+.search-icon {
+    width: 20px;
+    height: 20px;
+    fill: #ff6600;
+}
+
+.search-header .search-icon {
+    flex-shrink: 0;
+    color: #ff6600;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+}
+
 .results-count {
     margin-left: auto;
     font-size: 0.875rem;
@@ -30,23 +45,35 @@
     gap: 1rem;
 }
 
-.search-input, .price-input, .sort-select {
+.search-input, .price-input, .sort-select, .currency-select {
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
     border: 1px solid #d1d5db;
     font-size: 0.875rem;
     width: 100%;
+    background-color: var(--primary-white);
 }
+.search-input:focus, .price-input:focus, .sort-select:focus, .currency-select:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 0 2px rgba(255, 102, 0, 0.3);
+}
+
 
 .price-filters {
     display: flex;
     gap: 0.5rem;
 }
 
-.sort-control {
+.sort-control, .currency-control {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+}
+.sort-select, .currency-select {
+    cursor: pointer;
+    background-color: var(--primary-white);
+    color: #000000;
 }
 
 .loading-state {

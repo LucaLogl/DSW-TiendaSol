@@ -8,19 +8,30 @@ const TiendaCard = ({tienda}) => {
         <div key={tienda.id} className="tienda-card">
             <div className="tienda-struct">
                 <img
-                    src={tienda.imagen || "../../assets/logo-color.png"}
+                    src={tienda.imagenPerfil || "../../assets/logo-color.png"}
                     alt={tienda.nombre}
                     className="tienda-image"
                 />
                 <div className="tienda-info">
                     <h3 className="tienda-name">{tienda.nombre}</h3>
                     <div className="tienda-statistics">
-                        <span className="tienda-products"> {tienda.products} </span>
-                        <span className="tienda-ventas"> {tienda.ventas}</span>
-                        <span className="tienda-anioInicio">{new Date(tienda.fecha).getFullYear()}</span>
+
+                        <div className="tienda-stat-row">
+                            <div className="tienda-stat">
+                                <p className="tienda-stat-number">{tienda.productosActivos}</p>
+                                <p className="tienda-stat-desc">Productos activos</p>
+                            </div>
+
+                            <div className="tienda-stat">
+                                <p className="tienda-stat-number">{tienda.productosVendidos}</p>
+                                <p className="tienda-stat-desc">Productos vendidos</p>
+                            </div>
+                        </div>
+
                     </div>
+
                     <div className="tienda-details">
-                        <span className="tienda-ubicacion">{tienda.ubicacion}</span>
+                        <span className="tienda-ubicacion">{tienda.direccion}</span>
 
                     </div>
                     <div className="ver-tienda">

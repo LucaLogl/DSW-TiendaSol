@@ -25,11 +25,8 @@ export class UsuariosRepository extends Repository {
     }
 
     obtenerTodos(tipo) {
-        const filtro = {
-            tipo: tipo,
-        };
-
-        return this.model.find(filtro, null, null);
+        const filtro = {tipo: tipo,};
+        return this.model.find(filtro);
     }
 }
 

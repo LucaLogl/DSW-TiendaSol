@@ -17,8 +17,8 @@ export const mockUsuarios = [
         fechaAlta: new Date("2024-03-12"),
         pedidosRealizados: 15,
         stats: {
-            "totalSales": 1500,
-            "activeProducts": 300,
+            "productosVendidos": 1500,
+            "productosActivos": 300,
             "rating": 4.9
         },
         categoria: "Tecnología",

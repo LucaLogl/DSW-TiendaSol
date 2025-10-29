@@ -2,6 +2,7 @@ import { useState } from "react";
 import {FaSearch } from "react-icons/fa";
 import {Button, TextField} from "@mui/material";
 import {SearchButton} from "../buttons/SearchButton.jsx";
+import "./TiendasSearchBar.css";
 
 const TiendasSearchBar = ({ onSearch }) => {
 
@@ -10,15 +11,15 @@ const TiendasSearchBar = ({ onSearch }) => {
     return (
         <div className="tiendas-search">
             <div className="search-field">
-                <label className="field-label">Nombre de la tienda</label>
+                <h1 className="field-label-store">Nombre de la tienda</h1>
             </div>
 
             <div className="input-wrapper">
-                <TextField
+                <input
+                    className={"input-text"}
+                    type="text"
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
-                    fullWidth
-                    variant="standard"
                     placeholder="¿Qué tienda quieres buscar?"
                 />
             </div>
