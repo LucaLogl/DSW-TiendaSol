@@ -5,12 +5,18 @@ import { useCart } from "../../contexts/CartContext.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import ItemCarrito from "../../components/itemCarrito/ItemCarrito.jsx";
 import DireccionEntregaCard from "../../components/direccionEntregaCard/DireccionEntregaCard.jsx";
+import {useState} from "react";
+
+import ModalConfirm from "../../components/modalConfirm/ModalConfirm.jsx";
+
 import "./Carrito.css";
 
 const Carrito = () => {
     const { carrito, total, agregarProducto, eliminarProducto, actualizarCantidad } = useCart();
     const { user } = useAuth();
     const navigate = useNavigate();
+
+    const [openConfirm, setOpenConfirm] = useState(false);
 
     const handleCantidadChange = (productoId, nuevaCantidad) => {
         const cantidadNum = Number(nuevaCantidad) || 0;
@@ -44,8 +50,16 @@ const Carrito = () => {
         }
 
         // Redirigimos a la pantalla de confirmación de pedido
-        navigate("/pedido/confirmar");
+        handleOpenConfirm();
     };
+
+    const handleOpenConfirm = () => {
+        setOpenConfirm(true);
+    }
+
+    const handleCloseConfirm = () => {
+        setOpenConfirm(false);
+    }
 
    // const itemsCarrito = Array.from(carrito.values());
     const itemsCarrito = carrito;
@@ -115,6 +129,10 @@ const Carrito = () => {
                 >
                     Realizar Pedido
                 </button>
+
+                <ModalConfirm open={openConfirm} handleClose={handleCloseConfirm} />
+
+
             </div>
         </div>
     );

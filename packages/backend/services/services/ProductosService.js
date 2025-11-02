@@ -59,7 +59,8 @@ export class ProductosService{
 
 
     obtenerUsuario(id) {
-        return usuariosService.obtenerUsuario(id);
+        return import("./UsuariosService.js")
+            .then(module => module.usuariosService.obtenerPor(id));
     }
 
     actualizarStock(items) {

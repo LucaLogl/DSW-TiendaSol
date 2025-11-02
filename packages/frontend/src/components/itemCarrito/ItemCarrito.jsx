@@ -13,7 +13,6 @@ const ItemCarrito = ({ producto, cantidad, onCantidadChange, onEliminar }) => {
         }
     };
 
-    console.log(producto);
     const precioTotal = producto?.precio * cantidad;
 
     return (

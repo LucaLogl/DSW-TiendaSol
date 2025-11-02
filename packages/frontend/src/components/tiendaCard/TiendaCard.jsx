@@ -31,7 +31,7 @@ const TiendaCard = ({tienda}) => {
                     </div>
 
                     <div className="tienda-details">
-                        <span className="tienda-ubicacion">{tienda.direccion}</span>
+
 
                     </div>
                     <div className="ver-tienda">

@@ -11,13 +11,7 @@ const StoreSearch = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [searchText, setSearchText] = useState("");
     const itemsPerPage = 6;
-/*
-    useEffect(() => {
-        getVendedores("")
-            .then((stores) => setTiendas(stores))
-            .catch((error) => console.log(error));
-    }, []);
-*/
+
 
 
     const totalPages = Math.ceil(tiendas.length / itemsPerPage);

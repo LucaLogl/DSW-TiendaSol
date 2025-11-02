@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import CancelButton from "../../components/buttons/CancelButton.jsx";
 import SubmitButton from "../../components/buttons/SubmitButton.jsx";
 import { FaPlus } from 'react-icons/fa';
+import ModalConfirm from "../../components/modalConfirm/ModalConfirm.jsx";
 
 const CrearProducto = () => {
     const [formData, setFormData] = useState({
@@ -15,6 +16,9 @@ const CrearProducto = () => {
         moneda: "PESOS_ARG",
         imagenes: [],
     });
+
+    const [openConfirm, setOpenConfirm] = useState(false);
+    const [nuevoProductoId, setNuevoProductoId] = useState(null);
 
     const navigate = useNavigate();
 
@@ -40,13 +44,18 @@ const CrearProducto = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Producto creado:", formData);
-        navigate("/", { replace: true });
+
+        setNuevoProductoId(1);
+        setOpenConfirm(true);
     };
 
     const handleCancel = () => {
         navigate("/");
     };
+
+    const handleCloseConfirm = () => {
+        setOpenConfirm(false);
+    }
 
     return (
         <div
@@ -252,6 +261,13 @@ const CrearProducto = () => {
                             aria-label="Crear nuevo producto"
                         />
                     </div>
+                    {/* MODAL de Confirmación */}
+                    <ModalConfirm
+                        open={openConfirm}
+                        handleClose={handleCloseConfirm}
+                        context="producto"
+                        navigateTo={`/productos/${nuevoProductoId ?? ""}`}
+                    />
                 </form>
             </div>
         </div>

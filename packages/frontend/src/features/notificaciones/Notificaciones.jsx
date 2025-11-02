@@ -19,12 +19,13 @@ export default function Notificaciones() {
         if (!id) return;
 
         Promise.all([
-            getNotificacionesSinLeerMock(id),
-            getNotificacionesLeidasMock(id)
+            getNotificacionesSinLeerMock("1"),
+            getNotificacionesLeidasMock("1")
         ])
             .then(([sinLeer, leidas]) => {
                 setNotificacionesSinLeer(sinLeer);
                 setNotificacionesLeidas(leidas);
+                    setUnreadCount(sinLeer.length);
             })
             .catch(err => console.error("Error al cargar notificaciones:", err));
     }, [id]);

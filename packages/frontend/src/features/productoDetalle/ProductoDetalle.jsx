@@ -100,7 +100,7 @@ const ProductoDetalle = () => {
                         {/* Botones de Acción */}
                         <div className="producto-acciones">
                             <button className="btn-agregar-carrito" onClick={handleAgregarCarrito}>
-                                🛒 Agregar al Carrito
+                                 Agregar al Carrito
                             </button>
                             <button className="btn-comprar-ahora" onClick={handleComprarAhora}>
                                 Comprar Ahora

@@ -16,6 +16,16 @@ export const getUser = (id) => {
         });
 };
 
+export const getUserMock = (id) => {
+    return axios
+        .get(`${API_BASE_URL}/usuarios/69078396ddf6032d0d2268a5`)
+        .then((response) => response.data)
+        .catch(error => {
+            console.error(`Error al obtener el vendedor ${id}:`, error);
+            throw error;
+        });
+}
+
 
 export const createUser = (formData) => {
     const userRole = formData.get('tipo')?.toLowerCase() + 'es';
