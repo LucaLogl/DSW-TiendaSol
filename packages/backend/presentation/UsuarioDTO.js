@@ -1,15 +1,26 @@
 
 export class UsuarioDTO {
-    constructor ({id, nombre, email, tipo, direccion, imagenPerfil, fechaAlta, telefono}, productosActivos, productosVendidos) {
-        this.id = id;
-        this.nombre = nombre;
-        this.email = email;
-        this.tipo = tipo;
-        this.direccion = direccion;
-        this.imagenPerfil = imagenPerfil;
-        this.fechaAlta = fechaAlta;
-        this.telefono = telefono;
-        this.productosActivos = productosActivos;
-        this.productosVendidos = productosVendidos;
-    }
+    constructor(usuario, productosActivos, productosVendidos) {
+        this.id = usuario._id;
+        this.nombre = usuario.nombre;
+        this.telefono = usuario.telefono;
+        this.tipo = usuario.tipo;
+        this.fechaAlta = usuario.fechaAlta;
+        this.imagenPerfil = usuario.imagenPerfil || null;
+        this.direccion = {
+            calle: usuario.direccion.calle,
+            altura: usuario.direccion.altura,
+            codigoPostal: usuario.direccion.codigoPostal,
+            descripcion: usuario.direccion.descripcion || null,
+            ubicacion: {
+                ciudad: usuario.direccion.ubicacion.ciudad,
+                provincia: usuario.direccion.ubicacion.provincia,
+                pais: usuario.direccion.ubicacion.pais
+            },
+        },
+        this.productosActivos = productosActivos,
+        this.productosVendidos = productosVendidos
+    };
 }
+
+

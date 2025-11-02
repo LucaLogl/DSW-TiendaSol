@@ -13,17 +13,20 @@ export class UsuariosController {
 
     crearUsuario = (req, res, next) => {
         const body = req.body;
+
         const data = this.mapper.schemaOf(body, usuarioSchema);
 
-        //this.validator.checkBodyCrearUsuario(data, tipo); // Verificar unico username por rol?
-        this.usuariosService.crearUsuario(data)
+        this.validator.checkBodyCrearUsuario(data)
+            .then(() => {
+                return this.usuariosService.crearUsuario(data);
+            })
             .then(usuario => {
                 res.status(201).json(usuario);
             })
             .catch(error => {
                 next(error);
             });
-    }
+    };
 
     getPedidosDeUsuario = (req, res, next) => {
 
@@ -102,13 +105,15 @@ export class UsuariosController {
             .catch(error => next(error));
     };
 
-    obtenerUsuario = (req, res, next) => {
+    obtenerUsuarioPorID = (req, res, next) => {
         const idUsuario = req.params.idUsuario;
 
-        this.usuariosService.obtenerUsuario(idUsuario)
+        this.usuariosService.obtenerPor(idUsuario)
             .then(usuario => res.status(200).json(usuario))
             .catch(error => next(error));
     }
+
+
 
     obtenerVendedores = (req, res, next) => {
         this.usuariosService.obtenerTodos("VENDEDOR")

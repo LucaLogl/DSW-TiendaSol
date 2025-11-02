@@ -21,14 +21,21 @@ const coordenadasSchema = z.object({
 });
 */
 
+const ubicacionSchema = z.object({
+    ciudad: z.string().min(1),
+    provincia: z.string().min(1),
+    pais: z.string().min(1),
+});
+
 const direccionEntregaSchema = z.object({
     calle: z.string().min(1),
     altura: z.number(),
     codigoPostal: z.string().min(1),
-    ciudad: z.string().min(1),
-    provincia: z.string().min(1),
-    pais: z.string().min(1)
+    ubicacion: ubicacionSchema,
+    descripcion: z.string().optional(),
 }).loose();
+
+
 
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
 
@@ -40,13 +47,23 @@ export const pedidoSchema = z.object({
     direccionEntrega: direccionEntregaSchema
 }).loose();
 
+
+const credencialesSchema = z.object({
+        email: z.string().min(1),
+        password: z.string().min(6),
+    }
+);
+
 export const usuarioSchema = z.object({
     nombre: z.string().min(1),
-    email: z.string().min(1),
     telefono: z.number().min(1),
     tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"]),
-    imagenPerfil: z.string().max(1).optional(),
+    direccion: direccionEntregaSchema,
+    imagenPerfil: z.string().min(1).optional(),
+    credenciales: credencialesSchema
 });
+
+
 export const productoSchema = z.object({
     vendedor: z.string().min(1),
     nombre: z.string().min(1),

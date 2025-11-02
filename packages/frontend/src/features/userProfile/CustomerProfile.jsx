@@ -10,11 +10,11 @@ import {getUserData} from "../../services/UsersService.js";
 
 const CustomerProfile = () => {
     const [loading, setLoading] = useState(true);
-    const [profile, setProfile] = useState(null);
+    const { profile } = useAuth();
     const { id } = useParams();
 
     useEffect(() => {
-        getUserData(id)
+        getUser(id)
             .then((data) => {
                 setProfile(data);
                 setLoading(false);

@@ -5,6 +5,7 @@ import { UsuariosService } from "../services/services/UsuariosService.js";
 import {ProductosService} from "../services/services/ProductosService.js";
 import {TipoUsuario} from "../domain/usuario/TipoUsuario.js";
 import {NotificacionService} from "../services/services/NotificacionService.js";
+import {CredencialesService} from "../services/services/CredencialesService.js";
 
 export class Validator {
 
@@ -14,6 +15,7 @@ export class Validator {
         this.pedidosService = PedidosService.instance();
         this.productosService = ProductosService.instance();
         this.notificacionService = NotificacionService.instance();
+        this.credencialesService = CredencialesService.instance();
     }
 
     static instance() {
@@ -77,6 +79,30 @@ export class Validator {
 
     checkObtenerProductos(idUsuario) {
         return this.validarUsuario(idUsuario);
+    }
+
+    checkBodyCrearUsuario(data) {
+        const numTelefono = data.telefono;
+        const numStr = numTelefono.toString();
+
+        if (isNaN(numTelefono)) {
+            throw new ErrorForbidden(`ERROR: El número de teléfono '${data.telefono}' no es numérico.`);
+        }
+
+        if (numStr.length !== 10) {
+            throw new ErrorForbidden(`ERROR: El número de teléfono '${data.telefono}' debe tener 10 dígitos.`);
+        }
+
+        if (!numStr.startsWith("11")) {
+            throw new ErrorForbidden(`ERROR: El número de teléfono '${data.telefono}' debe comenzar con '11'.`);
+        }
+
+        return this.credencialesService.yaExisteUsuarioMail(data.credenciales.email, data.tipo)
+            .then(existe => {
+                if (existe) {
+                    throw new ErrorForbidden(`ERROR: Ya existe un usuario con este email '${data.credenciales.email}' y rol '${data.tipo}'.`);
+                }
+            });
     }
 
     conseguirUsuario(idUsuario) {

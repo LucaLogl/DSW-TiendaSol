@@ -1,12 +1,12 @@
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 import {tipoUsuarioEnum} from "./TipoUsuario.js";
+import {schemaDireccionEntrega} from "../pedido/DireccionEntrega.js";
 
 export class Usuario {
 
-    constructor({nombre, email, telefono, tipo, direccion,imagenPerfil}) {
+    constructor({nombre, telefono, tipo, direccion,imagenPerfil}) {
         this.nombre = nombre;
-        this.email = email;
         this.telefono = telefono;
         this.tipo = tipo;
         this.fechaAlta = new Date(Date.now());
@@ -14,7 +14,7 @@ export class Usuario {
         this.imagenPerfil = imagenPerfil;
     }
 
-    static obtenerUsuario({nombre, email, telefono, tipo, fechaAlta, direccion}) {
+    static obtenerUsuario({nombre, telefono, tipo, fechaAlta, direccion}) {
         return new Usuario({nombre, email, telefono, tipo, fechaAlta, direccion, imagenPerfil});
     }
 
@@ -22,11 +22,10 @@ export class Usuario {
 
 export const schemaUsuario = new Schema({
     nombre: {type: String, required: true},
-    email: {type: String, required: true},
     telefono: {type: Number, required: false},
     tipo: {type: String, enum: tipoUsuarioEnum, required: true},
     fechaAlta: {type: Date, required: true},
-    direccion: {type: Schema.Types.ObjectId, ref: 'DireccionEntrega', required: true},
+    direccion: {type: schemaDireccionEntrega, required: true},
     imagenPerfil: {type: String, required: false}
 });
 

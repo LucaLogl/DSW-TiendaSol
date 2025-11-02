@@ -29,8 +29,7 @@ export default function usuariosRoutes(){
     router.get(path + "/:idUsuario/notificaciones", controller.obtenerNotificacionesDeUsuario);
 
     // Obtener un usuario por ID
-    router.get(path + "/:idUsuario", controller.obtenerUsuario);
-
+    router.get(path + "/:idUsuario", controller.obtenerUsuarioPorID);
 
 
     return router;

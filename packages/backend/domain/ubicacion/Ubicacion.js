@@ -1,5 +1,4 @@
-import {schemaCoordenadas} from "./Coordenadas.js";
-import {schemaUbicacionMapa} from "./UbicacionMapa.js";
+
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 

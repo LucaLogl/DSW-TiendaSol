@@ -1,0 +1,141 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FaUser, FaEnvelope, FaPhoneAlt, FaLock } from 'react-icons/fa';
+import FormInput from "./FormInput";
+import RoleSelector from "./RoleSelector";
+import InteractiveMap from "./mapaInteractivo/MapaInteractivo.jsx";
+import "./Auth.css";
+import ProfileUpload from './profileUpload/ProfileUpload.jsx';
+import { createUser } from "../../services/UsersService.js";
+import Modal from "../commons/Modal.jsx";
+
+const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChange, setFormData }) => {
+
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    const [showModal, setShowModal] = useState(false);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError(null);
+
+        const formDataToSend = new FormData();
+        formDataToSend.append("nombre", formData.nombre);
+        formDataToSend.append("tipo", formData.tipo.toUpperCase());
+        formDataToSend.append("telefono", formData.telefono.replace(/\D/g, ''));
+        formDataToSend.append("calle", formData.direccion.calle);
+        formDataToSend.append("altura", formData.direccion.altura);
+        formDataToSend.append("codigoPostal", formData.direccion.codigoPostal);
+        formDataToSend.append("ciudad", formData.direccion.ciudad);
+        formDataToSend.append("provincia", formData.direccion.provincia);
+        formDataToSend.append("pais", formData.direccion.pais);
+        if (formData.imagenPerfil) formDataToSend.append("imagenPerfil", formData.imagenPerfil);
+        formDataToSend.append("email", credentials.email);
+        formDataToSend.append("password", credentials.password);
+
+        try {
+            await createUser(formDataToSend);
+            setShowModal(true);
+        } catch (err) {
+            setError("Error al crear usuario");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="auth-right" role="form" aria-label="Formulario de creación de cuenta">
+            {error && (
+                <div className="toast toast-error">
+                    {error}
+                    <span className="toast-close" onClick={() => setError(null)}>×</span>
+                </div>
+            )}
+
+            <div className="auth-form-container">
+                <h2 className="auth-title" id="register-title">Crear Cuenta</h2>
+                <p className="auth-subtitle">Completa tus datos para registrarte</p>
+
+                <form className="auth-form" onSubmit={handleSubmit}>
+                    <FormInput
+                        label="Nombre Completo"
+                        name="nombre"
+                        type="text"
+                        placeholder="Juan Pérez"
+                        value={formData.nombre}
+                        onChange={handleChange}
+                        Icon={FaUser}
+                        required
+                    />
+
+                    <FormInput
+                        label="Correo Electrónico"
+                        name="email"
+                        type="email"
+                        placeholder="ejemplo@correo.com"
+                        value={credentials.email}
+                        onChange={handleCredentialsChange}
+                        Icon={FaEnvelope}
+                        required
+                    />
+
+                    <RoleSelector formData={formData} setFormData={setFormData} />
+
+                    <FormInput
+                        label="Teléfono"
+                        name="telefono"
+                        type="text"
+                        placeholder="1112345678"
+                        value={formData.telefono}
+                        onChange={handleChange}
+                        Icon={FaPhoneAlt}
+                        required
+                    />
+
+                    <InteractiveMap
+                        formData={formData}
+                        setFormData={setFormData}
+                    />
+
+                    <ProfileUpload
+                        imagenPerfil={formData.imagenPerfil}
+                        setImagenPerfil={(file) => setFormData({ ...formData, imagenPerfil: file })}
+                    />
+
+                    <FormInput
+                        label="Contraseña"
+                        name="password"
+                        type="password"
+                        placeholder="••••••••"
+                        value={credentials.password}
+                        onChange={handleCredentialsChange}
+                        Icon={FaLock}
+                        required
+                    />
+
+                    <button type="submit" className="auth-btn" disabled={loading}>
+                        {loading ? "Creando cuenta..." : "Crear Cuenta"}
+                        {loading && <div className="spinner"></div>}
+                    </button>
+                </form>
+
+                <Modal
+                    show={showModal}
+                    onClose={() => setShowModal(false)}
+                    title="Registro exitoso"
+                >
+                    <p>¡Tu cuenta se creó correctamente!</p>
+                </Modal>
+
+                <div className="auth-divider"><span>o</span></div>
+
+                <p className="auth-switch">
+                    ¿Ya tienes una cuenta? <Link to="/login" className="auth-link">Inicia sesión aquí</Link>
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export default RightPanel;

@@ -10,7 +10,8 @@ export function additionalRoutes() {
         { path: "../docs/api-pedidos.json"},
         { path: "../docs/api-productos.json" },
         { path: "../docs/api-usuarios.json"},
-        { path: "../docs/api-notificaciones.json"}
+        { path: "../docs/api-notificaciones.json"},
+        { path: "../docs/api-credenciales.json"}
     ];
 
     // Leemos todos los JSON
@@ -21,7 +22,7 @@ export function additionalRoutes() {
             const combinedSwagger = {
                 openapi: "3.0.0",
                 info: {
-                    title: "API Combinada",
+                    title: "API Docs",
                     version: "1.0.0"
                 },
                 paths: {},

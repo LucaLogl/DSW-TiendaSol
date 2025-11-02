@@ -15,7 +15,6 @@ export class Repository {
         return this._singleton;
     }
 
-
     agregar(entity) {
         const entityModel = new this.model(entity);
         return entityModel.save();
@@ -32,8 +31,7 @@ export class Repository {
                 return result;
             });
     }
-
-
+    
     obtenerPorID(id) {
         return this.model.findById(id)
             .then(result => {
