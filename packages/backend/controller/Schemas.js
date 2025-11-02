@@ -67,12 +67,10 @@ export const usuarioSchema = z.object({
 export const productoSchema = z.object({
     vendedor: z.string().min(1),
     nombre: z.string().min(1),
-    titulo: z.string().min(1),
     descripcion: z.string().min(1),
     categorias: z.array(z.string().min(1)),
     precio: z.number().min(0),
     moneda: MonedasEnum,
     stock: z.number().min(0),
     imagenes: z.array(z.string().min(1)).optional(),
-    //archivo: z.string().min(1).optional(),
 });

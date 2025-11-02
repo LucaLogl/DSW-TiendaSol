@@ -4,6 +4,7 @@ import { FaBell } from "react-icons/fa";
 import { getNotificacionesSinLeerMock, getNotificacionesLeidasMock } from "../../services/NotificationsService.js"; // ajustá la ruta
 import NotificationsPanel from "../../components/notificationPanel/NotificationPanel.jsx";
 import NotificationDetail from "../../components/notificationDetail/NotificationDetail.jsx";
+import {useOutletContext} from "react-router-dom";
 import "./Notificaciones.css";
 
 export default function Notificaciones() {
@@ -11,6 +12,8 @@ export default function Notificaciones() {
     const [notificacionesSinLeer, setNotificacionesSinLeer] = useState([]);
     const [notificacionesLeidas, setNotificacionesLeidas] = useState([]);
     const [selectedNotification, setSelectedNotification] = useState(null);
+
+    const {unreadCount, setUnreadCount} = useOutletContext();
 
     useEffect(() => {
         if (!id) return;
@@ -35,6 +38,8 @@ export default function Notificaciones() {
             const updatedNotif = { ...notif, esLeida: true };
             setNotificacionesSinLeer(prev => prev.filter(n => n.id !== notif.id));
             setNotificacionesLeidas(prev => [updatedNotif, ...prev]);
+
+            setUnreadCount(unreadCount - 1);
         }
     };
 

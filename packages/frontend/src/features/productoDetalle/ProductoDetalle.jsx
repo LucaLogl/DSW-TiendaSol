@@ -74,7 +74,6 @@ const ProductoDetalle = () => {
                 <div className="producto-right">
                     <div className="producto-info-card">
                         <h1 className="producto-titulo">{producto.nombre}</h1>
-                        <p className="producto-descripcion-corta">{producto.titulo}</p>
 
                         {/* Precio */}
                         <div className="producto-precio-container">

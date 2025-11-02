@@ -10,7 +10,7 @@
 /* ===== CONTENEDOR PRINCIPAL ===== */
 .navbar-container {
     width: 100%;
-    max-width: 100%; /* Cambiado para usar todo el ancho */
+    max-width: 100%;
     height: 70px;
     display: flex;
     justify-content: space-between;
@@ -23,7 +23,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex: 0 0 auto; /* No crece ni se encoge */
+    flex: 0 0 auto;
 }
 
 .navbar-left img {
@@ -44,7 +44,7 @@
 
 /* ===== CENTRO ===== */
 .navbar-center {
-    flex: 1; /* Toma el espacio disponible */
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -92,7 +92,7 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    flex: 0 0 auto; /* No crece ni se encoge */
+    flex: 0 0 auto;
 }
 
 .navbar-right > * {
@@ -109,11 +109,63 @@
     font-size: 1.6rem;
     color: var(--primary-gray);
     transition: transform 0.2s ease, color 0.2s ease;
+    position: relative; /* Importante para el badge */
 }
 
 .nav-right-button:hover {
     transform: scale(1.1);
     color: var(--primary-yellow);
+}
+
+/* ===== ICON WITH BADGE ===== */
+.icon-with-badge {
+    position: relative;
+    display: inline-block;
+}
+
+/* ===== BADGE STYLES ===== */
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    padding: 0 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+/* Badge para notificaciones - Rojo */
+.badge-notifications {
+    background-color: #ef4444;
+    border: 2px solid var(--primary-white);
+}
+
+/* Badge para carrito - Naranja/Amarillo */
+.badge-cart {
+    background-color: #f97316;
+    border: 2px solid var(--primary-white);
+}
+
+/* Animación opcional cuando cambia el número */
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.badge.pulse {
+    animation: badgePulse 0.5s ease-in-out;
 }
 
 /* ===== PERFIL / POPOVER ===== */
@@ -172,5 +224,13 @@
     }
     .navbar-right {
         gap: 1rem;
+    }
+
+    .badge {
+        min-width: 18px;
+        height: 18px;
+        font-size: 10px;
+        top: -6px;
+        right: -6px;
     }
 }

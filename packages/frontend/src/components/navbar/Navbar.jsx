@@ -3,12 +3,15 @@ import logo from '../../assets/logo-color.png';
 import {Link, useNavigate} from "react-router-dom";
 import {FaBell, FaUserAlt, FaShoppingCart} from "react-icons/fa";
 import {useAuth} from "../../contexts/AuthContext.jsx";
+import {useCart} from "../../contexts/CartContext.jsx";
+import {fetchUnread} from "../../services/NotificationsService.js";
 import './Navbar.css';
 
 
-const Navbar = () => {
+const Navbar = ({unreadCount, setUnreadCount}) => {
 
     const {user, logout} = useAuth();
+    const {cart} = useCart();
     const navigate = useNavigate();
 
     const [profileOpen, setProfileOpen] = useState(false);
@@ -30,6 +33,26 @@ const Navbar = () => {
             document.removeEventListener("keydown", handleKey);
         };
     }, []);
+
+    const fetchUnreadCount = () => {
+        if (user && user.id) {
+            fetchUnread(user.id)
+                .then((notifs) => {
+                    setUnreadCount(notifs.length);
+                })
+                .catch((err) => {
+                    console.error("Error fetching unread notifications:", err);
+                });
+        } else {
+            setUnreadCount(0);
+        }
+    };
+
+    useEffect(() => {
+        fetchUnreadCount();
+    }, [user]);
+
+    const productsInCart = cart ? cart.length : 0;
 
     const handleLogout =  () => {
         try {

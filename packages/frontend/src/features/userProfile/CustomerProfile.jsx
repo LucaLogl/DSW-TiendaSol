@@ -3,10 +3,11 @@ import ProfileCard from '../../components/profileCard/ProfileCard.jsx';
 import PersonalInfo from '../../components/personalInfo/PersonalInfo';
 import Address from '../../components/address/Address.jsx';
 import {useParams} from "react-router-dom";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 import StoreProfileCard from "../../components/storeProfile/StoreProfileCard.jsx";
 import StoreInfoSection from "../../components/storeInfoSection/StoreInfoSection.jsx";
 import {CircularProgress} from "@mui/material";
-import {getUserData} from "../../services/UsersService.js";
+import {getUser} from "../../services/UsersService.js";
 
 const CustomerProfile = () => {
     const [loading, setLoading] = useState(true);

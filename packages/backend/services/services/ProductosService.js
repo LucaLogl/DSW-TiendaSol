@@ -40,7 +40,6 @@ export class ProductosService{
                 const nuevoProducto = new Producto(
                     vendedor,
                     body.nombre,
-                    body.titulo,
                     body.descripcion,
                     body.categorias,
                     body.precio,
