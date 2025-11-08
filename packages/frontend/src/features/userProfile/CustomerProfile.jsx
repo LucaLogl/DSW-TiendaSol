@@ -11,46 +11,24 @@ import {getUser} from "../../services/UsersService.js";
 
 const CustomerProfile = () => {
     const [loading, setLoading] = useState(true);
-    const { profile } = useAuth();
+    const { user } = useAuth();
     const { id } = useParams();
-
-    useEffect(() => {
-        getUser(id)
-            .then((data) => {
-                setProfile(data);
-                setLoading(false);
-            })
-            .catch((error) => {
-                setLoading(false); // incluso si falla, hay que cortar el loading
-            });
-    }, [id]);
-
-
-    if (loading) {
-        return (
-            <div className="spinner-container">
-                <CircularProgress size={60} />
-                <p>Cargando perfil...</p>
-            </div>
-
-        );
-    }
-
-    const tipoUser = profile?.tipo?.toLowerCase();
+    
+    const tipoUser = user?.tipo?.toLowerCase();
     if(tipoUser === "comprador"){
         return (
             <div className="container">
-                <ProfileCard user={profile} />
-                <PersonalInfo user={profile} />
-                <Address direccion={profile.direccion} />
+                <ProfileCard user={user} />
+                <PersonalInfo user={user} />
+                <Address direccion={user.direccion} />
             </div>
         );
     }else if(tipoUser === "vendedor"){
         return (
             <div className="container">
-                <StoreProfileCard user={profile} />
-                <StoreInfoSection user={profile} />
-                <Address direccion={profile.direccion} />
+                <StoreProfileCard user={user} />
+                <StoreInfoSection user={user} />
+                <Address direccion={user.direccion} />
             </div>
         );
     } else return <p> Tipo de Usuario no reconocido </p>;

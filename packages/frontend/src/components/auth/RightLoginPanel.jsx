@@ -30,10 +30,12 @@ const RightLoginPanel = ({ formData, setFormData, error, setError, navigate, aut
         setError("");
 
         getUsuarioPorDimensiones(formData.email, formData.password)
-            .then(userID =>{
-                console.log(userID)
-                getUser(userID)}
-            )
+            .then(userID => {
+                console.log("Respuesta completa de getUsuarioPorDimensiones:", userID);
+                const id = userID.usuario; // <-- verificá si realmente existe esta propiedad
+                console.log("ID extraído:", id);
+                return getUser(id);
+            })
                     .then(user => {
                         const userCompleto = { ...user, email: formData.email };
                         auth.login(userCompleto);
