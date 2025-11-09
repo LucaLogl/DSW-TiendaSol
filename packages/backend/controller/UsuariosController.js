@@ -1,6 +1,6 @@
 import {Validator} from "../validation/Validator.js";
 import {Mapper} from "./Mapper.js";
-import {UsuariosService} from "../services/services/UsuariosService.js";
+import { usuariosService } from "../services/factories/ServiceFactory.js";
 import {usuarioSchema} from "./Schemas.js";
 
 
@@ -8,7 +8,7 @@ export class UsuariosController {
     constructor() {
         this.mapper = new Mapper();
         this.validator = new Validator();
-        this.usuariosService = new UsuariosService();
+        this.usuariosService = usuariosService;
     }
 
     crearUsuario = (req, res, next) => {
@@ -45,7 +45,7 @@ export class UsuariosController {
 
     obtenerNotificacionesDeUsuario = (req, res, next) => {
         const idUsuario = req.params.idUsuario;
-        //Es una string o undefined. hay que hacerlo bool
+
         const estadoLeidaQuery = req.query.leida;
 
         let estadoLeidaFiltro = null;

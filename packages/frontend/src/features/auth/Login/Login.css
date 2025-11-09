@@ -1,3 +1,7 @@
+/* ================================
+   LOGIN STYLES
+   ================================ */
+
 .auth-container {
     display: flex;
     flex-direction: column;
@@ -5,7 +9,8 @@
     align-items: center;
     min-height: 100vh;
     padding: 20px;
-    box-sizing: border-box; /* ESTO ES LO NUEVO */
+    box-sizing: border-box;
+    background: transparent;
 }
 
 .auth-wrapper {
@@ -72,7 +77,6 @@
 .input-wrapper input {
     transition: all 0.3s ease, box-shadow 0.3s ease;
 }
-
 
 /* Responsive */
 @media (max-width: 768px) {

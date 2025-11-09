@@ -2,19 +2,20 @@ import {ProductosRepository} from "../../repository/ProductosRepository.js";
 import {Producto} from "../../domain/Producto.js";
 import {ProductoDTO} from "../../presentation/ProductoDTO.js";
 
-export class ProductosService{
+export class ProductosService {
 
-    constructor() {
+    constructor(usuariosService) {
 
         this.productosRepository = ProductosRepository.instance();
         this.defaultPage = 0;
         this.defaultSize = 10;
-    }
 
+    }
+/*
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
-    }
+    }*/
 
     existeProducto(idProducto) {
         return this.productosRepository.existe(idProducto);
@@ -59,8 +60,7 @@ export class ProductosService{
 
 
     obtenerUsuario(id) {
-        return import("./UsuariosService.js")
-            .then(module => module.usuariosService.obtenerPor(id));
+        return this.usuariosService.obtenerPor(id);
     }
 
     actualizarStock(items) {
@@ -110,4 +110,6 @@ export class ProductosService{
     }
 
 }
+
+
 

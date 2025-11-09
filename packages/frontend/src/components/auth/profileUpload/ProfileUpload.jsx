@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaLink } from "react-icons/fa";
+import { FaLink, FaUser } from "react-icons/fa";
 import FormInput from "../FormInput.jsx";
 import "./ProfileUpload.css";
 
@@ -9,7 +9,6 @@ const ProfileUpload = ({ imagenPerfil, setImagenPerfil }) => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    // Valida el formato y quita query params si es válido
     const validateImageUrl = (url) => {
         try {
             new URL(url);
@@ -57,11 +56,9 @@ const ProfileUpload = ({ imagenPerfil, setImagenPerfil }) => {
             setLoading(true);
             setImagenPerfil(cleanUrl);
 
-            // Intentar precargar imagen
             const img = new Image();
             img.src = cleanUrl;
 
-            // Función que garantiza que el spinner se vea al menos 1s
             const showForAtLeast = (callback) => {
                 const start = Date.now();
                 return () => {
@@ -93,64 +90,73 @@ const ProfileUpload = ({ imagenPerfil, setImagenPerfil }) => {
     }, [imagenPerfil]);
 
     return (
-        <div className="profile-upload" role="group" aria-label="Carga de imagen de perfil">
-            <FormInput
-                label="Imagen de perfil (opcional)"
-                name="imagenPerfil"
-                type="url"
-                placeholder="Pegá un enlace (https://...)"
-                value={imagenPerfil}
-                onChange={handleChange}
-                Icon={FaLink}
-                iconColor="var(--primary-blue)"
-                required={false}
-            />
+        <div className="profile-upload-row">
+            {/* Vista previa / Spinner / Placeholder */}
+            <div className="preview-wrapper" aria-label="Vista previa de imagen">
+                <AnimatePresence mode="wait">
+                    {loading && !error && (
+                        <motion.div
+                            key="loading"
+                            className="preview-circle spinner"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                        ></motion.div>
+                    )}
 
-            {error && (
-                <motion.p
-                    className="error-text"
-                    role="alert"
-                    aria-live="assertive"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                >
-                    {error}
-                </motion.p>
-            )}
+                    {!loading && !error && preview && (
+                        <motion.img
+                            key="preview"
+                            src={preview}
+                            alt="Vista previa de la imagen de perfil"
+                            className="preview-circle"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.25 }}
+                        />
+                    )}
 
-            <AnimatePresence mode="wait">
-                {loading && !error && (
-                    <motion.div
-                        key="loading"
-                        className="preview-container"
+                    {!loading && !preview && !error && (
+                        <motion.div
+                            key="placeholder"
+                            className="preview-circle placeholder"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                        >
+                            <FaUser size={32} color="#aaa" />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+
+            {/* Input y error */}
+            <div className="input-wrapper">
+                <FormInput
+                    label="Imagen de perfil (opcional)"
+                    name="imagenPerfil"
+                    type="url"
+                    placeholder="Pegá un enlace (https://...)"
+                    value={imagenPerfil}
+                    onChange={handleChange}
+                    Icon={FaLink}
+                    iconColor="var(--primary-blue)"
+                    required={false}
+                />
+                {error && (
+                    <motion.p
+                        className="error-text"
+                        role="alert"
+                        aria-live="assertive"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
                     >
-                        <div className="spinner" aria-live="polite" aria-busy="true"></div>
-                        <p className="loading-text">Cargando imagen...</p>
-                    </motion.div>
+                        {error}
+                    </motion.p>
                 )}
-
-                {!loading && !error && preview && (
-                    <motion.div
-                        key="preview"
-                        className="preview-container"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.25 }}
-                    >
-                        <img
-                            src={preview}
-                            alt="Vista previa de la imagen de perfil"
-                            className="preview-img"
-                        />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            </div>
         </div>
     );
 };

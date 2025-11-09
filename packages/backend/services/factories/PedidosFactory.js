@@ -3,12 +3,13 @@ import {DireccionEntrega} from "../../domain/pedido/DireccionEntrega.js";
 import {UbicacionService} from "../services/UbicacionService.js";
 import {ItemPedido} from "../../domain/pedido/ItemPedido.js";
 import {EstadoPedidosService} from "../services/EstadoPedidosService.js";
-import {ProductosService} from "../services/ProductosService.js";
+import {productosService} from "./ServiceFactory.js";
+import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
 
 export class PedidosFactory {
 
     constructor() {
-        this.productosService = ProductosService.instance();
+        this.productosService = productosService;
         this.ubicacionService = UbicacionService.instance();
         this.estadoPedidosService = EstadoPedidosService.instance();
     }
@@ -32,20 +33,17 @@ export class PedidosFactory {
 
 
     crearDireccionEntrega(direccion) {
-        return this.ubicacionService.obtenerUbicacion(
-            direccion.ciudad,
-            direccion.provincia,
-            direccion.pais
-        ).then(ubicacion => {
-            return new DireccionEntrega(
+
+        const ubicacion = new Ubicacion(direccion.ubicacion.ciudad, direccion.ubicacion.provincia, direccion.ubicacion.pais);
+
+        return new DireccionEntrega(
                 direccion.calle,
                 direccion.altura,
                 direccion.piso,
                 direccion.departamento,
                 direccion.codigoPostal,
-                ubicacion._id
-            );
-        });
+                ubicacion
+        );
     }
 
     instanciarPedido({ comprador, vendedor, items, total, moneda, direccionEntrega }) {

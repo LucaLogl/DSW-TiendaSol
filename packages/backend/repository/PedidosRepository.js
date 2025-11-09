@@ -42,5 +42,15 @@ export class PedidosRepository extends Repository {
             .then(pedido => pedido.populate(['items.producto', 'direccionEntrega.ubicacion']));
     }
 
+    obtenerCantPedidosDe(idUsuario) {
+        return this.model.countDocuments({
+            $or: [
+                { comprador: idUsuario },
+                { vendedor: idUsuario }
+            ]
+        });
+    }
+
+
 
 }

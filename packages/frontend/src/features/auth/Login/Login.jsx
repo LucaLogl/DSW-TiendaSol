@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import "./Auth.css";
+import "./Login.css";
 import { useNavigate } from "react-router-dom";
-import logo from '../../assets/logo-color.png';
-import { useAuth } from "../../contexts/AuthContext.jsx";
+import logo from '../../../assets/logo-color.png';
+import { useAuth } from "../../../contexts/AuthContext.jsx";
 import { motion } from "framer-motion";
-import LeftPanel from "../../components/auth/LeftPanel.jsx";
-import RightLoginPanel from "../../components/auth/RightLoginPanel.jsx";
-import FooterAuth from "../../components/auth/FooterAuth.jsx";
+import LeftPanel from "../../../components/auth/LeftPanel.jsx";
+import RightLoginPanel from "../../../components/auth/RightLoginPanel.jsx";
+import FooterAuth from "../../../components/auth/FooterAuth.jsx";
 
 const Login = () => {
     const [formData, setFormData] = useState({ email: "", password: "" });

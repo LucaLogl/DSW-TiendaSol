@@ -1,13 +1,12 @@
 import {UsuariosRepository} from "../../repository/UsuariosRepository.js";
 import {Usuario} from "../../domain/usuario/Usuario.js";
-import {PedidosService} from "./PedidosService.js";
 import {NotificacionService} from "./NotificacionService.js";
-import {ProductosService} from "./ProductosService.js";
 import {ErrorNotFound} from "../../validation/errores/ErrorNotFound.js";
-import {UsuarioDTO} from "../../presentation/UsuarioDTO.js";
+import {CompradorDTO} from "../../presentation/CompradorDTO.js";
 import {CredencialesService} from "./CredencialesService.js";
 import {DireccionEntrega} from "../../domain/pedido/DireccionEntrega.js";
 import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
+import {VendedorDTO} from "../../presentation/VendedorDTO.js";
 
 
 export class UsuariosService {
@@ -15,15 +14,39 @@ export class UsuariosService {
     constructor() {
         this.usuariosRepository = UsuariosRepository.instance();
         this.notificacionService = NotificacionService.instance();
-        this.productosService = ProductosService.instance();
-        this.pedidosService = PedidosService.instance();
+        this._productosService = null;
+        this._pedidosService = null;
         this.credencialesService = CredencialesService.instance();
     }
-
+/*
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
+    }*/
 
+    setPedidosService(pedidosService) {
+        console.log("seteado pedidos service")
+
+        this._pedidosService = pedidosService;
+    }
+
+    setProductosService(productosService) {
+        this._productosService = productosService;
+    }
+
+    get productosService() {
+        if (!this._productosService) {
+            // import dinámico o factory
+            throw new Error("ProductosService no inicializado");
+        }
+        return this._productosService;
+    }
+
+    get pedidosService() {
+        if (!this._pedidosService) {
+            throw new Error("PedidosService no inicializado");
+        }
+        return this._pedidosService;
     }
 
     crearUsuario(data) {
@@ -51,7 +74,7 @@ export class UsuariosService {
             .then(usuarioGuardado => {
                 return this.credencialesService.createCredentials(data.credenciales, usuarioGuardado._id)
                     .then(credencial => this.credencialesService.agregarCredencial(credencial))
-                    .then(() => this.usuarioToDTO(usuarioGuardado));
+                    .then(() => this.usuarioToDTO(usuarioGuardado, usuarioGuardado.tipo));
             })
             .catch(error => {
                 throw new Error('Error al crear el usuario: ' + error.message);
@@ -59,7 +82,7 @@ export class UsuariosService {
     }
 
     obtenerPor(id) {
-        return this.usuariosRepository.obtenerPorID(id).then(usuario => this.usuarioToDTO(usuario));
+        return this.usuariosRepository.obtenerPorID(id).then(usuario => this.usuarioToDTO(usuario, usuario.tipo));
     }
 
     existeUsuario(idUsuario) {
@@ -95,15 +118,20 @@ export class UsuariosService {
             });
     }
 
-    usuarioToDTO(usuario) {
-        return Promise.all([
-                    this.calcularProductosActivosUsuario(usuario._id),
-                    this.calcularProductosVendidosUsuario(usuario._id),
-                ]).then(([cantProdsActivos, cantProdsVendidos]) => {
-
-                    return new UsuarioDTO(usuario, cantProdsActivos, cantProdsVendidos);
+    usuarioToDTO(usuario, tipo) {
+        if (tipo === "COMPRADOR") {
+            return this.calcularPedidosUsuario(usuario._id)
+                .then(cantPedidosRealizados => {
+                    return new CompradorDTO(usuario, cantPedidosRealizados);
                 });
-
+        } else {
+            return Promise.all([
+                this.calcularProductosActivosUsuario(usuario._id),
+                this.calcularProductosVendidosUsuario(usuario._id),
+            ]).then(([cantProdsActivos, cantProdsVendidos]) => {
+                return new VendedorDTO(usuario, cantProdsActivos, cantProdsVendidos);
+            });
+        }
     }
 
 
@@ -114,6 +142,11 @@ export class UsuariosService {
 
     calcularProductosVendidosUsuario(idUsuario) {
         return this.productosService.contarProductosVendidosPor(idUsuario)
+            .then(cantidad => cantidad);
+    }
+
+    calcularPedidosUsuario(idUsuario){
+        return this.pedidosService.contarPedidosUsuario(idUsuario)
             .then(cantidad => cantidad);
     }
 
@@ -128,7 +161,7 @@ export class UsuariosService {
                         this.calcularProductosActivosUsuario(usuario._id),
                         this.calcularProductosVendidosUsuario(usuario._id)
                     ]).then(([cantProdsActivos, cantProdsVendidos]) =>
-                        new UsuarioDTO(usuario, cantProdsActivos, cantProdsVendidos)
+                        new CompradorDTO(usuario, cantProdsActivos, cantProdsVendidos)
                     )
                 ));
             });
@@ -138,5 +171,4 @@ export class UsuariosService {
 
 }
 
-export const usuariosService = UsuariosService.instance();
 

@@ -1,9 +1,20 @@
 import React from "react";
 import "./Auth.css";
 
-
-const FormInput = ({ label, name, type, placeholder, value, onChange, Icon, required, iconColor, error}) => (
-    <div className="form-group">
+const FormInput = ({
+                       label,
+                       name,
+                       type,
+                       placeholder,
+                       value,
+                       onChange,
+                       Icon,
+                       required,
+                       iconColor,
+                       error,
+                       className = ""
+                   }) => (
+    <div className={`form-group ${className}`}> {/* 👈 aplica la clase extra */}
         <label htmlFor={name}>{label}</label>
         <div className="input-wrapper">
             <input
@@ -14,11 +25,17 @@ const FormInput = ({ label, name, type, placeholder, value, onChange, Icon, requ
                 value={value}
                 onChange={onChange}
                 required={required}
+                aria-invalid={!!error}
+                aria-describedby={error ? `${name}-error` : undefined}
                 className={error ? "input-field-password input-error-password" : "input-field-password"}
             />
             {Icon && <Icon className="input-icon" color={iconColor || "#000"} />}
         </div>
-        {error && <p className="error-message-password">{error}</p>}
+        {error && (
+            <p id={`${name}-error`} className="error-message-password">
+                {error}
+            </p>
+        )}
     </div>
 );
 

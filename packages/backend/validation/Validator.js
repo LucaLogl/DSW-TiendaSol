@@ -1,19 +1,17 @@
 import { ErrorNotFound } from "./errores/ErrorNotFound.js";
 import { ErrorForbidden } from "./errores/ErrorForbidden.js";
-import { PedidosService } from "../services/services/PedidosService.js";
-import { UsuariosService } from "../services/services/UsuariosService.js";
-import {ProductosService} from "../services/services/ProductosService.js";
 import {TipoUsuario} from "../domain/usuario/TipoUsuario.js";
 import {NotificacionService} from "../services/services/NotificacionService.js";
 import {CredencialesService} from "../services/services/CredencialesService.js";
+import { usuariosService, pedidosService, productosService } from "../services/factories/ServiceFactory.js";
 
 export class Validator {
 
     constructor() {
 
-        this.usuariosService = UsuariosService.instance();
-        this.pedidosService = PedidosService.instance();
-        this.productosService = ProductosService.instance();
+        this.usuariosService = usuariosService;
+        this.pedidosService = pedidosService;
+        this.productosService = productosService;
         this.notificacionService = NotificacionService.instance();
         this.credencialesService = CredencialesService.instance();
     }

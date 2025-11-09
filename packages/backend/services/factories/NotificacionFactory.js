@@ -24,9 +24,9 @@ export class NotificacionFactory {
             `Total: $${pedido.total}. \n` +
             `Dirección de entrega: ${pedido.direccionEntrega.calle} ${pedido.direccionEntrega.altura}, ${pedido.direccionEntrega.codigoPostal}. \n` +
             [
-                pedido.direccionEntrega.ubicacion.ubicacionMapa.ciudad,
-                pedido.direccionEntrega.ubicacion.ubicacionMapa.provincia,
-                pedido.direccionEntrega.ubicacion.ubicacionMapa.pais
+                pedido.direccionEntrega.ubicacion.ciudad,
+                pedido.direccionEntrega.ubicacion.provincia,
+                pedido.direccionEntrega.ubicacion.pais
             ].filter(Boolean).join(', ');
 
         return new Notificacion(pedido._id, pedido.vendedor.id, mensaje);

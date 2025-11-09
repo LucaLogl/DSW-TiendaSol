@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import "./Auth.css";
-import logo from '../../assets/logo-color.png';
+import "./Register.css";
+import logo from '../../../assets/logo-color.png';
 
-import LeftPanel from "../../components/auth/LeftPanel.jsx";
-import RightPanel from "../../components/auth/RightPanel.jsx";
-import FooterAuth from "../../components/auth/FooterAuth.jsx";
+import HeaderPanel from "../../../components/auth/HeaderPanel.jsx";
+import RightPanel from "../../../components/auth/RightPanel.jsx";
+import FooterAuth from "../../../components/auth/FooterAuth.jsx";
 
 const Register = () => {
     const [passwordError, setPasswordError] = useState(null);
@@ -33,7 +33,7 @@ const Register = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        if ( name in formData.direccion || name in formData.direccion.ubicacion) {
+        if (name in formData.direccion || name in formData.direccion.ubicacion) {
             setFormData({
                 ...formData,
                 direccion: {
@@ -50,7 +50,6 @@ const Register = () => {
         }
     };
 
-
     const handleCredentialsChange = (e) => {
         const { name, value } = e.target;
 
@@ -66,8 +65,8 @@ const Register = () => {
 
     return (
         <div className="auth-container">
-            <div className="auth-wrapper fade-in">
-                <LeftPanel logo={logo} />
+            <HeaderPanel logo={logo} />
+            <div className="auth-content fade-in">
                 <RightPanel
                     formData={formData}
                     credentials={credentials}
@@ -77,8 +76,8 @@ const Register = () => {
                     passwordError={passwordError}
                     setPasswordError={setPasswordError}
                 />
-
             </div>
+
             <FooterAuth />
         </div>
     );

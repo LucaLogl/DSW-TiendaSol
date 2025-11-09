@@ -27,7 +27,6 @@ export class NotificacionService {
     }
 
     notificarUsuarioCreacionPedido(pedidoModel) {
-
         const notiVendedor = this.notificacionFactory.crearSegunPedido(pedidoModel);
         return this.notificacionRepository.agregar(notiVendedor);
     }

@@ -22,7 +22,7 @@ const ProfileCard = ({ user }) => (
                         </div>
                         <div className="meta-item">
                             <FaCalendar size={16} className="meta-icon" />
-                            <span>Miembro desde {user.fechaAlta.toLocaleDateString()}</span>
+                            <span>Miembro desde {new Date(user.fechaAlta).toLocaleDateString()}</span>
                         </div>
                     </div>
                 </div>

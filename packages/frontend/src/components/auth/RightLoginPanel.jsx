@@ -37,6 +37,7 @@ const RightLoginPanel = ({ formData, setFormData, error, setError, navigate, aut
             })
             .then((user) => {
                 const userCompleto = { ...user, email: formData.email };
+                console.log(userCompleto);
                 auth.login(userCompleto);
                 navigate("/", { replace: true });
             })
@@ -47,7 +48,7 @@ const RightLoginPanel = ({ formData, setFormData, error, setError, navigate, aut
     };
 
     return (
-        <div className="auth-right">
+        <div className="auth-right login">
             <div className="auth-form-container">
                 <h2 className="auth-title">Iniciar Sesión</h2>
                 <p className="auth-subtitle">Ingresa a tu cuenta para continuar</p>
@@ -77,7 +78,6 @@ const RightLoginPanel = ({ formData, setFormData, error, setError, navigate, aut
                         iconColor="orange"
                     />
 
-                    {/* ✅ Error único debajo del campo de contraseña */}
                     {inputError && (
                         <motion.p
                             className="input-error"

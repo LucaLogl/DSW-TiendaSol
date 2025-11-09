@@ -1,6 +1,6 @@
 
-export class UsuarioDTO {
-    constructor(usuario, productosActivos, productosVendidos) {
+export class CompradorDTO {
+    constructor(usuario, cantPedidosRealizados) {
         this.id = usuario._id;
         this.nombre = usuario.nombre;
         this.telefono = usuario.telefono;
@@ -17,9 +17,9 @@ export class UsuarioDTO {
                 provincia: usuario.direccion.ubicacion.provincia,
                 pais: usuario.direccion.ubicacion.pais
             },
-        },
-        this.productosActivos = productosActivos,
-        this.productosVendidos = productosVendidos
+        };
+        this.pedidosRealizados = cantPedidosRealizados;
+
     };
 }
 

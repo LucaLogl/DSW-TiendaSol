@@ -1,12 +1,12 @@
 import {Mapper} from "./Mapper.js";
-import {ProductosService} from "../services/services/ProductosService.js";
 import {productoSchema} from "./Schemas.js";
 import {Validator} from "../validation/Validator.js";
+import {productosService} from "../services/factories/ServiceFactory.js";
 
 export class ProductosController{
     constructor() {
         this.mapper = new Mapper();
-        this.productosService = new ProductosService();
+        this.productosService = productosService;
         this.validator = new Validator();
     }
 

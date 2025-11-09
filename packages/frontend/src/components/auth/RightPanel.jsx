@@ -35,9 +35,9 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                     provincia: formData.direccion?.ubicacion?.provincia,
                     pais: formData.direccion?.ubicacion?.pais
                 },
-                descripcion: formData?.direccion?.descripcion || "xxxxx",
+                descripcion: formData?.direccion?.descripcion,
             },
-            imagenPerfil: formData?.imagenPerfil || "imgenes/perfil/default-profile.png",
+            imagenPerfil: formData?.imagenPerfil,
             credenciales: {
                 password: credentials?.password,
                 email: credentials?.email
@@ -53,7 +53,7 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
 
 
     return (
-        <div className="auth-right" role="form" aria-label="Formulario de creación de cuenta">
+        <div className="auth-right register" role="form" aria-label="Formulario de creación de cuenta">
             {error && (
                 <div className="toast toast-error">
                     {error}
@@ -66,6 +66,7 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                 <p className="auth-subtitle">Completa tus datos para registrarte</p>
 
                 <form className="auth-form" onSubmit={handleSubmit}>
+                    {/* 1. Nombre completo */}
                     <FormInput
                         label="Nombre Completo"
                         name="nombre"
@@ -77,6 +78,7 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                         required
                     />
 
+                    {/* 2. Email */}
                     <FormInput
                         label="Correo Electrónico"
                         name="email"
@@ -88,8 +90,7 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                         required
                     />
 
-                    <RoleSelector formData={formData} setFormData={setFormData} />
-
+                    {/* 3. Teléfono */}
                     <FormInput
                         label="Teléfono"
                         name="telefono"
@@ -98,6 +99,22 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                         value={formData.telefono}
                         onChange={handleChange}
                         Icon={FaPhoneAlt}
+                        required
+                    />
+
+                    {/* 4. Rol */}
+                    <RoleSelector formData={formData} setFormData={setFormData} />
+
+                    {/* 5. Contraseña */}
+                    <FormInput
+                        label="Contraseña"
+                        name="password"
+                        type="password"
+                        placeholder="••••••••"
+                        value={credentials.password}
+                        onChange={handleCredentialsChange}
+                        Icon={FaLock}
+                        error={passwordError}
                         required
                     />
 
@@ -111,23 +128,12 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                         setImagenPerfil={(file) => setFormData({ ...formData, imagenPerfil: file })}
                     />
 
-                    <FormInput
-                        label="Contraseña"
-                        name="password"
-                        type="password"
-                        placeholder="••••••••"
-                        value={credentials.password}
-                        onChange={handleCredentialsChange}
-                        Icon={FaLock}
-                        error={passwordError}
-                        required
-                    />
-
                     <button type="submit" className="auth-btn" disabled={loading}>
                         {loading ? "Creando cuenta..." : "Crear Cuenta"}
                         {loading && <div className="spinner"></div>}
                     </button>
                 </form>
+
 
                 <Modal
                     show={showModal}

@@ -4,53 +4,58 @@ import {CambioEstadoPedido} from "../../domain/pedido/CambioEstadoPedido.js";
 import {ErrorConflict} from "../../validation/errores/ErrorConflict.js";
 import {PedidosFactory} from "../factories/PedidosFactory.js";
 import {PedidoDTO} from "../../presentation/PedidoDTO.js";
-import {ProductosService} from "./ProductosService.js";
+
 
 export class PedidosService {
 
-    constructor() {
+    constructor(usuariosService, productosService) {
 
         this.pedidosRepository = PedidosRepository.instance();
         this.estadoPedidosService = EstadoPedidosService.instance();
         this.pedidosFactory = PedidosFactory.instance();
-        this.productosService = ProductosService.instance();
+        this.productosService = productosService;
+        this.usuariosService = usuariosService;
     }
-
+/*
     static instance(){
         this._singleton ||= new this();
         return this._singleton;
-    }
+    }*/
 
     // ---------------------- Principales
 
     crearPedido(body) {
-        let pedido;
         return Promise.all([
-            this.obtenerUsuario(body.comprador),
-            this.obtenerUsuario(body.vendedor),
+            this.obtenerUsuario(body.comprador),  // devuelve CompradorDTO
+            this.obtenerUsuario(body.vendedor),   // devuelve VendedorDTO
             this.pedidosFactory.crearItems(body.items)
         ])
             .then(([comprador, vendedor, itemsPedido]) => {
+                this.validarItems(itemsPedido);
 
-            this.validarItems(itemsPedido);
+                const pedido = this.pedidosFactory.instanciarPedido({
+                    comprador,
+                    vendedor,
+                    items: itemsPedido,
+                    total: body.total,
+                    moneda: body.moneda,
+                    direccionEntrega: comprador.direccion
+                });
+                console.log(pedido)
 
-            return this.pedidosFactory.crearDireccionEntrega(body.direccionEntrega)
-                .then(direccionEntrega => {
-                    pedido = this.pedidosFactory.instanciarPedido({
-                        comprador: comprador,
-                        vendedor: vendedor,
-                        items: itemsPedido,
-                        total: body.total,
-                        moneda: body.moneda,
-                        direccionEntrega: direccionEntrega});
-
-                      this.productosService.actualizarStock(pedido.items)
-                })
-                .then (() => {
-                    return this.pedidosRepository.agregar(pedido);});
-
-        });
+                return this.productosService.actualizarStock(pedido.items)
+                    .then(() => {
+                        const pedidoParaGuardar = {
+                            ...pedido,
+                            comprador: pedido.comprador.id,
+                            vendedor: pedido.vendedor.id
+                        };
+                        return this.pedidosRepository.agregar(pedidoParaGuardar)
+                            .then(() => pedido);  // devolvemos el pedido completo con DTOs
+                    });
+            });
     }
+
 
     obtenerPedidoPorID(id) {
         return this.pedidosRepository.obtenerPorID(id);
@@ -77,6 +82,10 @@ export class PedidosService {
             .then(pedidos => pedidos.map(pedido => this.toDTO(pedido)));
     }
 
+    contarPedidosUsuario(idUsuario, tipo) {
+        return this.pedidosRepository.obtenerCantPedidosDe(idUsuario);
+    }
+
 
 
     // ---------------------- Auxiliares
@@ -85,7 +94,7 @@ export class PedidosService {
     }
 
     obtenerUsuario(id) {
-        return usuariosService.obtenerPor(id).then(usuario => usuario);
+        return this.usuariosService.obtenerPor(id).then(usuario => usuario);
     }
 
     existePedido(idPedido) {
@@ -130,5 +139,4 @@ export class PedidosService {
 
 }
 
-//export const pedidosService = PedidosService.instance(); //necesario para evitar dependencia circular en usuariosService
 

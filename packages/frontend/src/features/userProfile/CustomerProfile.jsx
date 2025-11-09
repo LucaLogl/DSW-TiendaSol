@@ -6,8 +6,7 @@ import {useParams} from "react-router-dom";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 import StoreProfileCard from "../../components/storeProfile/StoreProfileCard.jsx";
 import StoreInfoSection from "../../components/storeInfoSection/StoreInfoSection.jsx";
-import {CircularProgress} from "@mui/material";
-import {getUser} from "../../services/UsersService.js";
+
 
 const CustomerProfile = () => {
     const [loading, setLoading] = useState(true);
@@ -15,6 +14,7 @@ const CustomerProfile = () => {
     const { id } = useParams();
 
     const tipoUser = user?.tipo?.toLowerCase();
+    console.log(user);
     if(tipoUser === "comprador"){
         return (
             <div className="container">

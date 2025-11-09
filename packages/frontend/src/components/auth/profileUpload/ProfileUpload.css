@@ -1,53 +1,40 @@
-.profile-upload {
-    margin-bottom: 1.5rem;
+.profile-upload-row {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 12px;
 }
 
-.preview-container {
-    margin-top: 1rem;
-    text-align: center;
+.preview-wrapper {
+    flex-shrink: 0;
 }
 
-.preview-img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
+.preview-circle {
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    border: 2px solid var(--primary-blue);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
 }
 
-.preview-img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+.preview-circle.placeholder {
+    background-color: #d0d0d0;
 }
 
-.upload-info {
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    color: #666666;
-    text-align: center;
-    transition: opacity 0.3s ease;
-}
-
-.error-text {
-    color: #e53935;
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
-    text-align: center;
-    animation: fadeIn 0.3s ease;
-}
-
-.spinner {
-    width: 32px;
-    height: 32px;
-    border: 3px solid #d0e4ff;
+.preview-circle.spinner {
+    border: 3px solid rgba(0, 0, 0, 0.1);
     border-top: 3px solid var(--primary-blue);
     border-radius: 50%;
-    animation: spin 0.9s linear infinite;
-    margin: 0 auto 0.5rem;
+    width: 32px;
+    height: 32px;
+    animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
@@ -56,26 +43,32 @@
     }
 }
 
-.loading-text {
-    font-size: 0.9rem;
-    color: var(--primary-gray);
-    text-align: center;
+/* Estilos específicos para el input wrapper dentro de profile-upload-row */
+.profile-upload-row .input-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Importante para que el flex funcione bien */
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+/* Sobrescribir estilos de FormInput */
+.profile-upload-row .form-group {
+    margin-bottom: 0;
+    width: 100%;
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    border: 0;
-    padding: 0;
-    white-space: nowrap;
-    clip-path: inset(50%);
-    clip: rect(0 0 0 0);
-    overflow: hidden;
+.profile-upload-row .form-group .input-wrapper {
+    width: 100%;
+}
+
+.profile-upload-row .form-group input {
+    width: 100%;
+    min-height: 44px;
+}
+
+.profile-upload-row .error-text {
+    color: #e53935;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    text-align: left;
 }

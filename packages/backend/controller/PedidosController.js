@@ -1,16 +1,16 @@
-import {PedidosService} from "../services/services/PedidosService.js";
 import {Validator} from "../validation/Validator.js";
 import {NotificacionService} from "../services/services/NotificacionService.js";
 import {Mapper} from "./Mapper.js";
 import {cambioEstadoPedidoSchema} from "./Schemas.js";
 import {pedidoSchema} from "./Schemas.js";
+import {pedidosService} from "../services/factories/ServiceFactory.js";
 
 export class PedidosController{
 
     constructor() {
         this.mapper = Mapper.instance();
         this.validator = Validator.instance();
-        this.pedidosService = PedidosService.instance();
+        this.pedidosService = pedidosService;
         this.notificacionService = NotificacionService.instance();
     }
 

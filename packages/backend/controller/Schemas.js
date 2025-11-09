@@ -43,8 +43,7 @@ export const pedidoSchema = z.object({
     comprador: z.string().min(1),
     vendedor: z.string().min(1),
     moneda: MonedasEnum,
-    items: listaDeItemsSchema,
-    direccionEntrega: direccionEntregaSchema
+    items: listaDeItemsSchema
 }).loose();
 
 
