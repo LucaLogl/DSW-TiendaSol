@@ -28,10 +28,11 @@ export const getUserMock = (id) => {
 
 
 export const createUser = (formData) => {
-    const userRole = formData.get('tipo')?.toLowerCase() + 'es';
+
+    const userRole = formData.tipo?.toLowerCase() + 'es';
 
     return axios.post(`${API_BASE_URL}/usuarios/${userRole}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+        headers: {  "Content-Type": "application/json" }
     })
         .then((response) => response.data)
         .catch((error) => {

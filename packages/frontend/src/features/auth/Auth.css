@@ -5,6 +5,7 @@
     align-items: center;
     min-height: 100vh;
     padding: 20px;
+    box-sizing: border-box; /* ESTO ES LO NUEVO */
 }
 
 .auth-wrapper {
@@ -18,17 +19,11 @@
     margin-bottom: 20px;
 }
 
-/* Left Side - Blue Background */
-.auth-left {
+/* Motion divs que envuelven los paneles */
+.auth-left-motion,
+.auth-right-motion {
     flex: 1;
-    background: linear-gradient(135deg, var(--primary-blue) 0%, #42a5f5 100%);
-    padding: 60px 40px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
 }
 
 /* Footer */
@@ -85,7 +80,9 @@
         flex-direction: column;
     }
 
-    .auth-left {
-        padding: 40px 20px;
+    .auth-left-motion,
+    .auth-right-motion {
+        flex: none;
+        width: 100%;
     }
 }

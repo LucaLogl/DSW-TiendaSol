@@ -13,7 +13,7 @@ const CustomerProfile = () => {
     const [loading, setLoading] = useState(true);
     const { user } = useAuth();
     const { id } = useParams();
-    
+
     const tipoUser = user?.tipo?.toLowerCase();
     if(tipoUser === "comprador"){
         return (

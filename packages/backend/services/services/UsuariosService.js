@@ -6,7 +6,6 @@ import {ProductosService} from "./ProductosService.js";
 import {ErrorNotFound} from "../../validation/errores/ErrorNotFound.js";
 import {UsuarioDTO} from "../../presentation/UsuarioDTO.js";
 import {CredencialesService} from "./CredencialesService.js";
-import {CredencialesRepository} from "../../repository/CredencialesRepository.js";
 import {DireccionEntrega} from "../../domain/pedido/DireccionEntrega.js";
 import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
 
@@ -60,7 +59,7 @@ export class UsuariosService {
     }
 
     obtenerPor(id) {
-        return this.usuariosRepository.obtenerPorID(id).then(usuario => usuario);
+        return this.usuariosRepository.obtenerPorID(id).then(usuario => this.usuarioToDTO(usuario));
     }
 
     existeUsuario(idUsuario) {

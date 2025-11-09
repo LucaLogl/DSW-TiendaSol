@@ -7,25 +7,17 @@ const markerIcon = new L.Icon({
     iconAnchor: [12, 41],
 });
 
-const LocationMarker = ({ ubicacion, setUbicacion, setAddress }) => {
+const LocationMarker = ({ ubicacion, onLocationChange }) => {
+    const updateLocation = (lat, lng) => {
+        onLocationChange(lat, lng);
+    };
+
     useMapEvents({
         click(e) {
             const { lat, lng } = e.latlng;
             updateLocation(lat, lng);
         }
     });
-
-    const updateLocation = (lat, lng) => {
-        setUbicacion(prev => ({ ...prev, lat: Number(lat), lng: Number(lng) }));
-
-        // Reverse geocoding
-        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`)
-            .then(res => res.json())
-            .then(data => {
-                if (data.address) setAddress(data);
-            })
-            .catch(err => console.error(err));
-    };
 
     return (
         <Marker
@@ -39,7 +31,7 @@ const LocationMarker = ({ ubicacion, setUbicacion, setAddress }) => {
                 }
             }}
         >
-            <Popup>{ubicacion.address || 'Ubicación seleccionada'}</Popup>
+            <Popup>Ubicación seleccionada</Popup>
         </Marker>
     );
 };

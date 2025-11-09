@@ -59,7 +59,7 @@ export const usuarioSchema = z.object({
     telefono: z.number().min(1),
     tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"]),
     direccion: direccionEntregaSchema,
-    imagenPerfil: z.string().min(1).optional(),
+    imagenPerfil: z.string().optional().or(z.literal("")),
     credenciales: credencialesSchema
 });
 

@@ -7,6 +7,7 @@ import RightPanel from "../../components/auth/RightPanel.jsx";
 import FooterAuth from "../../components/auth/FooterAuth.jsx";
 
 const Register = () => {
+    const [passwordError, setPasswordError] = useState(null);
     const [formData, setFormData] = useState({
         nombre: "",
         tipo: "",
@@ -15,9 +16,11 @@ const Register = () => {
             calle: "",
             altura: "",
             codigoPostal: "",
-            ciudad: "",
-            provincia: "",
-            pais: ""
+            ubicacion: {
+                ciudad: "",
+                provincia: "",
+                pais: ""
+            }
         },
         ubicacionMapa: { lat: -34.6037, lng: -58.3816 },
         imagenPerfil: ""
@@ -30,12 +33,16 @@ const Register = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        if (name in formData.direccion) {
+        if ( name in formData.direccion || name in formData.direccion.ubicacion) {
             setFormData({
                 ...formData,
                 direccion: {
                     ...formData.direccion,
-                    [name]: value
+                    ubicacion: {
+                        ...formData.direccion.ubicacion,
+                        [name]: value
+                    },
+                    ...(name in formData.direccion ? { [name]: value } : {})
                 }
             });
         } else {
@@ -43,8 +50,18 @@ const Register = () => {
         }
     };
 
+
     const handleCredentialsChange = (e) => {
-        setCredentials({ ...credentials, [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+
+        setCredentials({ ...credentials, [name]: value });
+        if (name === "password") {
+            if (value.length < 6) {
+                setPasswordError("La contraseña debe tener al menos 6 caracteres");
+            } else {
+                setPasswordError(null);
+            }
+        }
     };
 
     return (
@@ -57,6 +74,8 @@ const Register = () => {
                     handleChange={handleChange}
                     handleCredentialsChange={handleCredentialsChange}
                     setFormData={setFormData}
+                    passwordError={passwordError}
+                    setPasswordError={setPasswordError}
                 />
 
             </div>

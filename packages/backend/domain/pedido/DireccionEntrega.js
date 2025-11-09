@@ -18,5 +18,5 @@ export const schemaDireccionEntrega = new Schema({
     altura: {type: Number, required: true},
     codigoPostal: {type: String, required: true},
     ubicacion: {type: schemaUbicacion, required: true},
-    descripcion: {type: String, required: true}
+    descripcion: {type: String, required: false}
 });

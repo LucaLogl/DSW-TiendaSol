@@ -14,12 +14,11 @@ const Login = () => {
     const navigate = useNavigate();
     const auth = useAuth();
 
-
-
     return (
         <div className="auth-container">
             <div className="auth-wrapper">
                 <motion.div
+                    className="auth-left-motion"
                     initial={{ opacity: 0, x: -50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
@@ -28,6 +27,7 @@ const Login = () => {
                 </motion.div>
 
                 <motion.div
+                    className="auth-right-motion"
                     initial={{ opacity: 0, x: 50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}

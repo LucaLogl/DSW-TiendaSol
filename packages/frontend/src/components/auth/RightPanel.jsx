@@ -9,40 +9,48 @@ import ProfileUpload from './profileUpload/ProfileUpload.jsx';
 import { createUser } from "../../services/UsersService.js";
 import Modal from "../commons/Modal.jsx";
 
-const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChange, setFormData }) => {
+const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChange, setFormData, passwordError,
+                        setPasswordError }) => {
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [showModal, setShowModal] = useState(false);
 
-    const handleSubmit = async (e) => {
+
+    const handleSubmit = (e) => {
         e.preventDefault();
         setLoading(true);
         setError(null);
 
-        const formDataToSend = new FormData();
-        formDataToSend.append("nombre", formData.nombre);
-        formDataToSend.append("tipo", formData.tipo.toUpperCase());
-        formDataToSend.append("telefono", formData.telefono.replace(/\D/g, ''));
-        formDataToSend.append("calle", formData.direccion.calle);
-        formDataToSend.append("altura", formData.direccion.altura);
-        formDataToSend.append("codigoPostal", formData.direccion.codigoPostal);
-        formDataToSend.append("ciudad", formData.direccion.ciudad);
-        formDataToSend.append("provincia", formData.direccion.provincia);
-        formDataToSend.append("pais", formData.direccion.pais);
-        if (formData.imagenPerfil) formDataToSend.append("imagenPerfil", formData.imagenPerfil);
-        formDataToSend.append("email", credentials.email);
-        formDataToSend.append("password", credentials.password);
+        const usuario = {
+            nombre: formData.nombre,
+            telefono:  Number(formData.telefono),
+            tipo: formData.tipo.toUpperCase(),
+            direccion: {
+                calle: formData?.direccion?.calle,
+                altura: Number(formData?.direccion?.altura),
+                codigoPostal: formData?.direccion?.codigoPostal,
+                ubicacion: {
+                    ciudad: formData.direccion?.ubicacion?.ciudad,
+                    provincia: formData.direccion?.ubicacion?.provincia,
+                    pais: formData.direccion?.ubicacion?.pais
+                },
+                descripcion: formData?.direccion?.descripcion || "xxxxx",
+            },
+            imagenPerfil: formData?.imagenPerfil || "imgenes/perfil/default-profile.png",
+            credenciales: {
+                password: credentials?.password,
+                email: credentials?.email
+            }
+        };
 
-        try {
-            await createUser(formDataToSend);
-            setShowModal(true);
-        } catch (err) {
-            setError("Error al crear usuario");
-        } finally {
-            setLoading(false);
-        }
+        createUser(usuario)
+            .then(() => setShowModal(true))
+            .catch(() => setError("Error al crear el usuario"))
+            .finally(() => setLoading(false));
+
     };
+
 
     return (
         <div className="auth-right" role="form" aria-label="Formulario de creación de cuenta">
@@ -111,6 +119,7 @@ const RightPanel = ({ formData, credentials, handleChange, handleCredentialsChan
                         value={credentials.password}
                         onChange={handleCredentialsChange}
                         Icon={FaLock}
+                        error={passwordError}
                         required
                     />
 

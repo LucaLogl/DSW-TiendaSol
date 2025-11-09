@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { MapContainer, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import LocationMarker from './LocationMarker.jsx';
@@ -8,53 +8,111 @@ import AddressFields from "../AdressFields.jsx";
 
 const InteractiveMap = ({ formData, setFormData }) => {
 
-    // Reverse geocoding: actualizar dirección cuando se selecciona el mapa
-    const handleLocationChange = (data) => {
-        const { lat, lon, address } = data;
-        setFormData(prev => ({
-            ...prev,
-            direccion: {
-                ...prev.direccion,
-                calle: address?.road || prev.direccion.calle || '',
-                altura: address?.house_number || prev.direccion.altura || '',
-                codigoPostal: address?.postcode || prev.direccion.codigoPostal || '',
-                ciudad: address?.city || address?.town || address?.village || prev.direccion.ciudad || '',
-                provincia: address?.state || prev.direccion.provincia || '',
-                pais: address?.country || prev.direccion.pais || ''
-            },
-            ubicacionMapa: {
-                lat: parseFloat(lat),
-                lng: parseFloat(lon)
-            }
-        }));
-    };
+    const lastFetchId = useRef(0);
 
-    // Geocoding: actualizar marcador cuando se escriben campos manualmente
+    function useDebounce(callback, delay) {
+        const timeoutRef = useRef(null);
+        function debouncedFunction(...args) {
+            clearTimeout(timeoutRef.current);
+            timeoutRef.current = setTimeout(() => callback(...args), delay);
+        }
+        return debouncedFunction;
+    }
+
+    const debouncedFetch = useDebounce((query, nuevaDireccion, fetchId) => {
+        fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=1`)
+            .then(res => res.json())
+            .then(data => {
+                if (fetchId !== lastFetchId.current) return;
+                if (data && data.length > 0) {
+                    const { lat, lon, address } = data[0];
+                    setFormData(prev => ({
+                        ...prev,
+                        ubicacionMapa: { lat: parseFloat(lat), lng: parseFloat(lon) },
+                        direccion: {
+                            ...prev.direccion,
+                            calle: address?.road || nuevaDireccion.calle || "",
+                            altura: address?.house_number || nuevaDireccion.altura || "",
+                            codigoPostal: address?.postcode || nuevaDireccion.codigoPostal || "",
+                            descripcion: nuevaDireccion.descripcion || "",
+                            ubicacion: {
+                                ciudad: address?.city || address?.town || address?.village || nuevaDireccion.ciudad || "",
+                                provincia: address?.state || nuevaDireccion.provincia || "",
+                                pais: address?.country || nuevaDireccion.pais || ""
+                            }
+                        }
+                    }));
+                }
+            })
+            .catch(err => console.error("Error en geocoding:", err));
+    }, 800);
+
     const handleAddressChange = (e) => {
         const { name, value } = e.target;
-        const nuevaDireccion = { ...formData.direccion, [name]: value };
-        setFormData(prev => ({ ...prev, direccion: nuevaDireccion }));
 
-        const query = [nuevaDireccion.calle, nuevaDireccion.altura, nuevaDireccion.ciudad, nuevaDireccion.provincia, nuevaDireccion.pais]
-            .filter(Boolean)
-            .join(' ');
-
-        if (query.trim() !== '') {
-            fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`)
-                .then(res => res.json())
-                .then(data => {
-                    if (data[0]) {
-                        setFormData(prev => ({
-                            ...prev,
-                            ubicacionMapa: {
-                                lat: parseFloat(data[0].lat),
-                                lng: parseFloat(data[0].lon)
-                            }
-                        }));
+        if (["ciudad", "provincia", "pais"].includes(name)) {
+            setFormData(prev => ({
+                ...prev,
+                direccion: {
+                    ...prev.direccion,
+                    ubicacion: {
+                        ...prev.direccion?.ubicacion,
+                        [name]: value
                     }
-                })
-                .catch(err => console.error(err));
+                }
+            }));
+            return;
         }
+
+        const nuevaDireccion = { ...formData.direccion, [name]: value };
+
+        setFormData(prev => ({
+            ...prev,
+            direccion: nuevaDireccion
+        }));
+
+        if (!nuevaDireccion.calle || !nuevaDireccion.altura) return;
+
+        const query = [
+            nuevaDireccion.calle,
+            nuevaDireccion.altura,
+            nuevaDireccion.ubicacion?.ciudad,
+            nuevaDireccion.ubicacion?.provincia,
+            nuevaDireccion.ubicacion?.pais
+        ].filter(Boolean).join(" ");
+
+        if (query.trim() === "") return;
+
+        const fetchId = Date.now();
+        lastFetchId.current = fetchId;
+        debouncedFetch(query, nuevaDireccion, fetchId);
+    };
+
+    const handleLocationChange = (lat, lng) => {
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`)
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.address) {
+                    const { address } = data;
+                    setFormData(prev => ({
+                        ...prev,
+                        ubicacionMapa: { lat, lng },
+                        direccion: {
+                            ...prev.direccion,
+                            calle: address?.road || "",
+                            altura: address?.house_number || "",
+                            codigoPostal: address?.postcode || "",
+                            descripcion: prev.direccion?.descripcion || "",
+                            ubicacion: {
+                                ciudad: address?.city || address?.town || address?.village || "",
+                                provincia: address?.state || "",
+                                pais: address?.country || ""
+                            }
+                        }
+                    }));
+                }
+            })
+            .catch(err => console.error("Error en reverse geocoding:", err));
     };
 
     const { lat, lng } = formData.ubicacionMapa || { lat: -34.6037, lng: -58.3816 };
@@ -72,9 +130,8 @@ const InteractiveMap = ({ formData, setFormData }) => {
                     attribution="&copy; OpenStreetMap contributors"
                 />
                 <LocationMarker
-                    ubicacion={{ lat, lng, address: `${formData.direccion.calle} ${formData.direccion.altura}, ${formData.direccion.ciudad}` }}
-                    setUbicacion={(ubic) => setFormData(prev => ({ ...prev, ubicacionMapa: ubic }))}
-                    setAddress={handleLocationChange}
+                    ubicacion={{ lat, lng }}
+                    onLocationChange={handleLocationChange}
                 />
                 <MapUpdater position={[lat, lng]} />
             </MapContainer>
