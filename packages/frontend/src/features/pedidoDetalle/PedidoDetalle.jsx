@@ -7,20 +7,26 @@ import HistorialEstados from "../../components/pedidoDetalle/historialEstados/Hi
 import ModalCancel from "../../components/commons/modalCancel/ModalCancel.jsx";
 import DireccionEntregaCard from "../../components/commons/direccionEntregaCard/DireccionEntregaCard";
 import {obtenerPedidoPorID} from "../../services/PedidosService.js";
+import { useAuth } from "../../contexts/AuthContext.jsx";
+import ModalCambioEstado from "../../components/commons/modalCambioEstado/ModalCambioEstado.jsx";
 
 
 const PedidoDetalle = () => {
     const { id } = useParams();
+    const { user } = useAuth();
     const navigate = useNavigate();
     const [pedido, setPedido] = useState(null);
     const [showCancelModal, setShowCancelModal] = useState(false);
     const [motivoCancelacion, setMotivoCancelacion] = useState("");
+    const [showCambioEstadoModal, setShowCambioEstadoModal] = useState(false);
+    const [motivoCambio, setMotivoCambio] = useState("");
+
 
     useEffect(() => {
 
         obtenerPedidoPorID(id)
             .then((data) => {
-                console.log(data);
+                //console.log(data);
                 setPedido(data);
             })
             .catch((error) => {
@@ -31,17 +37,29 @@ const PedidoDetalle = () => {
     const handleCancelar = () => {
         setShowCancelModal(true);
     };
+    const handleModificarEstado = () => {
+        setShowCambioEstadoModal(true);
+    };
 
     const confirmarCancelacion = () => {
         if (motivoCancelacion.trim() === "") {
             alert("Por favor ingresa un motivo de cancelación");
             return;
         }
-        console.log("Pedido cancelado. Motivo:", motivoCancelacion);
         // Cambiar estado a cancelado
         setShowCancelModal(false);
-        navigate("/");
+        navigate(`/historialPedidos/${user.id}`);
     };
+
+    const confirmarCambioEstado = () => {
+        if (motivoCambio.trim() === "") {
+            alert("Por favor ingresa un motivo para el cambio de estado");
+            return;
+        }
+        // Cambiar estado del pedido
+        setShowCambioEstadoModal(false);
+        navigate(`/historialPedidos/${user.id}`);
+    }
 
 
     const cerrarModal = () => {
@@ -101,6 +119,8 @@ const PedidoDetalle = () => {
                             <HistorialEstados
                                 pedido={pedido}
                                 handleCancelar={handleCancelar}
+                                handleCambiarEstado={handleModificarEstado}
+                                idUser={user.id}
                             />
                     </div>
                 </div>
@@ -122,6 +142,26 @@ const PedidoDetalle = () => {
                         rows={6}
                     />
                 </ModalCancel>
+            )}
+
+            {showCambioEstadoModal && (
+            <ModalCambioEstado
+                isOpen={showCambioEstadoModal}
+                onClose={() => {
+                    setShowCambioEstadoModal(false);
+                    setMotivoCambio("");
+                }}
+                estadoActual={pedido.estado}
+                onConfirm={confirmarCambioEstado}
+            >
+                <textarea
+                    placeholder="Motivo"
+                    value={motivoCambio}
+                    onChange={(e) => setMotivoCambio(e.target.value)}
+                    rows={6}
+                />
+            "
+            </ModalCambioEstado>
             )}
         </div>
     );

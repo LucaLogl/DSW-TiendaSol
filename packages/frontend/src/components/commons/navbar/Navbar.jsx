@@ -3,20 +3,20 @@ import logo from '../../../assets/logo-color.png';
 import {Link, useNavigate} from "react-router-dom";
 import {FaBell, FaUserAlt, FaShoppingCart} from "react-icons/fa";
 import {useAuth} from "../../../contexts/AuthContext.jsx";
-import {useCart} from "../../../contexts/CartContext.jsx"; // ← Agregar este import
-import {fetchUnread} from "../../../services/NotificationsService.js";
+import {useCart} from "../../../contexts/CartContext.jsx";
+import {fetchUnreadCount} from "../../../services/NotificationsService.js";
 import './Navbar.css';
 
 const Navbar = ({unreadCount, setUnreadCount}) => {
     const {user, logout} = useAuth();
-    const {carrito} = useCart(); // ← Obtener el carrito del contexto
+    const {carrito} = useCart();
     const navigate = useNavigate();
 
     const [profileOpen, setProfileOpen] = useState(false);
     const profileRef = useRef(null);
 
-    // Calcular la cantidad total de items en el carrito
-    const cartCount = carrito.length;
+    // Calcular la cantidad total de items en el carrito SOLO si hay usuario
+    const cartCount = user ? carrito.length : 0;
 
     useEffect(() => {
         const handleClickOutside = (e) => {
@@ -35,22 +35,20 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
         };
     }, []);
 
-    const fetchUnreadCount = () => {
+    const fetchUnreadCountHandler = () => {
         if (user && user.id) {
-            fetchUnread(user.id)
-                .then((notifs) => {
-                    setUnreadCount(notifs.length);
+            fetchUnreadCount(user.id)
+                .then(count => {
+                    setUnreadCount(count);
                 })
-                .catch((err) => {
-                    console.error("Error fetching unread notifications:", err);
+                .catch(err => {
+                    console.error("Error al obtener la cantidad de notificaciones sin leer:", err);
                 });
-        } else {
-            setUnreadCount(0);
         }
     };
 
     useEffect(() => {
-        fetchUnreadCount();
+        fetchUnreadCountHandler();
     }, [user]);
 
     const handleLogout = () => {
@@ -60,6 +58,24 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
             // manejar error si es necesario
         } finally {
             navigate("/login");
+        }
+    };
+
+    // Función para manejar click en notificaciones
+    const handleNotificationsClick = () => {
+        if (!user) {
+            navigate("/login");
+        } else {
+            navigate(`/notificaciones/${user.id}`);
+        }
+    };
+
+    // Función para manejar click en carrito
+    const handleCartClick = () => {
+        if (!user) {
+            navigate("/login");
+        } else {
+            navigate("/carrito");
         }
     };
 
@@ -110,13 +126,13 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
                     <div className="notifications">
                         <button
                             className="nav-right-button"
-                            onClick={() => navigate(`/notificaciones/${user ? user.id : ''}`)}
+                            onClick={handleNotificationsClick}
                             aria-label="Notificaciones"
                             type="button"
                         >
                             <div className="icon-with-badge">
                                 <FaBell color="black" />
-                                {unreadCount > 0 && (
+                                {user && unreadCount > 0 && (
                                     <span className="badge badge-notifications">
                                         {unreadCount > 99 ? '99+' : unreadCount}
                                     </span>
@@ -129,13 +145,13 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
                     <div className="shopping-cart">
                         <button
                             className="nav-right-button"
-                            onClick={() => navigate("/carrito")}
+                            onClick={handleCartClick}
                             aria-label="Carrito de compras"
                             type="button"
                         >
                             <div className="icon-with-badge">
                                 <FaShoppingCart color="black" />
-                                {cartCount > 0 && (
+                                {user && cartCount > 0 && (
                                     <span className="badge badge-cart">
                                         {cartCount > 99 ? '99+' : cartCount}
                                     </span>

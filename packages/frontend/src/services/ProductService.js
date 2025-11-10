@@ -32,7 +32,7 @@ export const obtenerProductoPorNombre = (searchText = '') =>
 
 export const fetchProductosDeVendedor = (idVendedor, filtros = {}) => {
     return axios
-        .get(`${API_BASE_URL}/usuarios/vendedores/${idVendedor}`, { params: filtros })
+        .get(`${API_BASE_URL}/usuarios/vendedores/${idVendedor}/productos`, { params: filtros })
         .then((response) => {
             //console.log("Filtros que se enviarán al backend:", response.data);
             //console.log("Filtros enviados:", filtros);
@@ -55,6 +55,27 @@ export const fetchProducto = (idProducto) => {
         });
 }
 
+export const fetchProductosMasVendidos = () => {
+    return axios
+        .get(`${API_BASE_URL}/productos/masVendidos`)
+        .then((response) => {
+            return response.data;
+        })
+        .catch((error) => {
+            console.error("Error al obtener los productos más vendidos:", error);
+            throw error;
+        });
+}
+
+export const crearProducto = (productoData) => {
+    return axios
+        .post(`${API_BASE_URL}/productos`, productoData)
+        .then((response) => response.data)
+        .catch((error) => {
+            console.error("Error al crear el producto:", error);
+            throw error;
+        });
+};
 
 
 

@@ -57,4 +57,10 @@ export class ProductosController{
 
     }
 
+    obtenerProductosMasVendidos = (req, res, next) => {
+        this.productosService.obtenerProductosMasVendidos()
+            .then(productos => res.status(200).json(productos))
+            .catch(error => next(error));
+    }
+
 }

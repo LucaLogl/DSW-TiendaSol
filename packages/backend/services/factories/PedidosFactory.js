@@ -5,6 +5,7 @@ import {ItemPedido} from "../../domain/pedido/ItemPedido.js";
 import {EstadoPedidosService} from "../services/EstadoPedidosService.js";
 import {productosService} from "./ServiceFactory.js";
 import {Ubicacion} from "../../domain/ubicacion/Ubicacion.js";
+import {CambioEstadoPedido} from "../../domain/pedido/CambioEstadoPedido.js";
 
 export class PedidosFactory {
 

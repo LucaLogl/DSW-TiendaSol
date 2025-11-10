@@ -10,7 +10,13 @@ export default function productosRoutes(){
     //Crear un producto
     router.post(path, controller.crearProducto)
 
+    //obtener productos mas vendidos
+    router.get(path + "/masVendidos", controller.obtenerProductosMasVendidos);
+
     router.get(path + "/:id", controller.obtenerProductoPorId);
+
+
+
 
     return router;
 }

@@ -1,6 +1,7 @@
 export class NotificacionDTO {
 
     constructor(notificacion) {
+        this.id = notificacion.id;
         this.idPedido = notificacion.idPedido;
         this.usuarioDestino = notificacion.usuarioDestino.nombre;
         this.mensaje = notificacion.mensaje;

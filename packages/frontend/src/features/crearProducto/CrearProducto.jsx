@@ -3,10 +3,15 @@ import "./CrearProducto.css";
 import { useNavigate } from "react-router-dom";
 import CancelButton from "../../components/crearProducto/cancelButton/CancelButton.jsx";
 import SubmitButton from "../../components/crearProducto/submitButton/SubmitButton.jsx";
-import { FaPlus } from 'react-icons/fa';
+import { FaPlus } from "react-icons/fa";
 import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx";
+import { crearProducto } from "../../services/ProductService.js";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 
 const CrearProducto = () => {
+
+    const { user } = useAuth();
+
     const [formData, setFormData] = useState({
         nombre: "",
         descripcion: "",
@@ -19,6 +24,7 @@ const CrearProducto = () => {
 
     const [openConfirm, setOpenConfirm] = useState(false);
     const [nuevoProductoId, setNuevoProductoId] = useState(null);
+    const [errorMsg, setErrorMsg] = useState("");
 
     const navigate = useNavigate();
 
@@ -42,58 +48,55 @@ const CrearProducto = () => {
         setFormData({ ...formData, imagenes: [...formData.imagenes, ...files] });
     };
 
+    // 🟢 Nuevo handler sin async/await:
     const handleSubmit = (e) => {
         e.preventDefault();
+        setErrorMsg("");
 
-        setNuevoProductoId(1);
-        setOpenConfirm(true);
+        // Creamos el objeto para enviar al backend
+        const productoData = {
+            vendedor: user.id, // o traelo del contexto/auth
+            nombre: formData.nombre,
+            descripcion: formData.descripcion,
+            categorias: [formData.categoria],
+            stock: Number(formData.stock),
+            precio: Number(formData.precio),
+            moneda: formData.moneda,
+            imagenes: formData.imagenes.map((file) => file.name), // o URLs si ya se subieron
+        };
+
+        // Llamada al service (devuelve una promesa)
+        crearProducto(productoData)
+            .then((nuevoProducto) => {
+                setNuevoProductoId(nuevoProducto._id);
+                setOpenConfirm(true);
+            })
+            .catch((error) => {
+                console.error("Error al crear producto:", error);
+                setErrorMsg("No se pudo crear el producto. Intente nuevamente.");
+            });
     };
 
-    const handleCancel = () => {
-        navigate("/");
-    };
+    const handleCancel = () => navigate("/");
 
-    const handleCloseConfirm = () => {
-        setOpenConfirm(false);
-    }
+    const handleCloseConfirm = () => setOpenConfirm(false);
 
     return (
-        <div
-            className="crear-producto-container"
-            role="main"
-            aria-labelledby="titulo-crear-producto"
-        >
-            <div
-                className="crear-producto-card"
-                role="form"
-                aria-describedby="instrucciones-formulario"
-            >
-                <h2 id="titulo-crear-producto" className="crear-producto-title">
-                    Crear Nuevo Producto
-                </h2>
+        <div className="crear-producto-container" role="main">
+            <div className="crear-producto-card">
+                <h2 className="crear-producto-title">Crear Nuevo Producto</h2>
 
-                <p id="instrucciones-formulario" className="visually-hidden">
-                    Complete todos los campos requeridos para crear un nuevo producto.
-                </p>
-
-                <form
-                    className="crear-producto-form"
-                    onSubmit={handleSubmit}
-                    aria-live="polite"
-                >
-                    {/* Nombre del Producto */}
+                <form className="crear-producto-form" onSubmit={handleSubmit}>
+                    {/* Nombre */}
                     <div className="form-group">
                         <label htmlFor="nombre">Nombre del Producto</label>
                         <input
-                            type="text"
                             id="nombre"
                             name="nombre"
-                            placeholder="Ingrese el nombre del producto"
+                            type="text"
                             value={formData.nombre}
                             onChange={handleChange}
                             required
-                            aria-required="true"
-                            aria-label="Nombre del producto"
                         />
                     </div>
 
@@ -103,13 +106,9 @@ const CrearProducto = () => {
                         <textarea
                             id="descripcion"
                             name="descripcion"
-                            placeholder="Describa el producto en detalle"
                             value={formData.descripcion}
                             onChange={handleChange}
-                            rows="4"
                             required
-                            aria-required="true"
-                            aria-label="Descripción del producto"
                         />
                     </div>
 
@@ -123,8 +122,6 @@ const CrearProducto = () => {
                                 value={formData.categoria}
                                 onChange={handleChange}
                                 required
-                                aria-required="true"
-                                aria-label="Seleccionar categoría del producto"
                             >
                                 <option value="">Seleccione una categoría</option>
                                 {categorias.map((cat) => (
@@ -138,16 +135,12 @@ const CrearProducto = () => {
                         <div className="form-group">
                             <label htmlFor="stock">Stock</label>
                             <input
-                                type="number"
                                 id="stock"
                                 name="stock"
-                                placeholder="Cantidad disponible"
+                                type="number"
                                 value={formData.stock}
                                 onChange={handleChange}
-                                min="0"
                                 required
-                                aria-required="true"
-                                aria-label="Cantidad disponible en stock"
                             />
                         </div>
                     </div>
@@ -157,17 +150,12 @@ const CrearProducto = () => {
                         <div className="form-group">
                             <label htmlFor="precio">Precio</label>
                             <input
-                                type="number"
                                 id="precio"
                                 name="precio"
-                                placeholder="0.00"
+                                type="number"
                                 value={formData.precio}
                                 onChange={handleChange}
-                                step="0.01"
-                                min="0"
                                 required
-                                aria-required="true"
-                                aria-label="Precio del producto"
                             />
                         </div>
 
@@ -178,9 +166,6 @@ const CrearProducto = () => {
                                 name="moneda"
                                 value={formData.moneda}
                                 onChange={handleChange}
-                                required
-                                aria-required="true"
-                                aria-label="Seleccionar moneda"
                             >
                                 <option value="DOLAR">Dólar</option>
                                 <option value="PESOS_ARG">Pesos Argentinos</option>
@@ -189,79 +174,38 @@ const CrearProducto = () => {
                         </div>
                     </div>
 
-                    {/* Imágenes del Producto */}
-                    <div className="form-group" aria-labelledby="label-imagenes">
-                        <label id="label-imagenes">Imágenes del Producto</label>
-                        <div
-                            className="image-upload-area"
-                            role="region"
-                            aria-label="Subida de imágenes del producto"
-                        >
-                            <input
-                                type="file"
-                                id="imagenes"
-                                name="imagenes"
-                                accept="image/*"
-                                multiple
-                                onChange={handleImageUpload}
-                                style={{ display: "none" }}
-                                aria-describedby="instrucciones-imagenes"
-                            />
-                            <label
-                                htmlFor="imagenes"
-                                className="upload-label"
-                                role="button"
-                                tabIndex={0}
-                                aria-controls="imagenes"
-                                aria-label="Haz clic o arrastra para subir imágenes"
-                            >
-                                <FaPlus className="upload-icon" aria-hidden="true" />
-                                <p className="upload-text">Haz clic para subir</p>
-                                <p className="upload-subtext">o arrastra y suelta</p>
-                                <p id="instrucciones-imagenes" className="upload-info">
-                                    PNG, JPG (máx. 5MB)
-                                </p>
-                            </label>
-                        </div>
-
+                    {/* Imágenes */}
+                    <div className="form-group">
+                        <label>Imágenes del Producto</label>
+                        <input
+                            type="file"
+                            multiple
+                            onChange={handleImageUpload}
+                            accept="image/*"
+                        />
                         {formData.imagenes.length > 0 && (
-                            <div
-                                className="images-preview"
-                                role="list"
-                                aria-label="Vista previa de imágenes cargadas"
-                            >
-                                {formData.imagenes.map((img, index) => (
-                                    <div
-                                        key={index}
-                                        className="image-preview-item"
-                                        role="listitem"
-                                    >
-                                        <img
-                                            src={URL.createObjectURL(img)}
-                                            alt={`Vista previa de imagen ${index + 1}`}
-                                        />
-                                    </div>
+                            <div className="images-preview">
+                                {formData.imagenes.map((img, i) => (
+                                    <img
+                                        key={i}
+                                        src={URL.createObjectURL(img)}
+                                        alt={`preview-${i}`}
+                                    />
                                 ))}
                             </div>
                         )}
                     </div>
 
+                    {/* Error */}
+                    {errorMsg && <p className="error-message">{errorMsg}</p>}
+
                     {/* Botones */}
-                    <div className="form-actions" role="group" aria-label="Acciones del formulario">
-                        <CancelButton
-                            className="btn-cancel"
-                            handle={handleCancel}
-                            text="Cancelar"
-                            aria-label="Cancelar creación de producto"
-                        />
-                        <SubmitButton
-                            className="btn-crear"
-                            handle={handleSubmit}
-                            text="Crear Producto"
-                            aria-label="Crear nuevo producto"
-                        />
+                    <div className="form-actions">
+                        <CancelButton handle={handleCancel} text="Cancelar" />
+                        <SubmitButton handle={handleSubmit} text="Crear Producto" />
                     </div>
-                    {/* MODAL de Confirmación */}
+
+                    {/* Modal */}
                     <ModalConfirm
                         open={openConfirm}
                         handleClose={handleCloseConfirm}

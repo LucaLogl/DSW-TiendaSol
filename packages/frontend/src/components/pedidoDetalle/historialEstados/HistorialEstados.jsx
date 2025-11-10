@@ -4,8 +4,9 @@ import './HistorialEstados.css';
 
 // Configuración de colores para cada estado
 const ESTADO_CONFIG = {
+    'pendiente': { color: '#FBBF24', icon: FaBox },
     'confirmado': { color: '#10B981', icon: FaCheck },
-    'en preparacion': { color: '#10B981', icon: FaBox },
+    'en_preparacion': { color: '#10B981', icon: FaBox },
     'enviado': { color: '#10B981', icon: FaTruck },
     'entregado': { color: '#6366F1', icon: FaHome },
     'cancelado': { color: '#EF4444', icon: FaTimes },
@@ -14,8 +15,9 @@ const ESTADO_CONFIG = {
 
 // Para mostrarlo mejor en front
 const estadoMap = {
+    'pendiente': 'Pendiente',
     'confirmado': 'Confirmado',
-    'en preparacion': 'En Preparación',
+    'en_preparacion': 'En Preparación',
     'enviado': 'Enviado',
     'entregado': 'Entregado',
     'cancelado': 'Cancelado'
@@ -35,7 +37,7 @@ const estadoDisplayName = (nombreEstado) => {
     return estadoMap[key] || nombreEstado;
 }
 
-const HistorialPedido = ({ pedido, handleCancelar, mostrarBotonCancelar = true }) => {
+const HistorialPedido = ({ pedido, handleCancelar, handleCambiarEstado, idUser }) => {
     const getEstadoConfig = (nombreEstado) => {
         const key = normalize(nombreEstado);
         return ESTADO_CONFIG[key] || ESTADO_CONFIG['default'];
@@ -43,6 +45,9 @@ const HistorialPedido = ({ pedido, handleCancelar, mostrarBotonCancelar = true }
 
     const esEstadoActual = (index) => {
         return index === pedido.estado;
+    };
+    const mostrarBotonCancelar = () => {
+        return normalize(pedido.estado) === 'cancelado' || normalize(pedido.estado) === 'confirmado';
     };
 
     return (
@@ -56,6 +61,7 @@ const HistorialPedido = ({ pedido, handleCancelar, mostrarBotonCancelar = true }
                     const esActual = esEstadoActual(index);
                     const esUltimo = index === pedido.historialEstados.length - 1;
                     const nombreDisplay = estadoDisplayName(estado.estado);
+
 
                     return (
                         <div key={index} className="timeline-item">
@@ -83,12 +89,19 @@ const HistorialPedido = ({ pedido, handleCancelar, mostrarBotonCancelar = true }
                 })}
             </div>
 
-            {mostrarBotonCancelar && (
-                <button className="btn-cancelar" onClick={handleCancelar}>
-                    <FaTimes className="btn-icon" />
-                    Cancelar Pedido
-                </button>
-            )}
+            <div className="historial-botones">
+                {idUser === pedido.vendedor && (
+                    <button className="btn-modificar" onClick={handleCambiarEstado} >
+                        Modificar Estado
+                    </button>
+                )}
+                {mostrarBotonCancelar && (
+                    <button className="btn-cancelar" onClick={handleCancelar}>
+                        <FaTimes className="btn-icon" />
+                        Cancelar Pedido
+                    </button>
+                )}
+            </div>
         </div>
     );
 };

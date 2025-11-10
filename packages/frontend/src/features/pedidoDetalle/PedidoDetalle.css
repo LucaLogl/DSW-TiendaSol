@@ -116,7 +116,7 @@
 
 /* Modal */
 
-.modal-body textarea {
+.modal-body textarea, .modal-body-cambio-estado textarea {
     color: var(--primary-gray);
     width: 100%;
     min-height: 50px;

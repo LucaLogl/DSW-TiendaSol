@@ -27,7 +27,7 @@ const Modal = ({ show, onClose, title, children }) => {
                 </motion.div>
             )}
         </AnimatePresence>,
-        document.body // 👈 esto saca el modal fuera de cualquier stacking context
+        document.body
     );
 };
 

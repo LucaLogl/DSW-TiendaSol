@@ -22,11 +22,6 @@ const StoreInfoSection = ({ user }) => {
                     label="Teléfono de Contacto"
                     value={user?.telefono}
                 />
-
-                <InfoField
-                    label="Descripción de la tienda"
-                    value={user?.descripcion}
-                />
             </div>
 
         </div>

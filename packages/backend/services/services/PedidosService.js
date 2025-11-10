@@ -16,11 +16,11 @@ export class PedidosService {
         this.productosService = productosService;
         this.usuariosService = usuariosService;
     }
-/*
-    static instance(){
-        this._singleton ||= new this();
-        return this._singleton;
-    }*/
+    /*
+        static instance(){
+            this._singleton ||= new this();
+            return this._singleton;
+        }*/
 
     // ---------------------- Principales
 
@@ -41,6 +41,10 @@ export class PedidosService {
                     moneda: body.moneda,
                     direccionEntrega: comprador.direccion
                 });
+
+                const estadoInicialObj = this.estadoPedidosService.obtenerEstadoPedido(pedido.estado);
+                const cambioInicial = new CambioEstadoPedido(estadoInicialObj ? estadoInicialObj.estadoPedido : "PENDIENTE", comprador.id, "Creación del Pedido");
+                pedido.actualizarEstado(estadoInicialObj, cambioInicial);
 
                 return this.productosService.actualizarStock(pedido.items)
                     .then(() => {
@@ -66,11 +70,11 @@ export class PedidosService {
             .then(pedido =>
                 this.obtenerUsuario(idUsuario)
                     .then(usuario => {
-                    const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
-                    const cambio = new CambioEstadoPedido(nuevoEstado, usuario.id, motivo);
-                    pedido.actualizarEstado(estadoNuevo, cambio);
-                    return this.pedidosRepository.actualizar(pedido);
-                })
+                        const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
+                        const cambio = new CambioEstadoPedido(nuevoEstado, usuario.id, motivo);
+                        pedido.actualizarEstado(estadoNuevo, cambio);
+                        return this.pedidosRepository.actualizar(pedido);
+                    })
             )
             .then(pedidoActualizado => pedidoActualizado);
     }
@@ -92,7 +96,7 @@ export class PedidosService {
 
     // ---------------------- Auxiliares
     toDTO(pedidoModel){
-             return new PedidoDTO(pedidoModel);
+        return new PedidoDTO(pedidoModel);
     }
 
     obtenerUsuario(id) {
@@ -140,5 +144,3 @@ export class PedidosService {
 
 
 }
-
-

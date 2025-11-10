@@ -3,6 +3,7 @@ import Hero from "../../components/homepage/hero/Hero";
 import StatsHomePage from "../../components/homepage/statsHomePage/StatsHomePage";
 import ProductosGridHomePage from "../../components/homepage/ProductosGridHomePage/ProductosGridHomePage";
 import TiendasGridHomePage from "../../components/homepage/tiendasGridHomePage/TiendasGridHomePage";
+import { fetchProductosMasVendidos } from "../../services/ProductService.js";
 import { productosMock } from "../../mockData/Producto";
 import { vendedoresMock } from "../../mockData/Tienda";
 
@@ -14,13 +15,13 @@ const HomePage = () => {
     const [vendedores, setVendedores] = useState([]);
     const [stats, setStats] = useState({ productos: 0, vendedores: 0, ventas: 0 });
 
-    // Simula fetch de productos usando la data mock
-    const fetchProductos = () => {
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                resolve(productosMock);
-            }, 1000);
-        });
+
+    const fetchBestProducts = () => {
+        fetchProductosMasVendidos()
+            .then(data => {
+                setProductos(data);
+            } )
+            .catch(err => console.error(err));
     };
 
     // Simula fetch de vendedores usando la data mock
@@ -53,7 +54,7 @@ const HomePage = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         // Cargar todos los datos
-        fetchProductos().then(setProductos);
+        fetchBestProducts();
         fetchVendedores().then(setVendedores);
         fetchStats().then(setStats);
 

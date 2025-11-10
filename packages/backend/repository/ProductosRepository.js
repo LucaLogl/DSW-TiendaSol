@@ -107,6 +107,39 @@ export class ProductosRepository extends Repository {
         ]).then(result => result.length > 0 ? result[0].totalVendidos : 0);
     }
 
+    obtenerProductosMasVendidos() {
+        return this.model.aggregate([
+            { $addFields: { vendidos: { $subtract: ["$cantInicial", "$stock"] } } },
+            { $match: { cantInicial: { $ne: null }, stock: { $ne: null }, activo: true } },
+            { $sort: { vendidos: -1 } },
+            { $limit: 10 },
+            {
+                $lookup: {
+                    from: "usuarios",
+                    localField: "vendedor",
+                    foreignField: "_id",
+                    as: "vendedor"
+                }
+            },
+            { $unwind: "$vendedor" },
+            { $project: {
+                    _id: 1,
+                    vendedor: 1,
+                    nombre: 1,
+                    descripcion: 1,
+                    categorias: 1,
+                    precio: 1,
+                    moneda: 1,
+                    stock: 1,
+                    imagenes: 1,
+                    fechaAlta: 1,
+                    fechaModificacion: 1,
+                    activo: 1
+                }}
+        ]);
+    }
+
+
 }
 
 

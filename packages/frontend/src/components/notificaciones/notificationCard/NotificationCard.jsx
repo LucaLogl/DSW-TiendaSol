@@ -4,18 +4,18 @@ import './NotificationCard.css';
 
 export default function NotificationCard({ notification, onExtraDetails, onMarkAsRead }) {
     return (
-        <div className={`notification-card ${notification.esLeida ? 'read' : 'unread'}`}>
+        <div className={`notification-card ${notification.leida ? 'read' : 'unread'}`}>
             <div className="notification-content">
-                <div className={`notification-title ${notification.esLeida ? 'read-title' : ''}`}>
+                <div className={`notification-title ${notification.leida ? 'read-title' : ''}`}>
                     {notification.mensaje}
                 </div>
-                <div className={`notification-date ${notification.esLeida ? 'read-date' : ''}`}>
+                <div className={`notification-date ${notification.leida ? 'read-date' : ''}`}>
                     {notification.fechaAlta}
                 </div>
             </div>
 
             <div className="notification-actions">
-                {!notification.esLeida && (
+                {!notification.leida && (
                     <button
                         className="btn-check"
                         onClick={(e) => {

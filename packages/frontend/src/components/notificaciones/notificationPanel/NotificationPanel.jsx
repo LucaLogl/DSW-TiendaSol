@@ -15,7 +15,7 @@ export default function NotificationsPanel({ notificacionesSinLeer, notificacion
                     state={false}
                     count={notificacionesSinLeer.length}
                     onExtraDetails={onExtraDetails}
-                    onMarkAsRead={onMarkAsRead} // <-- aquí
+                    onMarkAsRead={onMarkAsRead}
                     isExpanded={expandedSinLeer}
                     onToggle={() => setExpandedSinLeer(!expandedSinLeer)}
                 />
