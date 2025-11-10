@@ -1,17 +1,36 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import "./VendedorCardPedido.css";
 import { FaRegEnvelope, FaPhoneAlt, FaSun } from 'react-icons/fa';
 import {useNavigate} from "react-router-dom";
 import { HiHome } from 'react-icons/hi2';
+import {getUser} from "../../services/UsersService.js";
 
-const VendedorCardPedido = ({ vendedor }) => {
+const VendedorCardPedido = ({ idVendedor }) => {
     const navigate = useNavigate();
+    const [vendedor, setVendedor] = useState(null);
+
+    useEffect(() => {
+        if (!idVendedor) return;
+
+        getUser(idVendedor)
+            .then((data) => {
+                setVendedor(data);
+            }
+            )
+            .catch((error) => {
+                console.error("Error al obtener el vendedor:", error);
+            });
+    }, [idVendedor]);
+
+    if (!vendedor) return <div className="loading">Cargando vendedor...</div>;
+
+
     return (
         <div className="vendedor-card">
             <div className="vendedor-header">
                 <div className="vendedor-logo">
-                    {vendedor.logo ? (
-                        <img src={vendedor.logo} alt={vendedor.nombre} />
+                    {vendedor?.imagenPerfil ? (
+                        <img src={vendedor?.imagenPerfil} alt={vendedor.nombre} />
                     ) : (
                         <FaSun className={"logo-placeholder"} color={"yellow"}/>
                     )}

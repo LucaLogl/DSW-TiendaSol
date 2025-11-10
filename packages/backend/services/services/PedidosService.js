@@ -41,7 +41,6 @@ export class PedidosService {
                     moneda: body.moneda,
                     direccionEntrega: comprador.direccion
                 });
-                console.log(pedido)
 
                 return this.productosService.actualizarStock(pedido.items)
                     .then(() => {
@@ -68,7 +67,7 @@ export class PedidosService {
                 this.obtenerUsuario(idUsuario)
                     .then(usuario => {
                     const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
-                    const cambio = new CambioEstadoPedido(nuevoEstado, usuario, motivo);
+                    const cambio = new CambioEstadoPedido(nuevoEstado, usuario.id, motivo);
                     pedido.actualizarEstado(estadoNuevo, cambio);
                     return this.pedidosRepository.actualizar(pedido);
                 })
@@ -77,10 +76,15 @@ export class PedidosService {
     }
 
 
-    obtenerPedidosDeUsuario(idUsuario) {
-        return this.pedidosRepository.obtenerDe(idUsuario)
-            .then(pedidos => pedidos.map(pedido => this.toDTO(pedido)));
+    obtenerPedidosDeUsuario(idUsuario, estado) {
+        return this.pedidosRepository.obtenerDe(idUsuario, estado)
+            .then(pedidos => {
+                const mapeados = pedidos.map(pedido => this.toDTO(pedido));
+                console.log(mapeados);
+                return mapeados;
+            });
     }
+
 
     contarPedidosUsuario(idUsuario, tipo) {
         return this.pedidosRepository.obtenerCantPedidosDe(idUsuario);

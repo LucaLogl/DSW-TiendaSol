@@ -9,6 +9,8 @@ export class ProductosService {
         this.productosRepository = ProductosRepository.instance();
         this.defaultPage = 0;
         this.defaultSize = 10;
+        this.usuariosService = usuariosService;
+
 
     }
 /*
@@ -39,7 +41,7 @@ export class ProductosService {
         return this.obtenerUsuario(body.vendedor)
             .then(vendedor => {
                 const nuevoProducto = new Producto(
-                    vendedor,
+                    vendedor.id,
                     body.nombre,
                     body.descripcion,
                     body.categorias,

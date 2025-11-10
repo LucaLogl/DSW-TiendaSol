@@ -3,10 +3,10 @@ import "./PedidoDetalle.css";
 import { useParams, useNavigate } from "react-router-dom";
 import ItemPedido from "../../components/ItemPedido/ItemPedido";
 import VendedorCardPedido from "../../components/VendedorCard/VendedorCardPedido";
-import pedidosEjemplo from "../../mockData/Pedido.js";
 import HistorialEstados from "../../components/historialEstados/HistorialEstados.jsx";
 import ModalCancel from "../../components/modalCancel/ModalCancel.jsx";
 import DireccionEntregaCard from "../../components/DireccionEntregaCard/DireccionEntregaCard";
+import {obtenerPedidoPorID} from "../../services/PedidosService.js";
 
 
 const PedidoDetalle = () => {
@@ -17,15 +17,16 @@ const PedidoDetalle = () => {
     const [motivoCancelacion, setMotivoCancelacion] = useState("");
 
     useEffect(() => {
-        // Aquí llamarías a tu API para obtener el pedido
-        // Por ahora usamos datos de ejemplo
-        cargarPedido(id);
-    }, [id]);
 
-    const cargarPedido = (pedidoId) => {
-        const pedido = pedidosEjemplo.find(pedido => pedido.id === pedidoId);
-        setPedido(pedido);
-    };
+        obtenerPedidoPorID(id)
+            .then((data) => {
+                console.log(data);
+                setPedido(data);
+            })
+            .catch((error) => {
+                console.error("Error al obtener el pedido:", error);
+            });
+    }, [id]);
 
     const handleCancelar = () => {
         setShowCancelModal(true);
@@ -66,7 +67,7 @@ const PedidoDetalle = () => {
                     <div className="pedido-header">
                         <h2>Pedido #{pedido.id}</h2>
                         <p className="pedido-info">
-                            Realizado el {pedido.fechaCreacion} • {pedido.cantidadProductos} productos • {pedido.direccionEntrega.calle}
+                            Realizado el {pedido.fechaCreacion} • {pedido.items.length} productos • {pedido.direccionEntrega}
                         </p>
                     </div>
 
@@ -88,9 +89,9 @@ const PedidoDetalle = () => {
 
                     {/* Vendedor y Dirección */}
                     <div className="pedido-footer-cards">
-                        <VendedorCardPedido vendedor={pedido.vendedor} />
+                        <VendedorCardPedido idVendedor={pedido.vendedor} />
 
-                        <DireccionEntregaCard direccion={pedido.direccionEntrega} />
+                        <DireccionEntregaCard direccion={pedido.direccionEntrega} ubicacion={pedido.ubicacionEntrega} />
 
                     </div>
                 </div>

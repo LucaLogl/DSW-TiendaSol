@@ -28,14 +28,22 @@ export class PedidosRepository extends Repository {
             .then(savedEntity => savedEntity.populate(['comprador', 'vendedor', 'direccionEntrega.ubicacion']));
     }
 
-    obtenerDe(idUsuario) {
-        return this.model.find({
+    obtenerDe(idUsuario, estado) {
+        const query = {
             $or: [
-                { "comprador": idUsuario },
-                { "vendedor": idUsuario }
+                { comprador: idUsuario },
+                { vendedor: idUsuario }
             ]
-        }).populate('direccionEntrega.ubicacion');
+        };
+
+        if (estado) {
+            query.estado = estado;
+        }
+
+        return this.model.find(query)
+            .populate('direccionEntrega.ubicacion');
     }
+
 
     obtenerPorID(id) {
         return super.obtenerPorID(id)

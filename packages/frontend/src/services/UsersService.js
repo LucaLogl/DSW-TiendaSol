@@ -42,6 +42,7 @@ export const createUser = (formData) => {
 };
 
 export const getAllVendedores = () => {
+
     return axios.get(`${API_BASE_URL}/usuarios/vendedores`)
         .then((response) => response.data)
         .catch((error) => {
@@ -49,3 +50,17 @@ export const getAllVendedores = () => {
             throw error;
         });
 };
+
+export const obtenerPedidosDe = (id, estado) => {
+    const params = estado ? { estado: estado.toUpperCase() } : {};
+    const url = `${API_BASE_URL}/usuarios/${id}/pedidos`;
+
+    console.log("Llamando a la URL:", url, "con params:", params);
+
+    return axios.get(url, { params })
+        .then((response) => response.data)
+        .catch((error) => {
+            console.error(`Error al obtener los pedidos del usuario ${id}:`, error);
+            throw error;
+        });
+}

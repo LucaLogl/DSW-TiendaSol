@@ -1,31 +1,38 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import React, {useEffect, useState} from "react";
 import { Package } from "lucide-react";
-import pedidosMock from "../../mockData/Pedidos";
 
 import FiltroHistorialPedidos from "../../components/filtroHistorialPedidos/FiltroHistorialPedidos";
 import ListaHistorialPedidos from "../../components/listaHistorialPedidos/ListaHistorialPedidos";
 
 import "./HistorialPedidos.css";
+import {obtenerPedidosDe} from "../../services/UsersService.js";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 
 const HistorialPedidos = () => {
-    const { id } = useParams();
-    const [filter, setFilter] = useState("TODOS");
+    const { user } = useAuth();
+    const [filter, setFilter] = useState(null);
+    const [pedidos, setPedidos] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
-    // Filtra solo los pedidos del usuario correspondiente
+    useEffect(() => {
+        if (!user?.id) return;
 
-    const userOrders = pedidosMock.filter(
-        (p) =>
-            String(p.comprador.id) === String(id) ||
-            String(p.vendedor.id) === String(id)
-    );
+        setLoading(true);
+        setError(null);
 
-    const filteredOrders =
-        filter === "TODOS"
-            ? userOrders
-            : userOrders.filter(
-                (p) => p.estado.toUpperCase() === filter.toUpperCase()
-            );
+        obtenerPedidosDe(user.id, filter)
+            .then((data) => {
+                const orders = Array.isArray(data) ? data : (data?.pedidos ?? []);
+                setPedidos(orders);
+            })
+            .catch((err) => {
+                console.error(err);
+                setError('No se pudieron cargar los pedidos');
+                setPedidos([]);
+            })
+            .finally(() => setLoading(false));
+    }, [filter]);
 
     return (
         <div className="page-container" role="main">
@@ -42,9 +49,11 @@ const HistorialPedidos = () => {
                 />
 
                 <ListaHistorialPedidos
-                    orders={filteredOrders}
+                    orders={pedidos}
                     aria-labelledby="order-history-title"
+                    filter={filter}
                 />
+
             </div>
         </div>
 

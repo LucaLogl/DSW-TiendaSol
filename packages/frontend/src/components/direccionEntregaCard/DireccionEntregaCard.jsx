@@ -3,7 +3,7 @@ import "./DireccionEntregaCard.css";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import {RotateCw} from "lucide-react";
 
-const DireccionEntregaCard = ({ direccion, handleOnChange=null, showActions=false }) => {
+const DireccionEntregaCard = ({ direccion, ubicacion, handleOnChange=null, showActions=false }) => {
     if (!direccion) return null;
 
     return (
@@ -15,10 +15,10 @@ const DireccionEntregaCard = ({ direccion, handleOnChange=null, showActions=fals
                 <FaMapMarkerAlt color="red" className="direccion-icon" />
                 <div className="direccion-info">
                     <span className="direccion-text">
-                        {direccion.calle}, {direccion.ciudad}
+                        {direccion}
                     </span>
                     <p className="direccion-text">
-                        {direccion.provincia}, {direccion.codigoPostal}
+                        {ubicacion}
                     </p>
                 </div>
 

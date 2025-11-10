@@ -7,7 +7,7 @@ const PedidoCard = ({ order }) => {
     const navigate = useNavigate();
 
     const getStatusClass = (estado) => {
-        switch (estado.toLowerCase()) {
+        switch (estado?.toLowerCase()) {
             case "enviado":
             case "entregado":
                 return "status-enviado";
@@ -22,7 +22,7 @@ const PedidoCard = ({ order }) => {
     };
 
     const getStatusIcon = (estado) => {
-        switch (estado.toLowerCase()) {
+        switch (estado?.toLowerCase()) {
             case "enviado":
             case "entregado":
                 return <Truck size={18} />;
@@ -33,11 +33,28 @@ const PedidoCard = ({ order }) => {
         }
     };
 
-    const formatCurrency = (amount, currency) =>
-        amount.toLocaleString("es-AR", {
-            style: "currency",
-            currency: currency || "ARS",
-        });
+    const currencyMap = {
+        PESOS_ARG: "ARS",
+        DOLAR_USA: "USD",
+        REAL: "BRL"
+    };
+
+    const formatCurrency = (amount, moneda) => {
+        const validCurrency = currencyMap[moneda] || "ARS";
+        const value = Number(amount);
+        if (!Number.isFinite(value)) return "-";
+        try {
+            return value.toLocaleString("es-AR", {
+                style: "currency",
+                currency: validCurrency,
+            });
+        } catch {
+            return value.toLocaleString("es-AR", {
+                style: "currency",
+                currency: "ARS",
+            });
+        }
+    };
 
     return (
         <div className="order-card" role="listitem" aria-labelledby={`order-${order.id}-title`}>
@@ -64,7 +81,7 @@ const PedidoCard = ({ order }) => {
                 role="status"
                 aria-label={`Estado del pedido: ${order.estado}`}
             >
-                {getStatusIcon(order.estado)} {order.estado.toUpperCase()}
+                {getStatusIcon(order.estado)} {order.estado?.toUpperCase()}
             </span>
                     <button
                         className="arrow-btn"

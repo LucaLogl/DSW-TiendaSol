@@ -2,6 +2,7 @@ import {Validator} from "../validation/Validator.js";
 import {Mapper} from "./Mapper.js";
 import { usuariosService } from "../services/factories/ServiceFactory.js";
 import {usuarioSchema} from "./Schemas.js";
+import * as querystring from "node:querystring";
 
 
 export class UsuariosController {
@@ -31,10 +32,11 @@ export class UsuariosController {
     getPedidosDeUsuario = (req, res, next) => {
 
         const idUsuario = req.params.id;
+        const estado = req.query.estado;
 
         this.validator.checkObtenerPedidosUsuario(idUsuario)
             .then(() => {
-                return this.usuariosService.obtenerPedidosDeUsuario(idUsuario);
+                return this.usuariosService.obtenerPedidosDeUsuario(idUsuario, estado);
             })
             .then(pedidosUsuario => res.status(200).json(pedidosUsuario))
             .catch(error => {

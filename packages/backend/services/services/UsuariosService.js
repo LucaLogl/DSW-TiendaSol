@@ -25,8 +25,6 @@ export class UsuariosService {
     }*/
 
     setPedidosService(pedidosService) {
-        console.log("seteado pedidos service")
-
         this._pedidosService = pedidosService;
     }
 
@@ -95,10 +93,16 @@ export class UsuariosService {
             .then(usuario => usuario.tipo === rol);
     }
 
-    obtenerPedidosDeUsuario(idUsuario) {
-        return this.pedidosService.obtenerPedidosDeUsuario(idUsuario)
+    obtenerPedidosDeUsuario(idUsuario, estado) {
+        let estadoNormalizado = null;
+        if (estado) {
+            estadoNormalizado = estado.toUpperCase();
+        }
+
+        return this.pedidosService.obtenerPedidosDeUsuario(idUsuario, estadoNormalizado)
             .then(pedidos => pedidos);
     }
+
 
     obtenerNotisUsuario(idUsuario, estadoLeida) {
         return this.notificacionService.obtenerNotisUsuario(idUsuario, estadoLeida);

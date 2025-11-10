@@ -17,7 +17,8 @@ export class PedidoDTO {
             pedido.direccionEntrega.ubicacion.pais
         ].filter(Boolean) // elimina null, undefined o strings vacíos
             .join(', ');
-        this.estado = pedido.estado.estadoPedido;
+        this.estado = pedido.estado;
         this.fechaCreacion = pedido.fechaCreacion;
+        this.historialEstados = pedido.historialEstados || [];
     }
 }

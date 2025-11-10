@@ -3,7 +3,17 @@ import React from "react";
 import './FiltroHistorialPedidos.css';
 
 const FiltroHistorialPedidos = ({ filter, setFilter }) => {
-    const filtros = ["TODOS", "ENVIADO", "ENTREGADO", "CONFIRMADO", "EN PREPARACIÓN", "CANCELADO"];
+    const filtros = ["TODOS", "PENDIENTE", "ENVIADO", "ENTREGADO", "CONFIRMADO", "EN PREPARACIÓN", "CANCELADO"];
+
+    const estadoMap = {
+        "TODOS": null,
+        "PENDIENTE": "PENDIENTE",
+        "ENVIADO": "ENVIADO",
+        "ENTREGADO": "ENTREGADO",
+        "CONFIRMADO": "CONFIRMADO",
+        "EN PREPARACIÓN": "EN_PREPARACION",
+        "CANCELADO": "CANCELADO"
+    };
 
     return (
         <div
@@ -14,8 +24,8 @@ const FiltroHistorialPedidos = ({ filter, setFilter }) => {
             {filtros.map((f) => (
                 <button
                     key={f}
-                    className={`filter-btn ${filter === f ? "active" : ""}`}
-                    onClick={() => setFilter(f)}
+                    className={`filter-btn ${filter === estadoMap[f] ? "active" : ""}`}
+                    onClick={() => setFilter(estadoMap[f])}
                     aria-pressed={filter === f}
                 >
                     {f}
