@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FaBell } from "react-icons/fa";
-import { getNotificacionesSinLeerMock, getNotificacionesLeidasMock } from "../../services/NotificationsService.js"; // ajustá la ruta
-import NotificationsPanel from "../../components/notificationPanel/NotificationPanel.jsx";
-import NotificationDetail from "../../components/notificationDetail/NotificationDetail.jsx";
+import { getNotificacionesSinLeerMock, getNotificacionesLeidasMock } from "../../services/NotificationsService.js";
+import NotificationsPanel from "../../components/notificaciones/notificationPanel/NotificationPanel.jsx";
+import NotificationDetail from "../../components/notificaciones/notificationDetail/NotificationDetail.jsx";
 import {useOutletContext} from "react-router-dom";
 import "./Notificaciones.css";
 

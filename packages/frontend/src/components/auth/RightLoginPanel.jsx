@@ -37,7 +37,6 @@ const RightLoginPanel = ({ formData, setFormData, error, setError, navigate, aut
             })
             .then((user) => {
                 const userCompleto = { ...user, email: formData.email };
-                console.log(userCompleto);
                 auth.login(userCompleto);
                 navigate("/", { replace: true });
             })

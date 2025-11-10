@@ -1,12 +1,11 @@
 import React, {useEffect, useState} from "react";
 import { Package } from "lucide-react";
-
-import FiltroHistorialPedidos from "../../components/filtroHistorialPedidos/FiltroHistorialPedidos";
-import ListaHistorialPedidos from "../../components/listaHistorialPedidos/ListaHistorialPedidos";
-
-import "./HistorialPedidos.css";
+import { FaSpinner } from "react-icons/fa";
+import FiltroHistorialPedidos from "../../components/historialPedidos/filtroHistorialPedidos/FiltroHistorialPedidos";
+import ListaHistorialPedidos from "../../components/historialPedidos/listaHistorialPedidos/ListaHistorialPedidos";
 import {obtenerPedidosDe} from "../../services/UsersService.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
+import "./HistorialPedidos.css";
 
 const HistorialPedidos = () => {
     const { user } = useAuth();
@@ -28,7 +27,7 @@ const HistorialPedidos = () => {
             })
             .catch((err) => {
                 console.error(err);
-                setError('No se pudieron cargar los pedidos');
+                setError("No se pudieron cargar los pedidos");
                 setPedidos([]);
             })
             .finally(() => setLoading(false));
@@ -48,11 +47,20 @@ const HistorialPedidos = () => {
                     aria-labelledby="order-history-title"
                 />
 
-                <ListaHistorialPedidos
-                    orders={pedidos}
-                    aria-labelledby="order-history-title"
-                    filter={filter}
-                />
+                {loading ? (
+                    <div className="loading-container">
+                        <FaSpinner className="fa-spinner" size={48} />
+                        <p>Cargando pedidos...</p>
+                    </div>
+                ) : error ? (
+                    <p className="error-message">{error}</p>
+                ) : (
+                    <ListaHistorialPedidos
+                        orders={pedidos}
+                        aria-labelledby="order-history-title"
+                        filter={filter}
+                    />
+                )}
 
             </div>
         </div>

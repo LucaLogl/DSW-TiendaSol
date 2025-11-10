@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import Hero from "../../components/hero/Hero";
-import StatsHomePage from "../../components/statsHomePage/StatsHomePage";
-import ProductosGridHomePage from "../../components/ProductosGridHomePage/ProductosGridHomePage";
-import TiendasGridHomePage from "../../components/tiendasGridHomePage/TiendasGridHomePage";
+import Hero from "../../components/homepage/hero/Hero";
+import StatsHomePage from "../../components/homepage/statsHomePage/StatsHomePage";
+import ProductosGridHomePage from "../../components/homepage/ProductosGridHomePage/ProductosGridHomePage";
+import TiendasGridHomePage from "../../components/homepage/tiendasGridHomePage/TiendasGridHomePage";
 import { productosMock } from "../../mockData/Producto";
 import { vendedoresMock } from "../../mockData/Tienda";
 

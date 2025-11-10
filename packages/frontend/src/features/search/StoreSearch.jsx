@@ -1,8 +1,7 @@
-import TiendasSearchBar from "../../components/tiendasSearchBar/TiendasSearchBar.jsx";
-import TiendaCard from "../../components/tiendaCard/TiendaCard.jsx";
+import TiendasSearchBar from "../../components/storeSearch/tiendasSearchBar/TiendasSearchBar.jsx";
+import TiendaCard from "../../components/storeSearch/tiendaCard/TiendaCard.jsx";
 import { useEffect, useState } from "react";
-import Pagination from "../../components/pagination/Pagination.jsx";
-import { getVendedores } from "../../services/StoreService.js";
+import Pagination from "../../components/commons/pagination/Pagination.jsx";
 import "./Search.css";
 import {getAllVendedores} from "../../services/UsersService.js";
 

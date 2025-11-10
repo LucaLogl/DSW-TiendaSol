@@ -90,8 +90,6 @@ export class PedidosService {
         return this.pedidosRepository.obtenerCantPedidosDe(idUsuario);
     }
 
-
-
     // ---------------------- Auxiliares
     toDTO(pedidoModel){
              return new PedidoDTO(pedidoModel);

@@ -20,7 +20,10 @@ export default function usuariosRoutes(){
     router.get(path + "/vendedores/:idVendedor", controller.obtenerPorVendedor);
 
     //Obtener productos de un vendedor con nombre TODO: cambiar ruta
-    //router.get(path + "/:idVendedor/productos", controller.obtenerVendedor);
+    router.get(path + "vendedores/:idVendedor/productos", controller.obtenerProductosVendedor);
+
+    //Obtener un vendedor por nombre
+    router.get(path + "/vendedores", controller.obtenerVendedor);
 
     // Obtener pedidos de un usuario
     router.get(path + "/:id/pedidos", controller.getPedidosDeUsuario)

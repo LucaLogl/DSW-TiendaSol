@@ -160,16 +160,12 @@ export class UsuariosService {
                 if (!usuarios || usuarios.length === 0) {
                     throw new ErrorNotFound('No se encontraron usuarios.');
                 }
-                return Promise.all(usuarios.map(usuario =>
-                    Promise.all([
-                        this.calcularProductosActivosUsuario(usuario._id),
-                        this.calcularProductosVendidosUsuario(usuario._id)
-                    ]).then(([cantProdsActivos, cantProdsVendidos]) =>
-                        new CompradorDTO(usuario, cantProdsActivos, cantProdsVendidos)
-                    )
-                ));
+
+                const promesasDTOs = usuarios.map(u => this.usuarioToDTO(u, tipoUsuario));
+                return Promise.all(promesasDTOs);
             });
     }
+
 
 
 

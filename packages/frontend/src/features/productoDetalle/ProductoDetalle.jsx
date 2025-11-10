@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./ProductoDetalle.css";
 import { useParams, useNavigate } from "react-router-dom";
-import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
-import CantidadSelector from "../../components/CantidadSelector/CantidadSelector";
+import ProductCarousel from "../../components/productoDetalle/productCarousel/ProductCarousel";
+import CantidadSelector from "../../components/commons/cantidadSelector/CantidadSelector";
 import {useCart} from "../../contexts/CartContext.jsx";
 import {fetchProducto, obtenerProductoPorId} from "../../services/ProductService.js";
-import VendedorCardProduct from "../../components/vendedorCardProduct/VendedorCardProduct.jsx";
+import VendedorCardProduct from "../../components/productoDetalle/vendedorCardProduct/VendedorCardProduct.jsx";
 import {getUser} from "../../services/UsersService.js";
 
 const ProductoDetalle = () => {

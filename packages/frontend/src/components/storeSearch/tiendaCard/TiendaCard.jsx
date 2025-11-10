@@ -1,0 +1,47 @@
+import "./TiendaCard.css";
+import {Link} from "react-router-dom";
+import defaultLogo from "../../../assets/logo-color.png";
+
+const TiendaCard = ({tienda}) => {
+    return (
+        <div key={tienda.id} className="tienda-card-search">
+            <div className="tienda-struct">
+                <img
+                    src={tienda.imagenPerfil || defaultLogo}
+                    alt={tienda.nombre}
+                    className="tienda-image-search"
+                />
+                <div className="tienda-info">
+                    <h3 className="tienda-name">{tienda.nombre}</h3>
+                    <div className="tienda-statistics">
+
+                        <div className="tienda-stat-row">
+                            <div className="tienda-stat">
+                                <p className="tienda-stat-number">{tienda.productosActivos}</p>
+                                <p className="tienda-stat-desc">Productos activos</p>
+                            </div>
+
+                            <div className="tienda-stat">
+                                <p className="tienda-stat-number">{tienda.productosVendidos}</p>
+                                <p className="tienda-stat-desc">Productos vendidos</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div className="tienda-details">
+
+
+                    </div>
+                    <div className="ver-tienda">
+                        <span className="ver-detalles">
+                        <Link to={`/productos/${tienda.id}/search`} className="link-no-style">Ver Tienda</Link>
+                    </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default TiendaCard

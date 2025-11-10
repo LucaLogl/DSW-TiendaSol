@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import './Search.css';
-import GridProductos from "../../components/GridProducto/GridProductos";
-import ProductSearchBar from "../../components/productsSearchBar/ProductSearchBar";
-import StoreProfileCard from "../../components/storeProfile/StoreProfileCard.jsx";
+import GridProductos from "../../components/productSearch/GridProducto/GridProductos";
+import ProductSearchBar from "../../components/productSearch/productsSearchBar/ProductSearchBar";
+import StoreProfileCard from "../../components/commons/storeProfile/StoreProfileCard.jsx";
 import {useParams} from "react-router-dom";
 import {fetchProductosDeVendedor} from "../../services/ProductService.js";
 import {getUser} from "../../services/UsersService.js";
@@ -30,7 +30,7 @@ const ProductSearch = () => {
     const fetchVendedor = () => {
         setLoadingTienda(true);
 
-        getUser(idVendedor)
+        getUser(idVendedor) //falta el mail
             .then((data) => setTienda(data))
             .catch((err) => console.error("Error al cargar vendedor:", err))
             .finally(() => setLoadingTienda(false));

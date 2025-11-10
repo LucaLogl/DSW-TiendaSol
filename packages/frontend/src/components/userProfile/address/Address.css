@@ -1,0 +1,90 @@
+.address-section {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    border: 2px solid #bdbfc1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 1rem auto;
+    max-width: 80%;
+}
+
+.address-content {
+    display: flex;
+    gap: 25px;
+}
+
+.map-placeholder {
+    width: 120px;
+    height: 120px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+            linear-gradient(#ddd 1px, transparent 1px),
+            linear-gradient(90deg, #ddd 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.5;
+}
+
+.map-pin {
+    position: relative;
+    z-index: 1;
+    color: #ff6b35;
+}
+
+.address-details {
+    flex: 1;
+}
+
+.address-details h3 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.address-line {
+    display: flex;
+    align-items: start;
+    gap: 8px;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+
+.address-icon {
+    width: 16px;
+    height: 16px;
+    color: #cc1111;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .address-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .map-placeholder {
+        width: 100px;
+        height: 100px;
+    }
+
+    .address-details h3 {
+        font-size: 20px;
+    }
+}

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "./Register.css";
 import logo from '../../../assets/logo-color.png';
-
 import HeaderPanel from "../../../components/auth/HeaderPanel.jsx";
 import RightPanel from "../../../components/auth/RightPanel.jsx";
 import FooterAuth from "../../../components/auth/FooterAuth.jsx";
@@ -16,6 +15,7 @@ const Register = () => {
             calle: "",
             altura: "",
             codigoPostal: "",
+            descripcion: "",
             ubicacion: {
                 ciudad: "",
                 provincia: "",
@@ -25,6 +25,7 @@ const Register = () => {
         ubicacionMapa: { lat: -34.6037, lng: -58.3816 },
         imagenPerfil: ""
     });
+
 
     const [credentials, setCredentials] = useState({
         password: "",

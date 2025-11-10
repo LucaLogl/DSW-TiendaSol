@@ -1,6 +1,6 @@
 /* ================= HEADER ================= */
 .auth-header {
-    width: 80%;
+    width: 68.7%;
     background: linear-gradient(135deg, var(--primary-blue) 0%, #BFDBFE 50%);
     padding: 20px 40px;
     display: flex;
@@ -75,7 +75,6 @@
 }
 
 .auth-right {
-    width: 70%;
     max-width: none;
     background-color: var(--primary-white);
     padding: 3rem 2rem;
@@ -83,16 +82,18 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-radius: 16px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.auth-right.register {
+    width: 70%;
+    border-radius: 16px;
     margin: 1rem auto;
 }
 
-/* Si necesitás ajustes puntuales */
-
-
 .auth-right.login {
-    padding: 50px 40px;
+    width: 100%;
+    padding: 60px 70px;
 }
 
 .auth-form-container {
@@ -407,6 +408,7 @@
     font-size: 0.9rem;
     margin-top: 5px;
     text-align: left;
+    margin-left: 2px;
 }
 
 .input-error-password {
@@ -477,15 +479,20 @@
 /* ================= MODAL ================= */
 .modal-overlay {
     position: fixed;
-    inset: 0;
-    background-color: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 999;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
 }
 
 .modal {
+    position: relative;
     background-color: var(--primary-white);
     padding: 2rem;
     border-radius: 12px;
@@ -493,11 +500,13 @@
     width: 90%;
     text-align: center;
     animation: scaleIn 0.3s ease forwards;
+    z-index: 10000;
 }
 
+
 @keyframes scaleIn {
-    from { transform: scale(0.8); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    from { transform: scale(0.9) translateY(-10px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
 /* ================= RESPONSIVE ================= */

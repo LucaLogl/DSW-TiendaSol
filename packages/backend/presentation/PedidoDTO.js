@@ -3,7 +3,6 @@ import { ItemPedidoDTO } from './ItemPedidoDTO.js';
 export class PedidoDTO {
 
     constructor(pedido) {
-        console.log("dto" + pedido);
         this.id = pedido.id;
         this.comprador = pedido.comprador;
         this.vendedor = pedido.vendedor;

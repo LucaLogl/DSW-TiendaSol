@@ -3,11 +3,11 @@ import { FaCartPlus } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../contexts/CartContext.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
-import ItemCarrito from "../../components/itemCarrito/ItemCarrito.jsx";
-import DireccionEntregaCard from "../../components/direccionEntregaCard/DireccionEntregaCard.jsx";
+import ItemCarrito from "../../components/carrito/itemCarrito/ItemCarrito.jsx";
+import DireccionEntregaCard from "../../components/commons/direccionEntregaCard/DireccionEntregaCard.jsx";
 import {useState} from "react";
 
-import ModalConfirm from "../../components/modalConfirm/ModalConfirm.jsx";
+import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx";
 
 import "./Carrito.css";
 
@@ -110,7 +110,7 @@ const Carrito = () => {
 
                 {/* Dirección de entrega */}
                 <DireccionEntregaCard
-                    direccion={user ? user.direccion : null}
+                    direccion={user ? user.direccion.calle + ", " + user.direccion.altura + ", " + user.direccion.ubicacion.ciudad : null}
                     handleOnChange={handleCambiarUbicacion}
                     showActions={true}
                     aria-label="Dirección de entrega seleccionada"

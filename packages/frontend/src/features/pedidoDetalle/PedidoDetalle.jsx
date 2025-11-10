@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./PedidoDetalle.css";
 import { useParams, useNavigate } from "react-router-dom";
-import ItemPedido from "../../components/ItemPedido/ItemPedido";
-import VendedorCardPedido from "../../components/VendedorCard/VendedorCardPedido";
-import HistorialEstados from "../../components/historialEstados/HistorialEstados.jsx";
-import ModalCancel from "../../components/modalCancel/ModalCancel.jsx";
-import DireccionEntregaCard from "../../components/DireccionEntregaCard/DireccionEntregaCard";
+import ItemPedido from "../../components/pedidoDetalle/itemPedido/ItemPedido";
+import VendedorCardPedido from "../../components/pedidoDetalle/vendedorCardPedido/VendedorCardPedido";
+import HistorialEstados from "../../components/pedidoDetalle/historialEstados/HistorialEstados.jsx";
+import ModalCancel from "../../components/commons/modalCancel/ModalCancel.jsx";
+import DireccionEntregaCard from "../../components/commons/direccionEntregaCard/DireccionEntregaCard";
 import {obtenerPedidoPorID} from "../../services/PedidosService.js";
 
 
@@ -96,7 +96,6 @@ const PedidoDetalle = () => {
                     </div>
                 </div>
 
-                {/* Columna Derecha - Historial del Pedido */}
                 <div className="pedido-right">
                     <div className="historial-card">
                             <HistorialEstados
@@ -107,7 +106,6 @@ const PedidoDetalle = () => {
                 </div>
             </div>
 
-            {/* Modal de Cancelación */}
             {showCancelModal && (
                 <ModalCancel
                     isOpen={showCancelModal}

@@ -65,7 +65,7 @@ export class UsuariosController {
             .catch(error => next(error));
     }
 
-    obtenerPorVendedor = (req, res, next) => {
+    obtenerProductosVendedor = (req, res, next) => {
         const idVendedor = req.params.idVendedor;
         const {
             search,

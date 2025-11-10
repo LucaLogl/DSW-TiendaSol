@@ -10,9 +10,8 @@ import StoreSearch from "./features/search/StoreSearch.jsx";
 import Notificaciones from "./features/notificaciones/Notificaciones.jsx";
 import ProductSearch from "./features/search/ProductSearch.jsx";
 import HomePage from "./features/homePage/HomePage.jsx";
-import CustomerProfile from "./features/userProfile/CustomerProfile.jsx";
+import UserProfile from "./features/userProfile/UserProfile.jsx";
 import HistorialPedidos from "./features/historialPedidos/HistorialPedidos.jsx";
-import StoreProfile from "./features/userProfile/StoreProfile.jsx";
 import ProductoDetalle from "./features/productoDetalle/ProductoDetalle.jsx";
 import Carrito from "./features/carrito/Carrito.jsx";
 
@@ -30,7 +29,7 @@ function App() {
                     <Route path="productos/:id" element={<ProductoDetalle />} />
                     <Route path="notificaciones/:id" element={<Notificaciones />} />
                     <Route path="productos/:idVendedor/search" element={<ProductSearch />} />
-                    <Route path="profile/:id" element={<CustomerProfile />} />
+                    <Route path="profile/:id" element={<UserProfile />} />
                     <Route path="historialPedidos/:id" element={<HistorialPedidos />} />
                 </Route>
 

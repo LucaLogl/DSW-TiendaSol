@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import "./CrearProducto.css";
 import { useNavigate } from "react-router-dom";
-import CancelButton from "../../components/buttons/CancelButton.jsx";
-import SubmitButton from "../../components/buttons/SubmitButton.jsx";
+import CancelButton from "../../components/crearProducto/cancelButton/CancelButton.jsx";
+import SubmitButton from "../../components/crearProducto/submitButton/SubmitButton.jsx";
 import { FaPlus } from 'react-icons/fa';
-import ModalConfirm from "../../components/modalConfirm/ModalConfirm.jsx";
+import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx";
 
 const CrearProducto = () => {
     const [formData, setFormData] = useState({

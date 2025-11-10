@@ -35,8 +35,6 @@ const direccionEntregaSchema = z.object({
     descripcion: z.string().optional(),
 }).loose();
 
-
-
 const MonedasEnum = z.enum(['PESOS_ARG', 'DOLAR_USA', 'REAL']);
 
 export const pedidoSchema = z.object({
