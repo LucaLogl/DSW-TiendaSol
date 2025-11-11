@@ -7,7 +7,7 @@ import cors from 'cors';
 
 
 // Load the appropriate .env file based on NODE_ENV
-const envFile = process.env.NODE_ENV === 'production' ? 'packages/backend/.env.prod' : 'packages/backend/.env.dev';
+const envFile = process.env.NODE_ENV === 'production' ? '.env.prod' : '.env.dev';
 dotenv.config({ path: envFile });
 
 console.log(`Environment: ${process.env.NODE_ENV}`);
