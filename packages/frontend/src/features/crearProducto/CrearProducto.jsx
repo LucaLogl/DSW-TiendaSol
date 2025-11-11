@@ -3,7 +3,6 @@ import "./CrearProducto.css";
 import { useNavigate } from "react-router-dom";
 import CancelButton from "../../components/crearProducto/cancelButton/CancelButton.jsx";
 import SubmitButton from "../../components/crearProducto/submitButton/SubmitButton.jsx";
-import { FaPlus } from "react-icons/fa";
 import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx";
 import { crearProducto } from "../../services/ProductService.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
@@ -48,7 +47,7 @@ const CrearProducto = () => {
         setFormData({ ...formData, imagenes: [...formData.imagenes, ...files] });
     };
 
-    // 🟢 Nuevo handler sin async/await:
+
     const handleSubmit = (e) => {
         e.preventDefault();
         setErrorMsg("");
@@ -68,7 +67,7 @@ const CrearProducto = () => {
         // Llamada al service (devuelve una promesa)
         crearProducto(productoData)
             .then((nuevoProducto) => {
-                setNuevoProductoId(nuevoProducto._id);
+                setNuevoProductoId(nuevoProducto.id);
                 setOpenConfirm(true);
             })
             .catch((error) => {
@@ -138,6 +137,7 @@ const CrearProducto = () => {
                                 id="stock"
                                 name="stock"
                                 type="number"
+                                min="1"
                                 value={formData.stock}
                                 onChange={handleChange}
                                 required
@@ -153,6 +153,7 @@ const CrearProducto = () => {
                                 id="precio"
                                 name="precio"
                                 type="number"
+                                min="1"
                                 value={formData.precio}
                                 onChange={handleChange}
                                 required
@@ -167,7 +168,7 @@ const CrearProducto = () => {
                                 value={formData.moneda}
                                 onChange={handleChange}
                             >
-                                <option value="DOLAR">Dólar</option>
+                                <option value="DOLAR_USA">Dólar</option>
                                 <option value="PESOS_ARG">Pesos Argentinos</option>
                                 <option value="REAL">Real</option>
                             </select>

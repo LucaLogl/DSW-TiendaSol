@@ -1,7 +1,7 @@
 import {Validator} from "../validation/Validator.js";
 import {Mapper} from "./Mapper.js";
 import { usuariosService } from "../services/factories/ServiceFactory.js";
-import {usuarioSchema} from "./Schemas.js";
+import {direccionEntregaSchema, usuarioSchema} from "./Schemas.js";
 import * as querystring from "node:querystring";
 
 
@@ -120,6 +120,17 @@ export class UsuariosController {
     obtenerVendedores = (req, res, next) => {
         this.usuariosService.obtenerTodos("VENDEDOR")
             .then(vendedores => res.status(200).json(vendedores))
+            .catch(error => next(error));
+    }
+
+    cambiarDireccionUsuario = (req, res, next) => {
+        const idUsuario = req.params.idUsuario;
+        const nuevaDireccion = req.body.direccion;
+
+        const data = this.mapper.schemaOf(nuevaDireccion, direccionEntregaSchema);
+
+        this.usuariosService.cambiarDireccion(idUsuario, data)
+            .then(usuarioActualizado => res.status(200).json(usuarioActualizado))
             .catch(error => next(error));
     }
 

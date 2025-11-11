@@ -15,7 +15,7 @@ const SuccessAlert = ({ message, onClose, duration = 3000 }) => {
         <div className="alert-overlay">
             <div className="alert-container success">
                 <div className="alert-icon">
-                    <FaCheck size={24} color="#ffffff" />
+                    <FaCheck size={18} color="#ffffff" />
                 </div>
                 <div className="alert-message">{message}</div>
             </div>

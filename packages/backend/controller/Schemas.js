@@ -27,7 +27,7 @@ const ubicacionSchema = z.object({
     pais: z.string().min(1),
 });
 
-const direccionEntregaSchema = z.object({
+export const direccionEntregaSchema = z.object({
     calle: z.string().min(1),
     altura: z.number(),
     codigoPostal: z.string().min(1),

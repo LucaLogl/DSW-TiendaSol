@@ -111,12 +111,20 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
                                 </Link>
                             </li>
                         )}
-                        {user?.tipo === 'vendedor' && (
+                        {user?.tipo === 'VENDEDOR' && (
+                            <>
                             <li>
                                 <Link to={`/productos/${user.id}/search`} className="nav-link">
                                     <h3 className="link-name">Mis Productos</h3>
                                 </Link>
                             </li>
+
+                            <li>
+                                <Link to={`/producto/create`} className="nav-link">
+                                    <h3 className="link-name">Crear Producto</h3>
+                                </Link>
+                            </li>
+                            </>
                         )}
                     </ul>
                 </div>

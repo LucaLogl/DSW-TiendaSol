@@ -1,4 +1,5 @@
 import axios from 'axios';
+import {id} from "zod/v4/locales";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -61,6 +62,18 @@ export const obtenerPedidosDe = (id, estado) => {
         .then((response) => response.data)
         .catch((error) => {
             console.error(`Error al obtener los pedidos del usuario ${id}:`, error);
+            throw error;
+        });
+}
+
+export const cambiarDireccionUsuario = (idUsuario, nuevaDireccion) => {
+    console.log(nuevaDireccion);
+    return axios.patch(`${API_BASE_URL}/usuarios/${idUsuario}/direccion`, nuevaDireccion, {
+        headers: { "Content-Type": "application/json" }
+    })
+        .then((response) => response.data)
+        .catch((error) => {
+            console.error(`Error al cambiar la dirección del usuario ${idUsuario}:`, error);
             throw error;
         });
 }

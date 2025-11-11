@@ -28,5 +28,11 @@ export class UsuariosRepository extends Repository {
         const filtro = {tipo: tipo,};
         return this.model.find(filtro);
     }
+
+    actualizarDireccion (id, nuevaDireccion) {
+        const filtro = { _id: id };
+        const actualizacion = { direccion: nuevaDireccion };
+        return this.model.findOneAndUpdate(filtro, actualizacion, { new: true });
+    }
 }
 

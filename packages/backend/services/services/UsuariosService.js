@@ -166,7 +166,23 @@ export class UsuariosService {
             });
     }
 
+    cambiarDireccion (idUsuario, nuevaDireccion) {
+        const nuevaUbic = new Ubicacion(
+            nuevaDireccion.ubicacion.ciudad,
+            nuevaDireccion.ubicacion.provincia,
+            nuevaDireccion.ubicacion.pais
+        );
+        const nuevaDireccionEntrega = new DireccionEntrega(
+            nuevaDireccion.calle,
+            nuevaDireccion.altura,
+            nuevaDireccion.codigoPostal,
+            nuevaUbic,
+            nuevaDireccion.descripcion
+        );
 
+        return this.usuariosRepository.actualizarDireccion(idUsuario, nuevaDireccionEntrega)
+            .then(usuarioActualizado => this.usuarioToDTO(usuarioActualizado, usuarioActualizado.tipo));
+    }
 
 
 }

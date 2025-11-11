@@ -1,0 +1,18 @@
+.cancel-button {
+    background-color: #f44336;
+    border: none;
+    color: white;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+.cancel-button:hover {
+    background-color: #da190b;
+}
+.cancel-button-icon {
+    margin-right: 0.5rem;
+}

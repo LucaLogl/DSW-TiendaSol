@@ -10,6 +10,8 @@ import {useState} from "react";
 import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx";
 
 import "./Carrito.css";
+import ModalCambiarDireccion from "../../components/commons/modalCambiarDireccion/ModalCambiarDireccion.jsx";
+import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
 
 const Carrito = () => {
     const { carrito, total, agregarProducto, eliminarProducto, actualizarCantidad } = useCart();
@@ -17,6 +19,8 @@ const Carrito = () => {
     const navigate = useNavigate();
 
     const [openConfirm, setOpenConfirm] = useState(false);
+    const [selectedAddress, setSelectedAddress] = useState(null);
+    const [showAlert, setShowAlert] = useState(false);
 
     const handleCantidadChange = (productoId, nuevaCantidad) => {
         const cantidadNum = Number(nuevaCantidad) || 0;
@@ -25,6 +29,7 @@ const Carrito = () => {
 
     const handleEliminar = (productoId) => {
         eliminarProducto(productoId);
+        setShowAlert(true);
     };
 
     const handleCambiarUbicacion = () => {
@@ -34,8 +39,7 @@ const Carrito = () => {
             return;
         }
 
-        // Si está logueado, podría ir a una pantalla de direcciones
-        navigate("/usuario/direcciones");
+        handleOpenAddressSelect()
     };
 
     const handleRealizarPedido = () => {
@@ -59,6 +63,14 @@ const Carrito = () => {
 
     const handleCloseConfirm = () => {
         setOpenConfirm(false);
+    }
+
+    const handleOpenAddressSelect = () => {
+        setSelectedAddress(true);
+    }
+
+    const handleCloseAddressSelect = () => {
+        setSelectedAddress(false);
     }
 
    // const itemsCarrito = Array.from(carrito.values());
@@ -131,6 +143,14 @@ const Carrito = () => {
                 </button>
 
                 <ModalConfirm open={openConfirm} handleClose={handleCloseConfirm} />
+                <ModalCambiarDireccion open={selectedAddress} handleClose={handleCloseAddressSelect}/>
+                {showAlert && (
+                    <SuccessAlert
+                        message="Producto eliminado del carrito correctamente"
+                        onClose={() => setShowAlert(false)}
+                        duration={3000}
+                    />
+                )}
 
 
             </div>

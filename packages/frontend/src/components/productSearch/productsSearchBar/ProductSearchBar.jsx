@@ -1,4 +1,3 @@
-import { Package } from 'lucide-react';
 import './ProductSearchBar.css';
 import { SearchButton } from "../../commons/searchButton/SearchButton.jsx";
 import {FaCross} from "react-icons/fa";
@@ -23,7 +22,6 @@ const ProductSearchBar = ({
         <div className="product-search-bar">
             {/* Header */}
             <div className="search-header">
-                <Package className="search-icon" size={24} />
                 <h2>Buscar Productos</h2>
                 {!loading && totalProductos > 0 && (
                     <span className="results-count">

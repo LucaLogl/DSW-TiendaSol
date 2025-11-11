@@ -92,7 +92,7 @@ const ProductCard = ({ producto }) => {
                 <div>
                     <Link
                         to={`/productos/${producto.id}`}
-                        className={`add-to-cart-btn ${stock === 0 ? 'disabled' : ''}`}
+                        className={`go-to-product-btn ${stock === 0 ? 'disabled' : ''}`}
                     >
                         {stock > 0 ? 'Ver Producto' : 'Sin stock'}
                     </Link>

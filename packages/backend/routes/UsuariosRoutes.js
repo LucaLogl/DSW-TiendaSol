@@ -34,6 +34,9 @@ export default function usuariosRoutes(){
     // Obtener un usuario por ID
     router.get(path + "/:idUsuario", controller.obtenerUsuarioPorID);
 
+    //cambiar la direccion de un usuario
+    router.patch(path + "/:idUsuario/direccion", controller.cambiarDireccionUsuario);
+
 
     return router;
 }

@@ -7,12 +7,14 @@ import {useCart} from "../../contexts/CartContext.jsx";
 import {fetchProducto, obtenerProductoPorId} from "../../services/ProductService.js";
 import VendedorCardProduct from "../../components/productoDetalle/vendedorCardProduct/VendedorCardProduct.jsx";
 import {getUser} from "../../services/UsersService.js";
+import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
 
 const ProductoDetalle = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [producto, setProducto] = useState(null);
     const [vendedor, setVendedor] = useState(null);
+    const [showAlert, setShowAlert] = useState(false);
     const cart = useCart();
 
 
@@ -28,7 +30,8 @@ const ProductoDetalle = () => {
     const [cantidad, setCantidad] = useState(1);
 
     const handleAgregarCarrito = () => {
-        cart.agregarProducto(producto, cantidad)
+        cart.agregarProducto(producto, cantidad);
+        setShowAlert(true);
     };
 
     const handleComprarAhora = () => {
@@ -105,6 +108,13 @@ const ProductoDetalle = () => {
                             <button className="btn-comprar-ahora" onClick={handleComprarAhora}>
                                 Comprar Ahora
                             </button>
+                            {showAlert && (
+                                <SuccessAlert
+                                    message="Producto agregado al carrito correctamente"
+                                    onClose={() => setShowAlert(false)}
+                                    duration={5000}
+                                />
+                            )}  
                         </div>
 
                         {/* Vendedor */}
