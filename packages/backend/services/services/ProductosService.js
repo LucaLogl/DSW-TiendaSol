@@ -121,24 +121,6 @@ export class ProductosService {
                     });
             });
     }
-
-    /*import { ProductoModel } from "../domain/Producto.js";
-
-obtenerProductosMasVendidos() {
-    return this.productosRepository.obtenerProductosMasVendidos()
-        .then(async (productos) => {
-            // 🔹 Hacemos populate aquí usando el modelo Mongoose
-            const productosPopulados = await ProductoModel.populate(productos, {
-                path: "vendedor",
-                select: "nombre email telefono", // campos que quieras del vendedor
-            });
-
-            // 🔹 Convertimos a DTO
-            const dtoPromises = productosPopulados.map(p => this.toDTO(p));
-            return Promise.all(dtoPromises);
-        });
-}
-*/
 }
 
 

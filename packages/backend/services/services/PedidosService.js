@@ -39,12 +39,13 @@ export class PedidosService {
                     items: itemsPedido,
                     total: body.total,
                     moneda: body.moneda,
-                    direccionEntrega: comprador.direccion
+                    direccionEntrega: body.direccionEntregaSchema
                 });
 
-                const estadoInicialObj = this.estadoPedidosService.obtenerEstadoPedido(pedido.estado);
+                console.log(pedido);
+
+                const estadoInicialObj = this.estadoPedidosService.obtenerEstadoPedido("PENDIENTE");
                 const cambioInicial = new CambioEstadoPedido(estadoInicialObj ? estadoInicialObj.estadoPedido : "PENDIENTE", comprador.id, "Creación del Pedido");
-                pedido.actualizarEstado(estadoInicialObj, cambioInicial);
 
                 return this.productosService.actualizarStock(pedido.items)
                     .then(() => {

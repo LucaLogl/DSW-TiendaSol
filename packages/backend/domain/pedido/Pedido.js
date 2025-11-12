@@ -34,7 +34,7 @@ export class Pedido {
     }*/
 
     actualizarEstado(nuevoEstado, cambio) {
-        this.estado = nuevoEstado.estadoPedido;
+        this.estado = nuevoEstado;
         this.historialEstados.push(cambio);
         nuevoEstado.accion(this);
     }

@@ -54,8 +54,7 @@ export class PedidosFactory {
             items,
             total,
             moneda,
-            direccionEntrega,
-            this.estadoPedidosService.obtenerEstadoPedido("PENDIENTE")
+            direccionEntrega
         );
 
         if (!pedido.total || pedido.total === 0) {
