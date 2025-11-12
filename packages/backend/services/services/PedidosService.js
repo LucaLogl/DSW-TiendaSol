@@ -42,10 +42,11 @@ export class PedidosService {
                     direccionEntrega: body.direccionEntregaSchema
                 });
 
-                console.log(pedido);
 
                 const estadoInicialObj = this.estadoPedidosService.obtenerEstadoPedido("PENDIENTE");
                 const cambioInicial = new CambioEstadoPedido(estadoInicialObj ? estadoInicialObj.estadoPedido : "PENDIENTE", comprador.id, "Creación del Pedido");
+                pedido.actualizarEstado(estadoInicialObj, cambioInicial);
+                console.log(pedido);
 
                 return this.productosService.actualizarStock(pedido.items)
                     .then(() => {
@@ -55,7 +56,6 @@ export class PedidosService {
                             vendedor: pedido.vendedor.id
                         };
                         return this.pedidosRepository.agregar(pedidoParaGuardar)
-                            .then(() => pedido);  // devolvemos el pedido completo con DTOs
                     });
             });
     }
