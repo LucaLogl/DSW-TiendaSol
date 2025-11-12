@@ -13,6 +13,7 @@ export default function productosRoutes(){
     //obtener productos mas vendidos
     router.get(path + "/masVendidos", controller.obtenerProductosMasVendidos);
 
+    //obtener producto por id
     router.get(path + "/:id", controller.obtenerProductoPorId);
 
 
