@@ -6,16 +6,32 @@ import {MongoDBClient} from "./configs/Database.js";
 import cors from 'cors';
 
 
-// Load the appropriate .env file based on NODE_ENV
-const envFile = process.env.NODE_ENV === 'production' ? '.env.prod' : '.env.dev';
-dotenv.config({ path: envFile });
+if (process.env.NODE_ENV !== "production") {
+    dotenv.config({ path: ".env.dev" });
+} else {
+    dotenv.config();
+}
 
 console.log(`Environment: ${process.env.NODE_ENV}`);
 
 const PORT = process.env.PORT;
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(",") || [];
+app.use(
+    cors({
+        origin: function (origin, callback) {
+            if (!origin || allowedOrigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                console.warn(`CORS bloqueado: ${origin}`);
+                callback(new Error("Not allowed by CORS"));
+            }
+        },
+        credentials: true,
+    })
+);
+
 
 app.use(express.json());
 
