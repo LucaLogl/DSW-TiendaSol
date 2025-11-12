@@ -25,6 +25,7 @@ export class EstadoPedidosService {
     }
     puedePasarAEstado(estadoAnterior, nuevoEstado) {
         const estado = this.obtenerEstadoPedido(estadoAnterior);
+        console.log("Estado: " + estado.estadoPedido);
         return estado.puedeSerSiguiente(nuevoEstado);
     }
 

@@ -46,7 +46,6 @@ export class PedidosService {
                 const estadoInicialObj = this.estadoPedidosService.obtenerEstadoPedido("PENDIENTE");
                 const cambioInicial = new CambioEstadoPedido(estadoInicialObj ? estadoInicialObj.estadoPedido : "PENDIENTE", comprador.id, "Creación del Pedido");
                 pedido.actualizarEstado(estadoInicialObj, cambioInicial);
-                console.log(pedido);
 
                 return this.productosService.actualizarStock(pedido.items)
                     .then(() => {
@@ -55,6 +54,7 @@ export class PedidosService {
                             comprador: pedido.comprador.id,
                             vendedor: pedido.vendedor.id
                         };
+                        console.log(pedidoParaGuardar);
                         return this.pedidosRepository.agregar(pedidoParaGuardar)
                     });
             });
@@ -73,6 +73,7 @@ export class PedidosService {
                     .then(usuario => {
                         const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
                         const cambio = new CambioEstadoPedido(nuevoEstado, usuario.id, motivo);
+                        console.log("Estado nuevo: ", estadoNuevo);
                         pedido.actualizarEstado(estadoNuevo, cambio);
                         return this.pedidosRepository.actualizar(pedido);
                     })
