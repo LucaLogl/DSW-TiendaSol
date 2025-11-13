@@ -1,6 +1,6 @@
 import React from 'react';
 import './GridProductos.css';
-import ProductCard from '../productCard/ProductCard.jsx';
+import ProductCard from '../../commons/productCard/ProductCard.jsx';
 import { Package, Loader2 } from 'lucide-react';
 import Pagination from '../../commons/pagination/Pagination.jsx';
 import {FaCross} from "react-icons/fa";

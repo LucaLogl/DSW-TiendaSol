@@ -1,14 +1,11 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import './ProductosGridHomePage.css';
+import ProductCard from "../../commons/productCard/ProductCard.jsx";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import "./ProductosGridHomePage.css";
 
 const ProductosGridHomePage = ({ productos }) => {
-    const [hoveredId, setHoveredId] = useState(null);
-    const navigate = useNavigate();
-
-    const handleProductClick = (producto) => {
-        navigate(`/productos/${producto.id}`);
-    };
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const productosPorVista = 4;
 
     if (!productos || productos.length === 0) {
         return (
@@ -23,40 +20,48 @@ const ProductosGridHomePage = ({ productos }) => {
         );
     }
 
+    const nextSlide = () => {
+        if (currentIndex + productosPorVista < productos.length) {
+            setCurrentIndex(currentIndex + productosPorVista);
+        }
+    };
+
+    const prevSlide = () => {
+        if (currentIndex > 0) {
+            setCurrentIndex(currentIndex - productosPorVista);
+        }
+    };
+
+    const visibleProductos = productos.slice(currentIndex, currentIndex + productosPorVista);
+
     return (
         <section className="productos-section" aria-labelledby="productos-heading">
             <h2 id="productos-heading">Los Más Vendidos</h2>
-            <div className="productos-grid" role="list">
-                {productos.map((producto) => (
-                    <article
-                        key={producto.id}
-                        role="listitem"
-                        className={`producto-card ${hoveredId === producto.id ? 'hovered' : ''}`}
-                        onMouseEnter={() => setHoveredId(producto.id)}
-                        onMouseLeave={() => setHoveredId(null)}
-                        onClick={() => handleProductClick(producto)}
-                        tabIndex={0}
-                        aria-label={`Ver detalles de ${producto.nombre}`}
-                    >
-                        <div className="producto-image-container">
-                            <span className="producto-badge" aria-hidden="true">#{producto.id}</span>
-                            <img
-                                src={producto.imagenes[0]}
-                                alt={`Imagen del producto ${producto.nombre}`}
-                            />
-                        </div>
-                        <div className="producto-info">
-                            <h3>{producto.nombre}</h3>
-                            <p className="producto-titulo">{producto.titulo}</p>
-                            <span className="producto-precio">
-                        ${producto.precio.toLocaleString('es-AR')}
-                    </span>
-                        </div>
-                    </article>
-                ))}
+
+            <div className="carousel-homepage-container">
+                <button
+                    className="carousel-homepage-btn left"
+                    onClick={prevSlide}
+                    disabled={currentIndex === 0}
+                >
+                    <FaChevronLeft />
+                </button>
+
+                <div className="carousel-homepage-track" role="list">
+                    {visibleProductos.map((producto) => (
+                        <ProductCard key={producto.id} producto={producto} />
+                    ))}
+                </div>
+
+                <button
+                    className="carousel-homepage-btn right"
+                    onClick={nextSlide}
+                    disabled={currentIndex + productosPorVista >= productos.length}
+                >
+                    <FaChevronRight />
+                </button>
             </div>
         </section>
-
     );
 };
 

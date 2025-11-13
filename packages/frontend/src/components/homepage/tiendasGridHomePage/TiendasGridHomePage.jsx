@@ -8,9 +8,9 @@ const TiendasGridHomePage = ({ vendedores }) => {
 
     const getInitials = (nombre) => {
         return nombre
-            .split(' ')
-            .map(n => n[0])
-            .join('')
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
             .slice(0, 2)
             .toUpperCase();
     };
@@ -24,7 +24,7 @@ const TiendasGridHomePage = ({ vendedores }) => {
     };
 
     const handleVerTodas = () => {
-        navigate('/vendedores/search');
+        navigate("/vendedores/search");
     };
 
     if (!vendedores || vendedores.length === 0) {
@@ -34,7 +34,7 @@ const TiendasGridHomePage = ({ vendedores }) => {
                     <h2>Tiendas más populares</h2>
                 </div>
                 <div className="tiendas-grid">
-                    {[1, 2, 3].map(i => (
+                    {[1, 2, 3].map((i) => (
                         <div key={i} className="tienda-card skeleton"></div>
                     ))}
                 </div>
@@ -54,41 +54,72 @@ const TiendasGridHomePage = ({ vendedores }) => {
                     Ver todas →
                 </button>
             </div>
+
             <div className="tiendas-grid" role="list">
-                {vendedores.map((vendedor) => (
-                    <article key={vendedor.id} role="listitem" className="tienda-card">
-                        <div className="tienda-logo-container">
-                            <div
-                                className="tienda-logo"
-                                aria-label={`Logo de ${vendedor.nombre}`}
-                            >
-                                {getInitials(vendedor.nombre)}
-                                <div className="tienda-status-badge" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                        <h3>{vendedor.nombre}</h3>
-                        <div className="tienda-rating">
-                    <span aria-label={`Calificación ${vendedor.stats?.rating || 0} estrellas`}>
-                        ⭐ {vendedor.stats?.rating || 0}
-                    </span>
-                            · {vendedor.stats?.totalSales?.toLocaleString() || 0} ventas
-                        </div>
-                        <div className="tienda-info">
-                            {vendedor.stats?.totalProducts || 0} productos · {vendedor.location}
-                        </div>
-                        <button
-                            onClick={() => handleVisitarTienda(vendedor)}
-                            disabled={selectedTienda?.id === vendedor.id}
-                            aria-label={`Visitar la tienda ${vendedor.nombre}`}
-                            className={`tienda-button ${selectedTienda?.id === vendedor.id ? 'loading' : ''}`}
+                {vendedores.map((vendedor) => {
+                    const ubicacion = vendedor.direccion?.ubicacion
+                        ? `${vendedor.direccion.ubicacion.ciudad}, ${vendedor.direccion.ubicacion.provincia}`
+                        : "Ubicación no disponible";
+
+                    const hasImage = !!vendedor.imagenPerfil;
+
+                    return (
+                        <article
+                            key={vendedor.id}
+                            role="listitem"
+                            className="tienda-card"
                         >
-                            {selectedTienda?.id === vendedor.id ? 'Cargando...' : 'Visitar tienda →'}
-                        </button>
-                    </article>
-                ))}
+                            <div className="tienda-logo-container">
+                                {hasImage ? (
+                                    <img
+                                        src={vendedor.imagenPerfil}
+                                        alt={`Logo de ${vendedor.nombre}`}
+                                        className="tienda-logo tienda-logo-img"
+                                        loading="lazy"
+                                    />
+                                ) : (
+                                    <div
+                                        className="tienda-logo tienda-logo-fallback"
+                                        aria-label={`Logo de ${vendedor.nombre}`}
+                                    >
+                                        {getInitials(vendedor.nombre)}
+                                    </div>
+                                )}
+                                <div
+                                    className="tienda-status-badge"
+                                    aria-hidden="true"
+                                ></div>
+                            </div>
+
+                            <h3>{vendedor.nombre}</h3>
+
+                            <div className="tienda-rating">
+                                <span aria-label={`Productos vendidos: ${vendedor.productosVendidos}`}>
+                                    🛒 {vendedor.productosVendidos.toLocaleString()} ventas
+                                </span>
+                            </div>
+
+                            <div className="tienda-info">
+                                {vendedor.productosActivos} productos · {ubicacion}
+                            </div>
+
+                            <button
+                                onClick={() => handleVisitarTienda(vendedor)}
+                                disabled={selectedTienda?.id === vendedor.id}
+                                aria-label={`Visitar la tienda ${vendedor.nombre}`}
+                                className={`tienda-button ${
+                                    selectedTienda?.id === vendedor.id ? "loading" : ""
+                                }`}
+                            >
+                                {selectedTienda?.id === vendedor.id
+                                    ? "Cargando..."
+                                    : "Visitar tienda →"}
+                            </button>
+                        </article>
+                    );
+                })}
             </div>
         </section>
-
     );
 };
 

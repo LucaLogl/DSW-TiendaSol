@@ -4,10 +4,9 @@ import StatsHomePage from "../../components/homepage/statsHomePage/StatsHomePage
 import ProductosGridHomePage from "../../components/homepage/ProductosGridHomePage/ProductosGridHomePage";
 import TiendasGridHomePage from "../../components/homepage/tiendasGridHomePage/TiendasGridHomePage";
 import { fetchProductosMasVendidos } from "../../services/ProductService.js";
-import { productosMock } from "../../mockData/Producto";
-import { vendedoresMock } from "../../mockData/Tienda";
+import { getAllVendedores } from "../../services/UsersService.js";
 
-import './HomePage.css';
+import "./HomePage.css";
 
 const HomePage = () => {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -15,65 +14,69 @@ const HomePage = () => {
     const [vendedores, setVendedores] = useState([]);
     const [stats, setStats] = useState({ productos: 0, vendedores: 0, ventas: 0 });
 
+    const fetchStats = (productosData, vendedoresData) => {
+        const productosArray = Array.isArray(productosData)
+            ? productosData
+            : productosData?.data || [];
 
-    const fetchBestProducts = () => {
-        fetchProductosMasVendidos()
-            .then(data => {
-                setProductos(data);
-            } )
-            .catch(err => console.error(err));
-    };
+        const vendedoresArray = Array.isArray(vendedoresData)
+            ? vendedoresData
+            : vendedoresData?.data || [];
 
-    // Simula fetch de vendedores usando la data mock
-    const fetchVendedores = () => {
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                const topVendedores = vendedoresMock
-                    .sort((a, b) => b.stats.totalSales - a.stats.totalSales) // Orden descendente por ventas
-                    .slice(0, 4); // Tomar los primeros 4
-                resolve(topVendedores);
-            }, 1200);
-        });
-    };
+        const totalVentas = vendedoresArray.reduce(
+            (acc, vendedor) => acc + (vendedor.productosVendidos || 0),
+            0
+        );
 
-    // Simula fetch de estadísticas
-    const fetchStats = () => {
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                resolve({
-                    productos: productosMock.length,
-                    vendedores: vendedoresMock.length,
-                    ventas: 50000
-                });
-            }, 800);
+        setStats({
+            productos: productosArray.length,
+            vendedores: vendedoresArray.length,
+            ventas: totalVentas
         });
     };
 
     useEffect(() => {
-        setIsLoaded(true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
 
-        // Cargar todos los datos
-        fetchBestProducts();
-        fetchVendedores().then(setVendedores);
-        fetchStats().then(setStats);
+        // Carga productos y vendedores en paralelo
+        Promise.all([fetchProductosMasVendidos(), getAllVendedores()])
+            .then(([productosData, vendedoresData]) => {
 
+                const productosArray = Array.isArray(productosData)
+                    ? productosData
+                    : productosData?.data || [];
+
+                const vendedoresArray = Array.isArray(vendedoresData)
+                    ? vendedoresData
+                    : vendedoresData?.data || [];
+
+                const topVendedores = vendedoresArray
+                    .sort((a, b) => (b.productosVendidos || 0) - (a.productosVendidos || 0))
+                    .slice(0, 4);
+
+                setProductos(productosArray);
+                setVendedores(topVendedores);
+
+                fetchStats(productosArray, vendedoresArray);
+                setIsLoaded(true);
+            })
+            .catch((err) => console.error("❌ Error al cargar datos iniciales:", err));
     }, []);
 
     return (
-        <div className={`home-container ${isLoaded ? 'loaded' : ''}`} role="main" aria-label="Página principal de TiendaSol">
+        <div
+            className={`home-container ${isLoaded ? "loaded" : ""}`}
+            role="main"
+            aria-label="Página principal de TiendaSol"
+        >
             <Hero />
             <StatsHomePage
                 productosCount={stats.productos}
                 vendedoresCount={stats.vendedores}
                 ventasCount={stats.ventas}
             />
-            <ProductosGridHomePage
-                productos={productos}
-            />
-            <TiendasGridHomePage
-                vendedores={vendedores}
-            />
+            <ProductosGridHomePage productos={productos} />
+            <TiendasGridHomePage vendedores={vendedores} />
         </div>
     );
 };

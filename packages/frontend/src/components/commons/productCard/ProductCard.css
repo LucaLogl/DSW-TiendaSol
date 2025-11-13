@@ -1,41 +1,61 @@
-/* --- Tarjeta de producto --- */
+/* --- Tarjeta general --- */
 .product-card {
     background-color: var(--primary-white);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     cursor: pointer;
-    border-top: 3px solid var(--primary-yellow);
+    border: 1px solid #e5e7eb;
+    width: 100%;
+    max-width: 340px;
+    min-width: 280px;
+    height: 480px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.product-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(135deg, #f59e0b 0%, var(--primary-yellow, #ffb300) 100%);
+    transition: width 0.3s ease;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.product-card:hover::before {
+    width: 100%;
 }
 
 .product-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* --- Imagen --- */
 .product-image {
     position: relative;
     width: 100%;
-    padding-top: 75%;
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    background-color: #f9fafb;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--primary-blue);
+    overflow: hidden;
 }
 
 .product-image img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: 95%;
+    height: 95%;
+    object-fit: contain;
     transition: transform 0.3s ease;
 }
 
@@ -44,59 +64,46 @@
 }
 
 .product-image-placeholder {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
+    background-color: #f3f4f6;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--primary-blue);
+    color: #9ca3af;
 }
 
-/* --- Información del producto --- */
+/* --- Info --- */
 .product-info {
-    padding: 1.5rem;
+    padding: 1rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
-    flex: 1;
-}
-
-.product-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    justify-content: space-between; /* empuja el botón hacia abajo */
+    flex-grow: 1;
+    box-sizing: border-box;
 }
 
 .product-titles h3 {
-    margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--primary-gray);
+    margin: 0;
     line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .product-subtitle {
-    margin-top: 0.25rem;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     color: #6b7280;
     font-weight: 500;
     line-height: 1.4;
-}
-
-/* --- Categorías --- */
-.category-badge {
-    background-color: var(--primary-yellow);
-    color: var(--primary-gray);
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
-    flex-shrink: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* --- Precio y stock --- */
@@ -104,29 +111,29 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.5rem;
+    margin-top: 0.3rem;
 }
 
 .price {
-    font-size: 1.75rem;
+    font-size: 1.4rem;
     font-weight: 700;
     color: var(--primary-blue);
 }
 
 .stock-badge {
-    padding: 0.375rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.875rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
 .stock-badge[data-available="true"] {
-    background-color: #d1fae5;
-    color: #065f46;
+    background-color: #e6fbe6;
+    color: #047857;
 }
 
 .stock-badge[data-available="false"] {
-    background-color: #fee2e2;
+    background-color: #fde2e2;
     color: #991b1b;
 }
 
@@ -134,50 +141,39 @@
 .product-vendedor-vendidos {
     display: flex;
     justify-content: space-between;
-    font-size: 0.8rem;
-    color: #666;
-    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    color: #777;
+    margin-top: 0.4rem;
 }
 
 /* --- Botón --- */
 .go-to-product-btn {
-    all: unset;
-    box-sizing: border-box;
-    display: inline-block;
+    display: block;
     width: 100%;
-    padding: 0.875rem;
-    background: linear-gradient(135deg, #ff6600 0%, #ff7722 100%);
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #ff7e00 0%, #ff9900 100%);
     color: white;
     border-radius: 8px;
     font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    font-size: 0.95rem;
     text-align: center;
-    margin-top: auto;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
 }
 
-.go-to-product-btn:hover:not(:disabled) {
+.go-to-product-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.4);
-}
-
-.go-to-product-btn:disabled {
-    background: linear-gradient(135deg, #ccc 0%, #999 100%);
-    cursor: not-allowed;
-    opacity: 0.6;
+    box-shadow: 0 3px 10px rgba(255, 126, 0, 0.4);
 }
 
 /* --- Responsive --- */
 @media (max-width: 768px) {
-    .product-info { padding: 1.25rem; }
-    .product-image { padding-top: 70%; }
-    .product-titles h3 { font-size: 1.125rem; }
-    .price { font-size: 1.5rem; }
-    .add-to-cart-btn { padding: 0.75rem; font-size: 0.95rem; }
-}
+    .product-card {
+        max-width: 100%;
+        height: 440px;
+    }
 
-@media (max-width: 480px) {
-    .product-header { flex-direction: column; align-items: flex-start; }
-    .product-price-stock { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .product-image {
+        aspect-ratio: 4 / 3;
+    }
 }

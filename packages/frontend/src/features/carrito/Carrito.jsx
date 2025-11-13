@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import { FaCartPlus } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../contexts/CartContext.jsx";
@@ -12,15 +12,19 @@ import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx
 import "./Carrito.css";
 import ModalCambiarDireccion from "../../components/commons/modalCambiarDireccion/ModalCambiarDireccion.jsx";
 import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
+import {realizarPedido} from "../../services/PedidosService.js";
 
 const Carrito = () => {
-    const { carrito, total, agregarProducto, eliminarProducto, actualizarCantidad } = useCart();
+    const { carrito, total, agregarProducto, eliminarProducto, actualizarCantidad, vaciarCarrito } = useCart();
     const { user } = useAuth();
     const navigate = useNavigate();
 
     const [openConfirm, setOpenConfirm] = useState(false);
     const [selectedAddress, setSelectedAddress] = useState(null);
     const [showAlert, setShowAlert] = useState(false);
+
+    const [pedidoId, setPedidoId] = useState(null);
+
 
     const handleCantidadChange = (productoId, nuevaCantidad) => {
         const cantidadNum = Number(nuevaCantidad) || 0;
@@ -52,9 +56,46 @@ const Carrito = () => {
             alert("Tu carrito está vacío.");
             return;
         }
+        const vendedorId = carrito[0].vendedor;
+        const moneda = carrito[0].moneda;
+        const pedidoData = {
+            comprador: user.id,
+            vendedor: vendedorId,
+            items: carrito.map(item => ({
+                producto: item.id,
+                cantidad: item.cantidad,
+                precioUnitario: item.precio
+            })),
+            moneda: moneda,
+            direccionEntregaSchema: {
+                calle: user.direccion.calle,
+                altura: user.direccion.altura,
+                codigoPostal: user.direccion.codigoPostal,
+                ubicacion: {
+                    ciudad: user.direccion.ubicacion?.ciudad,
+                    provincia: user.direccion.ubicacion?.provincia,
+                    pais: user.direccion.ubicacion?.pais
+                },
+                descripcion: user.direccion.descripcion || ""
+            }
+        };
 
-        // Redirigimos a la pantalla de confirmación de pedido
-        handleOpenConfirm();
+        realizarPedido(pedidoData)
+            .then((response) => {
+                const pedidoId = response.id || response._id;
+                setPedidoId(pedidoId);
+
+                handleOpenConfirm();
+            })
+            .then(() => {
+                vaciarCarrito();
+            })
+            .catch((error) => {
+
+                alert("Hubo un error al procesar tu pedido. Por favor, intenta nuevamente. Error: " + error.message);
+            });
+
+
     };
 
     const handleOpenConfirm = () => {
@@ -142,7 +183,7 @@ const Carrito = () => {
                     Realizar Pedido
                 </button>
 
-                <ModalConfirm open={openConfirm} handleClose={handleCloseConfirm} />
+                <ModalConfirm open={openConfirm} navigateTo={`/pedidos/${pedidoId}`} handleClose={handleCloseConfirm} />
                 <ModalCambiarDireccion open={selectedAddress} handleClose={handleCloseAddressSelect}/>
                 {showAlert && (
                     <SuccessAlert

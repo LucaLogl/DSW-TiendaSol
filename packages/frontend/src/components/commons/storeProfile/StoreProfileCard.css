@@ -1,6 +1,6 @@
 .store-profile-container {
     max-height: 100vh;
-    padding: 2rem;
+    padding: 1.5rem;
     background: linear-gradient(
             to bottom right,
             var(--secondary-yellow),
@@ -14,7 +14,7 @@
 
 .store-profile-card {
     margin: 0 auto;
-    padding: 2rem;
+    padding: 0.3rem;
     border-radius: 1rem;
     background: var(--primary-white);
     border: 2px solid var(--primary-yellow);
@@ -27,6 +27,7 @@
     gap: 2rem;
     justify-content: space-between;
     align-items: center;
+    padding: 1rem;
 }
 
 /* Store Info */
@@ -100,13 +101,13 @@
 
 .stat-card {
     text-align: center;
-    padding: 1.5rem 2rem;
+    padding: 0.5rem 0.5rem;
     border-radius: 1rem;
     background: rgba(255,255,255,0.85);
     backdrop-filter: blur(5px);
     border: 2px solid var(--primary-yellow);
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    min-width: 200px;
+    min-width: 1rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -126,7 +127,7 @@
 .stat-value {
     font-size: 2.5rem;
     font-weight: bold;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.1rem;
     color: var(--primary-blue);
 }
 

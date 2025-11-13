@@ -4,7 +4,7 @@ import { FaTimes} from "react-icons/fa";
 const CancelButton = ({ text, handle }) => {
     return (
         <button
-            type="cancel"
+            type="button"
             className={"cancel-button"}
             onClick={handle}
         >

@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import ProductCarousel from "../../components/productoDetalle/productCarousel/ProductCarousel";
 import CantidadSelector from "../../components/commons/cantidadSelector/CantidadSelector";
 import {useCart} from "../../contexts/CartContext.jsx";
-import {fetchProducto, obtenerProductoPorId} from "../../services/ProductService.js";
+import {fetchProducto} from "../../services/ProductService.js";
 import VendedorCardProduct from "../../components/productoDetalle/vendedorCardProduct/VendedorCardProduct.jsx";
 import {getUser} from "../../services/UsersService.js";
 import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";

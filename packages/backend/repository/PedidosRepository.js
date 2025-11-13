@@ -21,7 +21,7 @@ export class PedidosRepository extends Repository {
             total: pedido.total,
             moneda: pedido.moneda,
             direccionEntrega: pedido.direccionEntrega,
-            estado: pedido.estado,
+            estado: pedido.estado   ,
             fechaCreacion: pedido.fechaCreacion,
             historialEstados: pedido.historialEstados
         })
