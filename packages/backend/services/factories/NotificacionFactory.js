@@ -10,7 +10,8 @@ export class NotificacionFactory {
     }
 
     crearSegunEstadoPedido(pedido, destinatario, estado) {
-        const mensaje = `El pedido ${pedido.id} cambio al estado ${estado}`
+        const idNormalizado= pedido.idRelativo ? pedido.idRelativo : pedido.id;
+        const mensaje = `El pedido ${idNormalizado} cambio al estado ${estado}`
 
         return new Notificacion(pedido._id, destinatario, mensaje);
     }

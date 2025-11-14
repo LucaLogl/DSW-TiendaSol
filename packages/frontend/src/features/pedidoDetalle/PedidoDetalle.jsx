@@ -118,7 +118,7 @@ const PedidoDetalle = () => {
                 {/* Columna Izquierda - Detalles del Pedido */}
                 <div className="pedido-left">
                     <div className="pedido-header">
-                        <h2>Pedido #{pedido.id}</h2>
+                        <h2>Pedido #{pedido.idRelativo}</h2>
                         <p className="pedido-info">
                             Realizado el {pedido.fechaCreacion} • {pedido.items.length} productos • {pedido.direccionEntrega}
                         </p>

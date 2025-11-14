@@ -28,12 +28,14 @@ export class PedidosService {
         return Promise.all([
             this.obtenerUsuario(body.comprador),  // devuelve CompradorDTO
             this.obtenerUsuario(body.vendedor),   // devuelve VendedorDTO
-            this.pedidosFactory.crearItems(body.items)
+            this.pedidosFactory.crearItems(body.items),
+            this.pedidosRepository.obtenerCantPedidosDe(body.comprador) // devuelve la cantidad de pedidos del comprador
         ])
-            .then(([comprador, vendedor, itemsPedido]) => {
+            .then(([comprador, vendedor, itemsPedido, cantPedidos]) => {
                 this.validarItems(itemsPedido);
 
                 const pedido = this.pedidosFactory.instanciarPedido({
+                    idRelativo: cantPedidos + 1,
                     comprador,
                     vendedor,
                     items: itemsPedido,

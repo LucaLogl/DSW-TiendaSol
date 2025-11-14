@@ -8,7 +8,8 @@ import {schemaCambioEstado} from "./CambioEstadoPedido.js";
 
 export class Pedido {
 
-    constructor(comprador, vendedor, items,total, moneda, direccionEntrega, estado) {
+    constructor(idRelativo, comprador, vendedor, items,total, moneda, direccionEntrega, estado) {
+        this.idRelativo = idRelativo;
         this.comprador = comprador;
         this.vendedor = vendedor;
         this.items = items;
@@ -44,6 +45,7 @@ export class Pedido {
 
 
 export const schemaPedido = new Schema({
+    idRelativo: {type: Number},
     comprador: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
     vendedor: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
     items: {type: [schemaItemPedido], required: true},

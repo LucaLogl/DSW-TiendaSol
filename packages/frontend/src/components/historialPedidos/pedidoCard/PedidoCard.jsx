@@ -39,6 +39,8 @@ const PedidoCard = ({ order }) => {
         REAL: "BRL"
     };
 
+    const cantidadProductos = order.items.length || 0;
+
     const formatCurrency = (amount, moneda) => {
         const validCurrency = currencyMap[moneda] || "ARS";
         const value = Number(amount);
@@ -60,11 +62,11 @@ const PedidoCard = ({ order }) => {
         <div className="order-card" role="listitem" aria-labelledby={`order-${order.id}-title`}>
             <div className="order-content">
                 <div className="order-left">
-                    <h2 id={`order-${order.id}-title`}>Pedido #{order.id}</h2>
+                    <h2 id={`order-${order.idRelativo}-title`}>Pedido #{order.idRelativo}</h2>
                     <div className="order-info">
                         <span>{order.fechaCreacion}</span>
                         <span className="dot" aria-hidden="true">•</span>
-                        <span>{order.cantidadProductos} productos</span>
+                        <span>{cantidadProductos} productos</span>
                         <span className="dot" aria-hidden="true">•</span>
                         <span>
                     {order.direccionEntrega.calle}, {order.direccionEntrega.ciudad}

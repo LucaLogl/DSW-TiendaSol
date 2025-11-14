@@ -47,8 +47,9 @@ export class PedidosFactory {
         );
     }
 
-    instanciarPedido({ comprador, vendedor, items, total, moneda, direccionEntrega }) {
+    instanciarPedido({ idRelativo, comprador, vendedor, items, total, moneda, direccionEntrega }) {
         const pedido = new Pedido(
+            idRelativo,
             comprador,
             vendedor,
             items,
