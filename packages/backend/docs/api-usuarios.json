@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API de Usuarios",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "API actualizada para manejo de usuarios, pedidos, notificaciones y productos, reflejando el modelo actual."
   },
   "servers": [
@@ -141,6 +141,34 @@
           "404": { "description": "Vendedor no encontrado" }
         }
       }
+    },
+    "/usuarios/{idUsuario}/direccion": {
+      "patch": {
+        "summary": "Cambiar la dirección de un usuario",
+        "tags": ["Usuarios"],
+        "parameters": [
+          { "name": "idUsuario", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DireccionEntrega" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Dirección actualizada correctamente",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UsuarioDTO" }
+              }
+            }
+          },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
     }
   },
   "components": {
@@ -149,7 +177,7 @@
         "type": "object",
         "properties": {
           "nombre": { "type": "string", "example": "Juan Pérez" },
-          "telefono": { "type": "number", "example": 1112345678 },
+          "telefono": { "type": "string", "example": "1112345678" },
           "tipo": { "type": "string", "enum": ["COMPRADOR","VENDEDOR","ADMIN"], "example": "VENDEDOR" },
           "direccion": { "$ref": "#/components/schemas/DireccionEntrega" },
           "imagenPerfil": { "type": "string", "example": "https://example.com/perfil/juan.jpg" },
@@ -221,8 +249,8 @@
           "items": { "type": "array", "items": { "$ref": "#/components/schemas/ItemPedidoDTO" } },
           "total": { "type": "number" },
           "moneda": { "type": "string", "enum": ["PESOS_ARG","DOLAR_USA","REAL"] },
-          "direccionEntrega": { "type": "string" },
-          "ubicacionEntrega": { "type": "string" },
+          "direccionEntrega": { "$ref": "#/components/schemas/DireccionEntrega" },
+          "ubicacionEntrega": { "$ref": "#/components/schemas/Ubicacion" },
           "estado": { "type": "string", "enum": ["PENDIENTE","CONFIRMADO","EN_PREPARACION","ENVIADO","ENTREGADO","CANCELADO"] },
           "fechaCreacion": { "type": "string", "format": "date-time" },
           "historialEstados": { "type": "array", "items": { "$ref": "#/components/schemas/CambioEstadoDTO" } }
