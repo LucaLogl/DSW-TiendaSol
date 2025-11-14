@@ -1,0 +1,8 @@
+.alert-container.error {
+    background-color: #c62828;
+    border-left: 4px solid #ef5350;
+}
+
+.alert-container.error .alert-icon {
+    background-color: #ef5350;
+}

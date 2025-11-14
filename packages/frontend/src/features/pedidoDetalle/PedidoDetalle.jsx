@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./PedidoDetalle.css";
-import { useParams, useNavigate } from "react-router-dom";
+import {useParams, useNavigate, Link} from "react-router-dom";
 import ItemPedido from "../../components/pedidoDetalle/itemPedido/ItemPedido";
 import VendedorCardPedido from "../../components/pedidoDetalle/vendedorCardPedido/VendedorCardPedido";
 import HistorialEstados from "../../components/pedidoDetalle/historialEstados/HistorialEstados.jsx";
@@ -9,6 +9,9 @@ import DireccionEntregaCard from "../../components/commons/direccionEntregaCard/
 import { obtenerPedidoPorID, cambiarEstadoPedido } from "../../services/PedidosService.js";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import ModalCambioEstado from "../../components/commons/modalCambioEstado/ModalCambioEstado.jsx";
+import Loader from "../../components/commons/Loader/Loader.jsx";
+import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
+
 
 const PedidoDetalle = () => {
     const { id } = useParams();
@@ -17,6 +20,7 @@ const PedidoDetalle = () => {
 
     const [pedido, setPedido] = useState(null);
     const [showCancelModal, setShowCancelModal] = useState(false);
+    const [showAlertChange,setShowAlertChange] = useState(false);
     const [motivoCancelacion, setMotivoCancelacion] = useState("");
     const [showCambioEstadoModal, setShowCambioEstadoModal] = useState(false);
     const [motivoCambio, setMotivoCambio] = useState("");
@@ -52,7 +56,7 @@ const PedidoDetalle = () => {
             .then(() => {
                 setPedido((prev) => ({ ...prev, estado: nuevoEstado }));
                 onCloseModal();
-                navigate(`/historialPedidos/${user.id}`);
+                setShowAlertChange(true);
             })
             .catch((error) => {
                 console.error("Error al actualizar el estado del pedido:", error);
@@ -85,10 +89,31 @@ const PedidoDetalle = () => {
         setMotivoCancelacion("");
     };
 
-    if (!pedido) return <div className="loading">Cargando pedido...</div>;
+    if (!pedido) {
+        return (
+            <div className="loading-container center-loader">
+                <Loader message="Cargando pedido..." />
+            </div>
+        );
+    }
 
     return (
         <div className="pedido-detalle-container">
+
+            {showAlertChange && (
+            <div className="alert-change-state">
+            <SuccessAlert
+                message={`Pedido actualizado a estado: ${pedido.estado}`}
+                onClose={() => setShowAlertChange(false)}
+                duration={5000}
+            >
+                Ver
+                <Link to={`/historialPedidos/${user.id}`}> mis Pedidos</Link>
+            </SuccessAlert>
+            </div>
+            )
+            }
+
             <div className="pedido-content">
                 {/* Columna Izquierda - Detalles del Pedido */}
                 <div className="pedido-left">

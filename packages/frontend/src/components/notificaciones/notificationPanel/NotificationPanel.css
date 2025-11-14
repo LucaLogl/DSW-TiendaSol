@@ -1,22 +1,20 @@
 /* Container */
 .notifications-container {
-    min-height: 100vh;
-    padding: 24px;
+    padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    margin-top: 1px;
 }
 
 .notifications-wrapper {
     background-color: white;
     max-width: 1200px;
     margin: 0 auto;
-    min-height: 600px;
+    min-height: 400px;
     position: relative;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;
+    justify-content: left ;
 }
-
 
 .notification-section {
     margin-bottom: 32px;
@@ -31,26 +29,6 @@
     padding: 8px 0;
 }
 
-
-button {
-    border: none;
-    border-radius: 4px;
-    padding: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-}
-
-button:hover {
-    opacity: 0.9;
-    transform: scale(1.05);
-}
-
-button:active {
-    transform: scale(0.95);
-}
 
 
 @keyframes slideIn {

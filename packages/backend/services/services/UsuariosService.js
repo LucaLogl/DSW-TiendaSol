@@ -118,7 +118,8 @@ export class UsuariosService {
                 if (!usuarios || usuarios.length === 0) {
                     throw new ErrorNotFound('No se encontraron vendedores con el nombre proporcionado.');
                 }
-                return usuarios;
+                const promesasDTOs = usuarios.map(u => this.usuarioToDTO(u, "VENDEDOR"));
+                return Promise.all(promesasDTOs);
             });
     }
 

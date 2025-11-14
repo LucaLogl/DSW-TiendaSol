@@ -1,5 +1,5 @@
 .productos-section {
-    padding: 1rem 2rem;
+    padding: 1rem 0rem;
     max-width: 1800px;
     width: 100%;
     margin: 0 auto;
@@ -32,13 +32,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0 4rem;
 }
 
 /* --- Fila horizontal tipo carrusel --- */
 .carousel-homepage-track {
     display: flex;
     flex-wrap: nowrap;
-    overflow: hidden;
+    overflow: visible;
     gap: 1.5rem;
     padding: 0.5rem;
     justify-content: flex-start;
@@ -72,12 +73,12 @@
 
 .carousel-homepage-btn.left {
     position: absolute;
-    left: -2.5rem;
+    left: 1rem;
 }
 
 .carousel-homepage-btn.right {
     position: absolute;
-    right: -2.5rem;
+    right: 1rem;
 }
 
 /* --- Estilos de las tarjetas dentro del carrusel --- */
@@ -149,7 +150,7 @@
 
 @media (max-width: 768px) {
     .productos-section {
-        padding: 3rem 1rem;
+        padding: 3rem 3rem;
         width: 95%;
     }
 

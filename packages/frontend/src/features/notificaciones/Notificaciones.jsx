@@ -5,7 +5,7 @@ import { fetchRead, fetchUnread, markAsRead } from "../../services/Notifications
 import NotificationsPanel from "../../components/notificaciones/notificationPanel/NotificationPanel.jsx";
 import NotificationDetail from "../../components/notificaciones/notificationDetail/NotificationDetail.jsx";
 import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
-import {useOutletContext} from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import "./Notificaciones.css";
 
 export default function Notificaciones() {
@@ -13,9 +13,11 @@ export default function Notificaciones() {
     const [notificacionesSinLeer, setNotificacionesSinLeer] = useState([]);
     const [notificacionesLeidas, setNotificacionesLeidas] = useState([]);
     const [selectedNotification, setSelectedNotification] = useState(null);
-    const [showAlert, setShowAlert] = useState(false); // ← Estado para mostrar la alerta
+    const [showAlert, setShowAlert] = useState(false);
+    const [showAllSinLeer, setShowAllSinLeer] = useState(false);
+    const [showAllLeidas, setShowAllLeidas] = useState(false);
 
-    const {unreadCount, setUnreadCount} = useOutletContext();
+    const { unreadCount, setUnreadCount } = useOutletContext();
 
     useEffect(() => {
         if (!id) return;
@@ -30,19 +32,17 @@ export default function Notificaciones() {
                 setUnreadCount(sinLeer.length);
             })
             .catch(err => console.error("Error al cargar notificaciones:", err));
-    }, [id]);
+    }, [id, setUnreadCount]);
 
     const handleAddAction = (notif) => {
         setSelectedNotification(notif);
     };
 
     const handleMarkAsRead = (notif) => {
-        if (!notif.esLeida) {
+        if (!notif.leida) {
             markAsRead(notif.id)
                 .then(() => {
-                    // Mostrar la alerta de éxito
                     setShowAlert(true);
-
                     Promise.all([
                         fetchUnread(id),
                         fetchRead(id)
@@ -56,14 +56,22 @@ export default function Notificaciones() {
                 })
                 .catch(err => {
                     console.error("Error al marcar notificación como leída:", err);
-                    // Opcionalmente mostrar alerta de error
                 });
         }
     };
 
+    const sortedSinLeer = [...notificacionesSinLeer].sort(
+        (a, b) => new Date(b.fecha) - new Date(a.fecha)
+    );
+    const sortedLeidas = [...notificacionesLeidas].sort(
+        (a, b) => new Date(b.fecha) - new Date(a.fecha)
+    );
+
+    const displayedSinLeer = showAllSinLeer ? sortedSinLeer : sortedSinLeer.slice(0, 3);
+    const displayedLeidas = showAllLeidas ? sortedLeidas : sortedLeidas.slice(0, 3);
+
     return (
-        <div className="notificaciones-container">
-            {/* Alerta de éxito */}
+        <div className="notificaciones-page">
             {showAlert && (
                 <SuccessAlert
                     message="Notificación marcada como leída correctamente"
@@ -78,10 +86,16 @@ export default function Notificaciones() {
             </div>
 
             <NotificationsPanel
-                notificacionesSinLeer={notificacionesSinLeer}
-                notificacionesLeidas={notificacionesLeidas}
+                notificacionesSinLeer={displayedSinLeer}
+                notificacionesLeidas={displayedLeidas}
                 onExtraDetails={handleAddAction}
                 onMarkAsRead={handleMarkAsRead}
+                showAllSinLeer={showAllSinLeer}
+                showAllLeidas={showAllLeidas}
+                onToggleSinLeer={() => setShowAllSinLeer(!showAllSinLeer)}
+                onToggleLeidas={() => setShowAllLeidas(!showAllLeidas)}
+                totalSinLeer={notificacionesSinLeer.length}
+                totalLeidas={notificacionesLeidas.length}
             />
 
             {selectedNotification && (

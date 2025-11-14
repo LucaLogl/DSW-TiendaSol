@@ -2,22 +2,13 @@ import './ProductSearchBar.css';
 import { SearchButton } from "../../commons/searchButton/SearchButton.jsx";
 import {FaCross} from "react-icons/fa";
 
-const ProductSearchBar = ({
-                              searchTerm,
-                              setSearchTerm,
-                              minPrice,
-                              setMinPrice,
-                              maxPrice,
-                              setMaxPrice,
-                              sortBy,
-                              setSortBy,
-                              moneda,
-                              setMoneda,
-                              loading,
-                              totalProductos,
-                              error,
-                              fetchProductos,
-                          }) => {
+const ProductSearchBar = ({   filters,
+                               setFilter,
+                               loading,
+                               totalProductos,
+                               error,
+                               fetchProductos,
+                           })  => {
     return (
         <div className="product-search-bar">
             {/* Header */}
@@ -30,14 +21,13 @@ const ProductSearchBar = ({
                 )}
             </div>
 
-            {/* Controles de búsqueda */}
             <div className="search-controls">
                 <input
                     type="text"
                     className="search-input"
                     placeholder="Buscar por nombre, categoría..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    value={filters.search ?? ''}
+                    onChange={(e) => setFilter('search', e.target.value)}
                     disabled={loading}
                 />
 
@@ -46,8 +36,8 @@ const ProductSearchBar = ({
                         type="number"
                         className="price-input"
                         placeholder="Precio mín"
-                        value={minPrice}
-                        onChange={(e) => setMinPrice(e.target.value)}
+                        value={filters.minPrice ?? ''}
+                        onChange={(e) => setFilter('minPrice', e.target.value)}
                         min="0"
                         step="0.01"
                         disabled={loading}
@@ -56,8 +46,8 @@ const ProductSearchBar = ({
                         type="number"
                         className="price-input"
                         placeholder="Precio máx"
-                        value={maxPrice}
-                        onChange={(e) => setMaxPrice(e.target.value)}
+                        value={filters.maxPrice}
+                        onChange={(e) => setFilter('maxPrice', e.target.value)}
                         min="0"
                         step="0.01"
                         disabled={loading}
@@ -67,8 +57,8 @@ const ProductSearchBar = ({
                 <div className="sort-control">
                     <label>Ordenar por:</label>
                     <select
-                        value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value)}
+                        value={filters.sort}
+                        onChange={(e) => setFilter('sort', e.target.value)}
                         className="sort-select"
                         disabled={loading}
                     >
@@ -81,8 +71,8 @@ const ProductSearchBar = ({
                 <div className="currency-control">
                     <label>Moneda:</label>
                     <select
-                        value={moneda}
-                        onChange={(e) => setMoneda(e.target.value)}
+                        value={filters.moneda}
+                        onChange={(e) => setFilter('moneda', e.target.value)}
                         className="currency-select"
                         disabled={loading}
                     >
@@ -93,16 +83,9 @@ const ProductSearchBar = ({
                 </div>
 
                 {/* Botón de búsqueda personalizado */}
-                <SearchButton onClick={fetchProductos} disabled={loading} />
+                <SearchButton onSearch={fetchProductos} disabled={loading} />
             </div>
 
-            {/* Loader */}
-            {loading && (
-                <div className="loading-state">
-                    <div className="spinner" />
-                    <p>Cargando productos...</p>
-                </div>
-            )}
 
             {/* Error */}
             {error && !loading && (

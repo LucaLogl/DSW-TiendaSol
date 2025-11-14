@@ -36,7 +36,6 @@ const HomePage = () => {
     };
 
     useEffect(() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
 
         // Carga productos y vendedores en paralelo
         Promise.all([fetchProductosMasVendidos(), getAllVendedores()])

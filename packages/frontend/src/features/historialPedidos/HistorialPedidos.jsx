@@ -5,6 +5,7 @@ import FiltroHistorialPedidos from "../../components/historialPedidos/filtroHist
 import ListaHistorialPedidos from "../../components/historialPedidos/listaHistorialPedidos/ListaHistorialPedidos";
 import {obtenerPedidosDe} from "../../services/UsersService.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
+import Loader from "../../components/commons/Loader/Loader.jsx";
 import "./HistorialPedidos.css";
 
 const HistorialPedidos = () => {
@@ -47,21 +48,19 @@ const HistorialPedidos = () => {
                     aria-labelledby="order-history-title"
                 />
 
-                {loading ? (
-                    <div className="loading-container">
-                        <FaSpinner className="fa-spinner" size={48} />
-                        <p>Cargando pedidos...</p>
-                    </div>
-                ) : error ? (
-                    <p className="error-message">{error}</p>
-                ) : (
+                <div className={loading ? "loading-container center-loader" : "loading-container"}>
+                    {loading ? (
+                        <Loader message="Cargando pedidos..." />
+                    ) : error ? (
+                        <p className="error-message">{error}</p>
+                    ) : (
                     <ListaHistorialPedidos
                         orders={pedidos}
                         aria-labelledby="order-history-title"
                         filter={filter}
                     />
                 )}
-
+                </div>
             </div>
         </div>
 

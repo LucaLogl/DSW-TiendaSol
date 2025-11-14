@@ -20,7 +20,7 @@ export default function NotificationCard({ notification, onExtraDetails, onMarkA
                         className="btn-check"
                         onClick={(e) => {
                             e.stopPropagation();
-                            onMarkAsRead(notification); // <-- aquí
+                            onMarkAsRead(notification);
                         }}
                         title="Marcar como leída"
                     >

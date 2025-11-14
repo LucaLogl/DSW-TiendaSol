@@ -8,6 +8,8 @@
     border-radius: 6px;
     margin-bottom: 8px;
     transition: transform 0.2s ease;
+    min-height: 72px;
+
 }
 
 .notification-card:hover {
@@ -51,14 +53,15 @@
 }
 
 
+
 .notification-actions {
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* tick arriba, plus abajo */
+    justify-content: space-between;
     align-items: flex-end;
-    gap: 8px;
-    height: 100%;
+    padding: 4px 0;
 }
+
 
 .btn-check, .btn-plus {
     width: 28px;

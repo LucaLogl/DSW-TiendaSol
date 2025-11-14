@@ -81,14 +81,15 @@ h1 {
     }
 }
 
-.loading-container {
+
+
+.center-loader {
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 2rem;
-    color: #555;
+    align-items: center;
+    min-height: 220px;
 }
+
 
 .fa-spinner {
     animation: spin 1s linear infinite;

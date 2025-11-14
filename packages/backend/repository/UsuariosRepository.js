@@ -16,7 +16,7 @@ export class UsuariosRepository extends Repository {
     }
 
     obtenerVendedoresPorNombre(nombre) {
-        let filtrado={tipo: "vendedor"};
+        let filtrado={tipo: "VENDEDOR"};
 
         if(nombre){
             filtrado.nombre={ $regex: nombre, $options: "i" };

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import './SuccessAlert.css';
 import {FaCheck} from "react-icons/fa";
 
-const SuccessAlert = ({ message, onClose, duration = 3000 }) => {
+const SuccessAlert = ({ message, onClose, duration = 3000, children }) => {
     useEffect(() => {
         const timer = setTimeout(() => {
             onClose();
@@ -18,6 +18,7 @@ const SuccessAlert = ({ message, onClose, duration = 3000 }) => {
                     <FaCheck size={18} color="#ffffff" />
                 </div>
                 <div className="alert-message">{message}</div>
+                <div className={"alert-body"}> {children} </div>
             </div>
         </div>
     );

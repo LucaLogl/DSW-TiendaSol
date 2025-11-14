@@ -1,11 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
 import NotificationSection from '../notificationSection/NotificationSection.jsx';
 import './NotificationPanel.css';
 
-export default function NotificationsPanel({ notificacionesSinLeer, notificacionesLeidas, onExtraDetails, onMarkAsRead }) {
-    const [expandedSinLeer, setExpandedSinLeer] = useState(true);
-    const [expandedLeidas, setExpandedLeidas] = useState(true);
-
+export default function NotificationsPanel({
+                                               notificacionesSinLeer,
+                                               notificacionesLeidas,
+                                               onExtraDetails,
+                                               onMarkAsRead,
+                                               showAllSinLeer,
+                                               showAllLeidas,
+                                               onToggleSinLeer,
+                                               onToggleLeidas,
+                                               totalSinLeer,
+                                               totalLeidas
+                                           }) {
     return (
         <div className="notifications-container">
             <div className="notifications-wrapper">
@@ -13,24 +21,25 @@ export default function NotificationsPanel({ notificacionesSinLeer, notificacion
                     title="Sin leer"
                     notifications={notificacionesSinLeer}
                     state={false}
-                    count={notificacionesSinLeer.length}
+                    count={totalSinLeer}
                     onExtraDetails={onExtraDetails}
                     onMarkAsRead={onMarkAsRead}
-                    isExpanded={expandedSinLeer}
-                    onToggle={() => setExpandedSinLeer(!expandedSinLeer)}
+                    showAll={showAllSinLeer}
+                    onToggle={onToggleSinLeer}
+                    total={totalSinLeer}
                 />
 
                 <NotificationSection
                     title="Leídas"
                     notifications={notificacionesLeidas}
                     state={true}
-                    count={notificacionesLeidas.length}
+                    count={totalLeidas}
                     onExtraDetails={onExtraDetails}
-                    isExpanded={expandedLeidas}
-                    onToggle={() => setExpandedLeidas(!expandedLeidas)}
+                    showAll={showAllLeidas}
+                    onToggle={onToggleLeidas}
+                    total={totalLeidas}
                 />
             </div>
         </div>
     );
 }
-

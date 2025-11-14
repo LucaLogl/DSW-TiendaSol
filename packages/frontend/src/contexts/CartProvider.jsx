@@ -71,6 +71,11 @@ export function CartProvider({ children }) {
 
     const vaciarCarrito = () => dispatch({ type: "VACIAR" });
 
+    const checkVendedor = (idVendedor) => {
+        if (carrito.length === 0) return true;
+        return carrito[0].vendedor.id === idVendedor;
+    }
+
 
     const total = carrito.reduce(
     (acc, item) => acc + item.precio * item.cantidad,
@@ -79,7 +84,7 @@ export function CartProvider({ children }) {
 
 
     return (
-        <CartContext.Provider value={{ carrito, total, agregarProducto, actualizarCantidad, eliminarProducto, vaciarCarrito }}>
+        <CartContext.Provider value={{ carrito, total, agregarProducto, actualizarCantidad, eliminarProducto, vaciarCarrito, checkVendedor }}>
             {children}
         </CartContext.Provider>
     );
