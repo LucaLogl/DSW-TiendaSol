@@ -3,7 +3,7 @@
   "info": {
     "title": "API de Usuarios",
     "version": "1.0.0",
-    "description": "Documentación completa de la API para manejar usuarios, pedidos, notificaciones y productos."
+    "description": "API actualizada para manejo de usuarios, pedidos, notificaciones y productos, reflejando el modelo actual."
   },
   "servers": [
     {
@@ -21,17 +21,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "nombre": { "type": "string", "example": "Juan Pérez" },
-                  "email": { "type": "string", "example": "juan@example.com" },
-                  "telefono": { "type": "string", "example": "01112345678" },
-                  "tipo": { "type": "string", "enum": ["VENDEDOR"], "example": "VENDEDOR" },
-                  "password": { "type": "string", "example": "password123" },
-                  "direccion": { "type": "string", "example": "Calle Falsa 123, Ciudad" },
-                  "imagenPerfil": { "type": "string", "example": "https://example.com/perfil/juan.jpg" }
-                },
-                "required": ["nombre", "email", "telefono", "tipo", "password"]
+                "$ref": "#/components/schemas/UsuarioCrear"
               }
             }
           }
@@ -41,48 +31,41 @@
             "description": "Vendedor creado correctamente",
             "content": {
               "application/json": {
-                "example": {
-                  "id": "64f8a2d1c2e7f9a123456789",
-                  "nombre": "Juan Pérez",
-                  "email": "juan@example.com",
-                  "tipo": "VENDEDOR",
-                  "direccion": "Calle Falsa 123, Ciudad",
-                  "imagenPerfil": "https://example.com/perfil/juan.jpg",
-                  "fechaAlta": "2025-11-02T10:00:00Z",
-                  "telefono": "01112345678",
-                  "productosActivos": 0,
-                  "productosVendidos": 0
+                "schema": {
+                  "$ref": "#/components/schemas/VendedorDTO"
                 }
               }
             }
-          }
+          },
+          "400": { "description": "Error de validación" },
+          "403": { "description": "Ya existe usuario o error de permisos" }
         }
       },
       "get": {
         "summary": "Obtener todos los vendedores",
         "tags": ["Usuarios"],
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filtrar por nombre del vendedor"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Lista de vendedores",
             "content": {
               "application/json": {
-                "example": [
-                  {
-                    "id": "64f8a2d1c2e7f9a123456789",
-                    "nombre": "Juan Pérez",
-                    "email": "juan@example.com",
-                    "tipo": "VENDEDOR",
-                    "direccion": "Calle Falsa 123, Ciudad",
-                    "imagenPerfil": "https://example.com/perfil/juan.jpg",
-                    "fechaAlta": "2025-11-02T10:00:00Z",
-                    "telefono": "01112345678",
-                    "productosActivos": 5,
-                    "productosVendidos": 3
-                  }
-                ]
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/VendedorDTO" }
+                }
               }
             }
-          }
+          },
+          "404": { "description": "No se encontraron vendedores" }
         }
       }
     },
@@ -94,19 +77,7 @@
           "required": true,
           "content": {
             "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "nombre": { "type": "string", "example": "María López" },
-                  "email": { "type": "string", "example": "maria@example.com" },
-                  "telefono": { "type": "string", "example": "01198765432" },
-                  "tipo": { "type": "string", "enum": ["COMPRADOR"], "example": "COMPRADOR" },
-                  "password": { "type": "string", "example": "password123" },
-                  "direccion": { "type": "string", "example": "Av Siempre Viva 456, Ciudad" },
-                  "imagenPerfil": { "type": "string", "example": "https://example.com/perfil/maria.jpg" }
-                },
-                "required": ["nombre", "email", "telefono", "tipo", "password"]
-              }
+              "schema": { "$ref": "#/components/schemas/UsuarioCrear" }
             }
           }
         },
@@ -115,21 +86,12 @@
             "description": "Comprador creado correctamente",
             "content": {
               "application/json": {
-                "example": {
-                  "id": "64f8a2d1c2e7f9a987654321",
-                  "nombre": "María López",
-                  "email": "maria@example.com",
-                  "tipo": "COMPRADOR",
-                  "direccion": "Av Siempre Viva 456, Ciudad",
-                  "imagenPerfil": "https://example.com/perfil/maria.jpg",
-                  "fechaAlta": "2025-11-02T10:05:00Z",
-                  "telefono": "01198765432",
-                  "productosActivos": 0,
-                  "productosVendidos": 0
-                }
+                "schema": { "$ref": "#/components/schemas/CompradorDTO" }
               }
             }
-          }
+          },
+          "400": { "description": "Error de validación" },
+          "403": { "description": "Ya existe usuario o error de permisos" }
         }
       }
     },
@@ -138,31 +100,14 @@
         "summary": "Obtener un usuario por ID",
         "tags": ["Usuarios"],
         "parameters": [
-          {
-            "name": "idUsuario",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string" },
-            "description": "ID del usuario"
-          }
+          { "name": "idUsuario", "in": "path", "required": true, "schema": { "type": "string" } }
         ],
         "responses": {
           "200": {
             "description": "Datos del usuario",
             "content": {
               "application/json": {
-                "example": {
-                  "id": "64f8a2d1c2e7f9a123456789",
-                  "nombre": "Juan Pérez",
-                  "email": "juan@example.com",
-                  "tipo": "VENDEDOR",
-                  "direccion": "Calle Falsa 123, Ciudad",
-                  "imagenPerfil": "https://example.com/perfil/juan.jpg",
-                  "fechaAlta": "2025-11-02T10:00:00Z",
-                  "telefono": "01112345678",
-                  "productosActivos": 5,
-                  "productosVendidos": 3
-                }
+                "schema": { "$ref": "#/components/schemas/UsuarioDTO" }
               }
             }
           },
@@ -170,35 +115,23 @@
         }
       }
     },
-    "/usuarios/{id}/pedidos": {
+    "/usuarios/{idUsuario}/pedidos": {
       "get": {
         "summary": "Obtener pedidos de un usuario",
         "tags": ["Usuarios"],
         "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string" },
-            "description": "ID del usuario"
-          }
+          { "name": "idUsuario", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "estado", "in": "query", "required": false, "schema": { "type": "string" } }
         ],
         "responses": {
           "200": {
             "description": "Lista de pedidos",
             "content": {
               "application/json": {
-                "example": [
-                  {
-                    "pedidoId": "P12345",
-                    "fecha": "2025-11-01T12:34:56Z",
-                    "productos": [
-                      { "nombre": "Producto A", "cantidad": 2 },
-                      { "nombre": "Producto B", "cantidad": 1 }
-                    ],
-                    "total": 3500
-                  }
-                ]
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/PedidoDTO" }
+                }
               }
             }
           },
@@ -211,34 +144,18 @@
         "summary": "Obtener notificaciones de un usuario",
         "tags": ["Usuarios"],
         "parameters": [
-          {
-            "name": "idUsuario",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string" },
-            "description": "ID del usuario"
-          },
-          {
-            "name": "leida",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "boolean" },
-            "description": "Filtra notificaciones por estado leído (true/false). Por defecto false"
-          }
+          { "name": "idUsuario", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "leida", "in": "query", "required": false, "schema": { "type": "boolean" } }
         ],
         "responses": {
           "200": {
             "description": "Lista de notificaciones",
             "content": {
               "application/json": {
-                "example": [
-                  {
-                    "notificacionId": "N12345",
-                    "mensaje": "Tu pedido ha sido enviado",
-                    "leida": false,
-                    "fecha": "2025-11-01T10:00:00Z"
-                  }
-                ]
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/NotificacionDTO" }
+                }
               }
             }
           },
@@ -246,78 +163,171 @@
         }
       }
     },
-    "/usuarios/vendedores/{idVendedor}": {
+    "/usuarios/vendedores/{idVendedor}/productos": {
       "get": {
         "summary": "Obtener productos de un vendedor con filtros",
         "tags": ["Usuarios"],
         "parameters": [
-          {
-            "name": "idVendedor",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string" },
-            "description": "ID del vendedor"
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "string" },
-            "description": "Término de búsqueda en productos"
-          },
-          {
-            "name": "minPrice",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "number" },
-            "description": "Precio mínimo"
-          },
-          {
-            "name": "maxPrice",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "number" },
-            "description": "Precio máximo"
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "integer" },
-            "description": "Número de página"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "integer" },
-            "description": "Cantidad de resultados por página"
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "string" },
-            "description": "Orden de resultados (campo:asc/desc)"
-          }
+          { "name": "idVendedor", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "minPrice", "in": "query", "required": false, "schema": { "type": "number" } },
+          { "name": "maxPrice", "in": "query", "required": false, "schema": { "type": "number" } },
+          { "name": "page", "in": "query", "required": false, "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer" } },
+          { "name": "sort", "in": "query", "required": false, "schema": { "type": "string" } }
         ],
         "responses": {
           "200": {
-            "description": "Lista de productos del vendedor",
+            "description": "Lista de productos",
             "content": {
               "application/json": {
-                "example": [
-                  {
-                    "productoId": "PR123",
-                    "nombre": "Producto A",
-                    "precio": 1500,
-                    "stock": 10
-                  }
-                ]
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ProductoDTO" }
+                }
               }
             }
           },
           "404": { "description": "Vendedor no encontrado" }
+        }
+      }
+    },
+    "/usuarios/{idUsuario}/direccion": {
+      "patch": {
+        "summary": "Cambiar la dirección de un usuario",
+        "tags": ["Usuarios"],
+        "parameters": [
+          { "name": "idUsuario", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/DireccionEntrega" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Dirección actualizada correctamente",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UsuarioDTO" }
+              }
+            }
+          },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsuarioCrear": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Juan Pérez" },
+          "telefono": { "type": "number", "example": 1112345678 },
+          "tipo": { "type": "string", "enum": ["COMPRADOR", "VENDEDOR", "ADMINISTRADOR"], "example": "VENDEDOR" },
+          "direccion": { "$ref": "#/components/schemas/DireccionEntrega" },
+          "imagenPerfil": { "type": "string", "example": "https://example.com/perfil/juan.jpg" },
+          "credenciales": {
+            "type": "object",
+            "properties": {
+              "email": { "type": "string", "example": "juan@example.com" },
+              "password": { "type": "string", "example": "password123" }
+            },
+            "required": ["email", "password"]
+          }
+        },
+        "required": ["nombre", "telefono", "tipo", "direccion", "credenciales"]
+      },
+      "UsuarioDTO": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "nombre": { "type": "string" },
+          "telefono": { "type": "string" },
+          "tipo": { "type": "string" },
+          "fechaAlta": { "type": "string", "format": "date-time" },
+          "imagenPerfil": { "type": "string" },
+          "direccion": { "$ref": "#/components/schemas/DireccionEntrega" }
+        }
+      },
+      "CompradorDTO": {
+        "allOf": [
+          { "$ref": "#/components/schemas/UsuarioDTO" },
+          {
+            "type": "object",
+            "properties": {
+              "pedidosRealizados": { "type": "number", "example": 5 }
+            }
+          }
+        ]
+      },
+      "VendedorDTO": {
+        "allOf": [
+          { "$ref": "#/components/schemas/UsuarioDTO" },
+          {
+            "type": "object",
+            "properties": {
+              "productosActivos": { "type": "number", "example": 3 },
+              "productosVendidos": { "type": "number", "example": 10 }
+            }
+          }
+        ]
+      },
+      "DireccionEntrega": {
+        "type": "object",
+        "properties": {
+          "calle": { "type": "string", "example": "Calle Falsa" },
+          "altura": { "type": "number", "example": 123 },
+          "codigoPostal": { "type": "string", "example": "1406" },
+          "descripcion": { "type": "string", "example": "Frente al parque", "nullable": true },
+          "ubicacion": {
+            "type": "object",
+            "properties": {
+              "ciudad": { "type": "string", "example": "Buenos Aires" },
+              "provincia": { "type": "string", "example": "Buenos Aires" },
+              "pais": { "type": "string", "example": "Argentina" }
+            }
+          }
+        },
+        "required": ["calle", "altura", "codigoPostal", "ubicacion"]
+      },
+      "PedidoDTO": {
+        "type": "object",
+        "properties": {
+          "pedidoId": { "type": "string" },
+          "fecha": { "type": "string", "format": "date-time" },
+          "moneda": { "type": "string", "enum": ["PESOS_ARG","DOLAR_USA","REAL"] },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "producto": { "type": "string" },
+                "cantidad": { "type": "number" },
+                "precioUnitario": { "type": "number" }
+              }
+            }
+          }
+        }
+      },
+      "NotificacionDTO": {
+        "type": "object",
+        "properties": {
+          "notificacionId": { "type": "string" },
+          "mensaje": { "type": "string" },
+          "leida": { "type": "boolean" },
+          "fecha": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ProductoDTO": {
+        "type": "object",
+        "properties": {
+          "productoId": { "type": "string" },
+          "nombre": { "type": "string" },
+          "precio": { "type": "number" },
+          "stock": { "type": "number" }
         }
       }
     }

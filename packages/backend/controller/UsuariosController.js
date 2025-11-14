@@ -124,13 +124,19 @@ export class UsuariosController {
     }
 
     obtenerVendedores(req, res) {
-        const nombre = req.query.nombre;
+        const {nombre} = req.query;
 
-        if (nombre) {
-            return this.obtenerVendedor(req, res);
+        let filtros;
+
+        if (!nombre) {
+            filtros={};
+        } else {
+            filtros = {nombreVendedor: nombre};
         }
 
-        return this.obtenerTodosLosVendedores(req, res);
+        this.usuariosService.obtenerPorNombre(filtros)
+            .then(resultado => res.status(200).json(resultado))
+            .catch(error => next(error));
     }
 
     cambiarDireccionUsuario = (req, res, next) => {

@@ -16,12 +16,13 @@ export class UsuariosRepository extends Repository {
     }
 
     obtenerVendedoresPorNombre(nombre) {
-        const filtro = {
-            tipo: "vendedor",
-            nombre: { $regex: nombre, $options: "i" }
-        };
+        let filtrado={tipo: "vendedor"};
 
-        return this.model.find(filtro, null, null);
+        if(nombre){
+            filtrado.nombre={ $regex: nombre, $options: "i" };
+        }
+
+        return this.model.find(filtrado, null, null);
     }
 
     obtenerTodos(tipo) {
