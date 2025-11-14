@@ -176,6 +176,59 @@ describe("ProductosService", () => {
     });
 
     // ====================================================================
+    // --- Test: actualizarStock() ---
+    // ====================================================================
+    describe('actualizarStock()', () => {
+        it('debería actualizar el stock y llamar al repositorio', done => {
+            const itemProducto = {
+                producto: { ...productoExistenteMock, stock: 15 },
+                actualizarStock: jest.fn() // Mock del método de ItemPedido
+            };
+
+            const items = [itemProducto];
+
+            service.actualizarStock(items).then(() => {
+                expect(itemProducto.actualizarStock).toHaveBeenCalledTimes(1);
+                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledTimes(1);
+                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledWith([itemProducto.producto]);
+                done();
+            });
+        });
+
+        it('debería poder actualizar el stock de múltiples productos', done => {
+            const prod1 = { ...productoExistenteMock, id: "p201", stock: 10 };
+            const prod2 = { ...productoExistenteMock, id: "p202", stock: 5 };
+            const prod3 = { ...productoExistenteMock, id: "p203", stock: 25 };
+
+            const items = [
+                { producto: prod1, cantidad: 10, precioUnitario: 10, actualizarStock: jest.fn() },
+                { producto: prod2, cantidad: 20, precioUnitario: 12, actualizarStock: jest.fn() },
+                { producto: prod3, cantidad: 40, precioUnitario: 11, actualizarStock: jest.fn() }
+            ];
+
+            mockRepoProductos.actualizarStock.mockResolvedValue();
+            service.actualizarStock(items).then(() => {
+                items.forEach(item => {
+                    expect(item.actualizarStock).toHaveBeenCalledTimes(1);
+                });
+                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledTimes(1);
+                expect(mockRepoProductos.actualizarStock)
+                    .toHaveBeenCalledWith(items.map(i => i.producto));
+
+
+                done();
+            });
+        });
+    });
+});
+
+
+
+
+/*
+*
+*
+* // ====================================================================
     // --- Test: obtenerPorVendedor() ---
     // ====================================================================
     describe("obtenerPorVendedor()", () => {
@@ -249,50 +302,14 @@ describe("ProductosService", () => {
             });
         });
     });
-
-    // ====================================================================
-    // --- Test: actualizarStock() ---
-    // ====================================================================
-    describe('actualizarStock()', () => {
-        it('debería actualizar el stock y llamar al repositorio', done => {
-            const itemProducto = {
-                producto: { ...productoExistenteMock, stock: 15 },
-                actualizarStock: jest.fn() // Mock del método de ItemPedido
-            };
-
-            const items = [itemProducto];
-
-            service.actualizarStock(items).then(() => {
-                expect(itemProducto.actualizarStock).toHaveBeenCalledTimes(1);
-                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledTimes(1);
-                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledWith([itemProducto.producto]);
-                done();
-            });
-        });
-
-        it('debería poder actualizar el stock de múltiples productos', done => {
-            const prod1 = { ...productoExistenteMock, id: "p201", stock: 10 };
-            const prod2 = { ...productoExistenteMock, id: "p202", stock: 5 };
-            const prod3 = { ...productoExistenteMock, id: "p203", stock: 25 };
-
-            const items = [
-                { producto: prod1, cantidad: 10, precioUnitario: 10, actualizarStock: jest.fn() },
-                { producto: prod2, cantidad: 20, precioUnitario: 12, actualizarStock: jest.fn() },
-                { producto: prod3, cantidad: 40, precioUnitario: 11, actualizarStock: jest.fn() }
-            ];
-
-            mockRepoProductos.actualizarStock.mockResolvedValue();
-            service.actualizarStock(items).then(() => {
-                items.forEach(item => {
-                    expect(item.actualizarStock).toHaveBeenCalledTimes(1);
-                });
-                expect(mockRepoProductos.actualizarStock).toHaveBeenCalledTimes(1);
-                expect(mockRepoProductos.actualizarStock)
-                    .toHaveBeenCalledWith(items.map(i => i.producto));
+*
+*
+*
+*
+*
+*
+* */
 
 
-                done();
-            });
-        });
-    });
-});
+
+

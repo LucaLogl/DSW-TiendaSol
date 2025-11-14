@@ -15,6 +15,7 @@
     "/productos": {
       "post": {
         "summary": "Crear un producto",
+        "tags": ["Productos"],
         "operationId": "crearProducto",
         "requestBody": {
           "required": true,
@@ -57,79 +58,10 @@
         }
       }
     },
-    "/productos/vendedor/{idVendedor}": {
-      "get": {
-        "summary": "Listar productos por vendedor",
-        "operationId": "listarProductosVendedor",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "idVendedor",
-            "required": true,
-            "schema": { "type": "string" }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "schema": { "type": "integer", "default": 0 }
-          },
-          {
-            "in": "query",
-            "name": "size",
-            "schema": { "type": "integer", "default": 20 }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Listado paginado de productos",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PageProducto"
-                },
-                "examples": {
-                  "ListaDeEjemplo": {
-                    "value": {
-                      "content": [
-                        {
-                          "id": "1",
-                          "vendedor": "123",
-                          "nombre": "Auriculares Gamer",
-                          "descripcion": "Auriculares con micrófono incorporado",
-                          "categorias": ["Tecnología", "Audio"],
-                          "precio": 25000,
-                          "moneda": "PESOS_ARG",
-                          "stock": 10,
-                          "imagenes": ["https://cdn.example.com/img1.jpg"]
-                        },
-                        {
-                          "id": "2",
-                          "vendedor": "123",
-                          "nombre": "Mouse Inalámbrico",
-                          "descripcion": "Mouse ergonómico con sensor óptico",
-                          "categorias": ["Tecnología", "Periféricos"],
-                          "precio": 8000,
-                          "moneda": "PESOS_ARG",
-                          "stock": 15,
-                          "imagenes": ["https://cdn.example.com/img2.jpg"]
-                        }
-                      ],
-                      "page": 0,
-                      "size": 20,
-                      "totalElements": 2,
-                      "totalPages": 1
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/productos/{id}": {
       "get": {
         "summary": "Obtener un producto por ID",
+        "tags": ["Productos"],
         "operationId": "obtenerProducto",
         "parameters": [
           {
@@ -157,6 +89,7 @@
     "/productos/mas-vendidos": {
       "get": {
         "summary": "Obtener el ranking de productos más vendidos",
+        "tags": ["Productos"],
         "operationId": "productosMasVendidos",
         "responses": {
           "200": {

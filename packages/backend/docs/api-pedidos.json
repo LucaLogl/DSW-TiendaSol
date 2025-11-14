@@ -3,7 +3,7 @@
   "info": {
     "title": "API de Pedidos",
     "description": "API actualizada según el modelo real (DTOs, schemas Zod y respuestas finales).",
-    "version": "3.0.0"
+    "version": "3.0.1"
   },
   "servers": [
     {
@@ -104,7 +104,6 @@
 
   "components": {
     "schemas": {
-
       "PedidoCreate": {
         "type": "object",
         "required": ["comprador", "vendedor", "moneda", "items", "direccionEntregaSchema"],
@@ -178,24 +177,19 @@
         "description": "Representación final del pedido según PedidoDTO",
         "properties": {
           "id": { "type": "string" },
-
-          "comprador": { "$ref": "#/components/schemas/CompradorDTO" },
-          "vendedor": { "$ref": "#/components/schemas/VendedorDTO" },
-
+          "comprador": { "type": "string" },
+          "vendedor": { "type": "string" },
           "items": {
             "type": "array",
             "items": { "$ref": "#/components/schemas/ItemPedido" }
           },
-
           "total": { "type": "number" },
           "moneda": {
             "type": "string",
             "enum": ["PESOS_ARG", "DOLAR_USA", "REAL"]
           },
-
           "direccionEntrega": { "type": "string" },
           "ubicacionEntrega": { "type": "string" },
-
           "estado": {
             "type": "string",
             "enum": [
@@ -207,9 +201,7 @@
               "ENTREGADO"
             ]
           },
-
           "fechaCreacion": { "type": "string", "format": "date-time" },
-
           "historialEstados": {
             "type": "array",
             "items": { "$ref": "#/components/schemas/HistorialEstado" }
@@ -245,46 +237,6 @@
           },
           "usuario": { "type": "string" },
           "motivo": { "type": "string" }
-        }
-      },
-
-      "CompradorDTO": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string" },
-          "nombre": { "type": "string" },
-          "telefono": { "type": "number" },
-          "tipo": { "type": "string" },
-          "fechaAlta": { "type": "string", "format": "date-time" },
-          "imagenPerfil": { "type": ["string", "null"] },
-          "direccion": { "$ref": "#/components/schemas/DireccionCompleta" },
-          "pedidosRealizados": { "type": "number" }
-        }
-      },
-
-      "VendedorDTO": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string" },
-          "nombre": { "type": "string" },
-          "telefono": { "type": "number" },
-          "tipo": { "type": "string" },
-          "fechaAlta": { "type": "string", "format": "date-time" },
-          "imagenPerfil": { "type": ["string", "null"] },
-          "direccion": { "$ref": "#/components/schemas/DireccionCompleta" },
-          "productosActivos": { "type": "number" },
-          "productosVendidos": { "type": "number" }
-        }
-      },
-
-      "DireccionCompleta": {
-        "type": "object",
-        "properties": {
-          "calle": { "type": "string" },
-          "altura": { "type": "number" },
-          "codigoPostal": { "type": "string" },
-          "descripcion": { "type": ["string", "null"] },
-          "ubicacion": { "$ref": "#/components/schemas/Ubicacion" }
         }
       }
     }
