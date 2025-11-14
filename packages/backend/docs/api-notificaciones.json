@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API de Notificaciones",
-    "version": "1.0.0",
-    "description": "Documentación de la API para gestionar notificaciones de usuarios"
+    "version": "2.0.0",
+    "description": "API actualizada para gestionar notificaciones de usuarios según el modelo y código actuales."
   },
   "servers": [
     {
@@ -28,6 +28,24 @@
             "description": "ID de la notificación a marcar como leída"
           }
         ],
+        "requestBody": {
+          "description": "Campo indicando si la notificación está leída",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "leida": {
+                    "type": "boolean",
+                    "example": true
+                  }
+                },
+                "required": ["leida"]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Notificación marcada como leída correctamente",
@@ -50,14 +68,67 @@
           }
         }
       }
+    },
+    "/notificaciones/usuario/{idUsuario}": {
+      "get": {
+        "summary": "Obtener notificaciones de un usuario",
+        "tags": ["Notificaciones"],
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "652fabcd1234567890abcdef"
+            },
+            "description": "ID del usuario"
+          },
+          {
+            "name": "leida",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": false
+            },
+            "description": "Filtrar por estado leída/no leída"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de notificaciones del usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NotificacionDTO"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
     }
-
   },
   "components": {
     "schemas": {
       "NotificacionDTO": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "example": "652fabcd1234567890abcdef",
+            "description": "ID de la notificación"
+          },
           "idPedido": {
             "type": "string",
             "example": "652fabcd1234567890abcdef",
@@ -91,9 +162,8 @@
             "description": "Fecha de creación de la notificación"
           }
         },
-        "required": ["idPedido", "usuarioDestino", "mensaje", "leida", "fechaAlta"]
+        "required": ["id", "idPedido", "usuarioDestino", "mensaje", "leida", "fechaAlta"]
       }
     }
   }
 }
-

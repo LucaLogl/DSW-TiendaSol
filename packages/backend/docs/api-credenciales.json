@@ -9,7 +9,12 @@
     {
       "url": "http://localhost:3000",
       "description": "Servidor local de desarrollo"
+    },
+    {
+      "url": "https://two025-2c-backend-grupo-04.onrender.com",
+      "description": "Servidor de produccción"
     }
+
   ],
   "paths": {
     "/credenciales": {
