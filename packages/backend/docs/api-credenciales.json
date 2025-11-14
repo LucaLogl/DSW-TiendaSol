@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "API de Credenciales",
-    "description": "API para autenticación y obtención de usuarios mediante credenciales.",
-    "version": "1.0.0"
+    "description": "API para autenticación y obtención de credenciales y usuarios.",
+    "version": "1.2.0"
   },
   "servers": [
     {
@@ -14,50 +14,84 @@
   "paths": {
     "/credenciales": {
       "get": {
-        "summary": "Obtener usuario por email y contraseña",
-        "description": "Devuelve los datos del usuario asociados a las credenciales proporcionadas.",
+        "tags": ["Credenciales"],
+        "summary": "Obtener credencial y usuario por email y contraseña",
+        "description": "Busca la credencial con el email dado, compara la contraseña provista con la almacenada y retorna el objeto credencial con su usuario (Comprador o Vendedor).",
         "parameters": [
           {
             "name": "email",
             "in": "query",
             "description": "Email del usuario",
             "required": true,
-            "schema": {
-              "type": "string",
-              "format": "email"
-            }
+            "schema": { "type": "string", "format": "email" }
           },
           {
             "name": "password",
             "in": "query",
             "description": "Contraseña del usuario",
             "required": true,
-            "schema": {
-              "type": "string",
-              "format": "password"
-            }
+            "schema": { "type": "string", "format": "password" }
           }
         ],
         "responses": {
           "200": {
-            "description": "Usuario encontrado correctamente",
+            "description": "Credencial encontrada y contraseña válida",
             "content": {
               "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "usuario": {
-                      "type": "object",
-                      "description": "Objeto con la información del usuario",
-                      "example": {
+                "schema": { "$ref": "#/components/schemas/Credencial" },
+                "examples": {
+                  "comprador": {
+                    "summary": "Ejemplo de Comprador",
+                    "value": {
+                      "email": "ana@example.com",
+                      "password": "$2b$10$G8J61...",
+                      "usuario": {
                         "id": "1234567890abcdef",
-                        "nombre": "Juan Perez",
-                        "email": "juan@example.com",
-                        "tipo": "vendedor",
-                        "direccion": "Calle Falsa 123",
-                        "imagenPerfil": "https://example.com/avatar.jpg",
+                        "nombre": "Ana Lopez",
+                        "telefono": "1123456789",
+                        "tipo": "COMPRADOR",
                         "fechaAlta": "2025-11-02T00:00:00Z",
-                        "telefono": "1123456789"
+                        "imagenPerfil": "https://example.com/avatar.jpg",
+                        "direccion": {
+                          "calle": "Calle Falsa",
+                          "altura": "123",
+                          "codigoPostal": "1000",
+                          "descripcion": "Depto 1",
+                          "ubicacion": {
+                            "ciudad": "Buenos Aires",
+                            "provincia": "Buenos Aires",
+                            "pais": "Argentina"
+                          }
+                        },
+                        "pedidosRealizados": 5
+                      }
+                    }
+                  },
+                  "vendedor": {
+                    "summary": "Ejemplo de Vendedor",
+                    "value": {
+                      "email": "juan@example.com",
+                      "password": "$2b$10$G8J61...",
+                      "usuario": {
+                        "id": "abcdef1234567890",
+                        "nombre": "Juan Perez",
+                        "telefono": "1123456789",
+                        "tipo": "VENDEDOR",
+                        "fechaAlta": "2025-11-02T00:00:00Z",
+                        "imagenPerfil": "https://example.com/avatar.jpg",
+                        "direccion": {
+                          "calle": "Calle Verdadera",
+                          "altura": "456",
+                          "codigoPostal": "1001",
+                          "descripcion": null,
+                          "ubicacion": {
+                            "ciudad": "Buenos Aires",
+                            "provincia": "Buenos Aires",
+                            "pais": "Argentina"
+                          }
+                        },
+                        "productosActivos": 12,
+                        "productosVendidos": 34
                       }
                     }
                   }
@@ -66,18 +100,11 @@
             }
           },
           "404": {
-            "description": "Usuario no encontrado",
+            "description": "Usuario no encontrado o contraseña incorrecta",
             "content": {
               "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Usuario no encontrado"
-                    }
-                  }
-                }
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "message": "Usuario no encontrado" }
               }
             }
           },
@@ -85,21 +112,80 @@
             "description": "Error interno del servidor",
             "content": {
               "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "No se pudo crear el usuario: Error interno"
-                    }
-                  }
-                }
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "message": "No se pudo crear el usuario: Error interno" }
               }
             }
           }
         }
       }
     }
+  },
+  "components": {
+    "schemas": {
+      "Direccion": {
+        "type": "object",
+        "properties": {
+          "calle": { "type": "string" },
+          "altura": { "type": "string" },
+          "codigoPostal": { "type": "string" },
+          "descripcion": { "type": "string", "nullable": true },
+          "ubicacion": {
+            "type": "object",
+            "properties": {
+              "ciudad": { "type": "string" },
+              "provincia": { "type": "string" },
+              "pais": { "type": "string" }
+            }
+          }
+        }
+      },
+      "UsuarioComprador": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "nombre": { "type": "string" },
+          "telefono": { "type": "string" },
+          "tipo": { "type": "string" },
+          "fechaAlta": { "type": "string", "format": "date-time" },
+          "imagenPerfil": { "type": "string", "nullable": true },
+          "direccion": { "$ref": "#/components/schemas/Direccion" },
+          "pedidosRealizados": { "type": "integer" }
+        }
+      },
+      "UsuarioVendedor": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "nombre": { "type": "string" },
+          "telefono": { "type": "string" },
+          "tipo": { "type": "string" },
+          "fechaAlta": { "type": "string", "format": "date-time" },
+          "imagenPerfil": { "type": "string", "nullable": true },
+          "direccion": { "$ref": "#/components/schemas/Direccion" },
+          "productosActivos": { "type": "integer" },
+          "productosVendidos": { "type": "integer" }
+        }
+      },
+      "Credencial": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "description": "Contraseña hasheada del usuario" },
+          "usuario": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/UsuarioComprador" },
+              { "$ref": "#/components/schemas/UsuarioVendedor" }
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string" }
+        }
+      }
+    }
   }
 }
-

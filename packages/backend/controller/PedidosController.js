@@ -35,7 +35,6 @@ export class PedidosController{
                   });
     }
 
-
     obtenerPorID = (req, res, next) => {
         const idPedido = req.params.id;
 

@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API de Productos",
-    "version": "2.0.0",
-    "description": "Documentación de la API para manejar productos"
+    "version": "1.0.0",
+    "description": "API para gestión y consulta de productos."
   },
   "servers": [
     {
-      "url": "http://localhost:3000",
+      "url": "http://localhost:8080",
       "description": "Servidor local"
     }
   ],
@@ -15,161 +15,160 @@
     "/productos": {
       "post": {
         "summary": "Crear un producto",
-        "tags": ["Productos"],
+        "operationId": "crearProducto",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "vendedor": {
-                    "type": "string",
-                    "example": "652fabc1234e56789d012345"
-                  },
-                  "nombre": {
-                    "type": "string",
-                    "example": "Sillón de cuero"
-                  },
-                  "titulo": {
-                    "type": "string",
-                    "example": "Sillón reclinable premium"
-                  },
-                  "descripcion": {
-                    "type": "string",
-                    "example": "Sillón tapizado en cuero natural, ideal para sala de estar"
-                  },
-                  "categorias": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "example": ["Muebles", "Living"]
-                  },
-                  "precio": {
-                    "type": "number",
-                    "example": 249999.99
-                  },
-                  "moneda": {
-                    "type": "string",
-                    "example": "PESOS_ARS"
-                  },
-                  "stock": {
-                    "type": "integer",
-                    "example": 10
-                  },
-                  "imagenes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "example": ["imagen1.jpg", "imagen2.jpg"]
-                  },
-                  "archivo": {
-                    "type": "string",
-                    "description": "Archivo de imagen del producto (opcional)",
-                    "example": "sillon.jpg"
+                "$ref": "#/components/schemas/ProductoCreacionDTO"
+              },
+              "examples": {
+                "NuevoProducto": {
+                  "value": {
+                    "vendedor": "123",
+                    "nombre": "Auriculares Gamer",
+                    "descripcion": "Auriculares con micrófono incorporado",
+                    "categorias": ["Tecnología", "Audio"],
+                    "precio": 25000,
+                    "moneda": "PESOS_ARG",
+                    "stock": 10,
+                    "imagenes": ["https://cdn.example.com/img1.jpg"]
                   }
-                },
-                "required": ["vendedor", "nombre", "precio", "moneda", "stock"]
+                }
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Producto creado correctamente"
+            "description": "Producto creado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoDTO"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos en la solicitud"
-          },
-          "404": {
-            "description": "Vendedor no encontrado"
+            "description": "Datos inválidos"
           }
         }
       }
     },
     "/productos/vendedor/{idVendedor}": {
       "get": {
-        "summary": "Obtener productos de un vendedor con filtros opcionales",
-        "tags": ["Productos"],
+        "summary": "Listar productos por vendedor",
+        "operationId": "listarProductosVendedor",
         "parameters": [
           {
-            "name": "idVendedor",
             "in": "path",
+            "name": "idVendedor",
             "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "ID del vendedor"
+            "schema": { "type": "string" }
           },
           {
-            "name": "search",
             "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Filtrar por producto que contenga este texto"
-          },
-          {
-            "name": "minPrice",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "number"
-            },
-            "description": "Precio mínimo"
-          },
-          {
-            "name": "maxPrice",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "number"
-            },
-            "description": "Precio máximo"
-          },
-          {
             "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-                "type": "integer",
-                "default": 1,
-                "minimum": 1
-            },
-            "description": "Número de página para paginación (por defecto 1)"
+            "schema": { "type": "integer", "default": 0 }
           },
-            {
-                "name": "limit",
-                "in": "query",
-                "required": false,
-                "schema": {
-                    "type": "integer",
-                    "default": 10,
-                    "minimum": 1,
-                    "maximum": 100
-                },
-                "description": "Cantidad de productos por página (por defecto 10, máximo 100)"
-            },
           {
-            "name": "sort",
             "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": ["precio_asc", "precio_desc", "mas_vendido"]
-            },
-            "description": "Ordenar por precio (asc o desc) o por más vendido"
+            "name": "size",
+            "schema": { "type": "integer", "default": 20 }
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista de productos del vendedor obtenida correctamente"
+            "description": "Listado paginado de productos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageProducto"
+                },
+                "examples": {
+                  "ListaDeEjemplo": {
+                    "value": {
+                      "content": [
+                        {
+                          "id": "1",
+                          "vendedor": "123",
+                          "nombre": "Auriculares Gamer",
+                          "descripcion": "Auriculares con micrófono incorporado",
+                          "categorias": ["Tecnología", "Audio"],
+                          "precio": 25000,
+                          "moneda": "PESOS_ARG",
+                          "stock": 10,
+                          "imagenes": ["https://cdn.example.com/img1.jpg"]
+                        },
+                        {
+                          "id": "2",
+                          "vendedor": "123",
+                          "nombre": "Mouse Inalámbrico",
+                          "descripcion": "Mouse ergonómico con sensor óptico",
+                          "categorias": ["Tecnología", "Periféricos"],
+                          "precio": 8000,
+                          "moneda": "PESOS_ARG",
+                          "stock": 15,
+                          "imagenes": ["https://cdn.example.com/img2.jpg"]
+                        }
+                      ],
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 2,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/productos/{id}": {
+      "get": {
+        "summary": "Obtener un producto por ID",
+        "operationId": "obtenerProducto",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Producto encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoDTO"
+                }
+              }
+            }
           },
-          "404": {
-            "description": "Vendedor no encontrado"
+          "404": { "description": "Producto no encontrado" }
+        }
+      }
+    },
+    "/productos/mas-vendidos": {
+      "get": {
+        "summary": "Obtener el ranking de productos más vendidos",
+        "operationId": "productosMasVendidos",
+        "responses": {
+          "200": {
+            "description": "Ranking de productos más vendidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ProductoDTO" }
+                }
+              }
+            }
           }
         }
       }
@@ -177,55 +176,69 @@
   },
   "components": {
     "schemas": {
+      "ProductoCreacionDTO": {
+        "type": "object",
+        "required": [
+          "vendedor",
+          "nombre",
+          "descripcion",
+          "categorias",
+          "precio",
+          "moneda",
+          "stock"
+        ],
+        "properties": {
+          "vendedor": { "type": "string" },
+          "nombre": { "type": "string" },
+          "descripcion": { "type": "string" },
+          "categorias": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "precio": { "type": "number" },
+          "moneda": { "$ref": "#/components/schemas/Moneda" },
+          "stock": { "type": "integer" },
+          "imagenes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
       "ProductoDTO": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "example": "652fabcd1234567890abcdef"
-          },
-          "vendedor": {
-            "type": "string",
-            "example": "652fabc1234e56789d012345"
-          },
-          "nombre": {
-            "type": "string",
-            "example": "Sillón reclinable premium"
-          },
-          "titulo": {
-            "type": "string",
-            "example": "Sillón de cuero natural"
-          },
-          "descripcion": {
-            "type": "string",
-            "example": "Tapizado en cuero, con patas de madera lustrada"
-          },
+          "id": { "type": "string" },
+          "vendedor": { "type": "string" },
+          "nombre": { "type": "string" },
+          "descripcion": { "type": "string" },
           "categorias": {
             "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": ["Muebles", "Sala"]
+            "items": { "type": "string" }
           },
-          "precio": {
-            "type": "number",
-            "example": 249999.99
-          },
-          "moneda": {
-            "type": "string",
-            "example": "ARS"
-          },
-          "stock": {
-            "type": "integer",
-            "example": 10
-          },
+          "precio": { "type": "number" },
+          "moneda": { "$ref": "#/components/schemas/Moneda" },
+          "stock": { "type": "integer" },
           "imagenes": {
             "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": ["imagen1.jpg", "imagen2.jpg"]
+            "items": { "type": "string" }
           }
+        }
+      },
+      "Moneda": {
+        "type": "string",
+        "enum": ["PESOS_ARG", "DOLAR_USA", "REAL"]
+      },
+      "PageProducto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ProductoDTO" }
+          },
+          "page": { "type": "integer" },
+          "size": { "type": "integer" },
+          "totalElements": { "type": "integer" },
+          "totalPages": { "type": "integer" }
         }
       }
     }

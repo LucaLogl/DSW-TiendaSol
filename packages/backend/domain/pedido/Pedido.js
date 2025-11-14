@@ -46,7 +46,6 @@ export class Pedido {
 export const schemaPedido = new Schema({
     comprador: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
     vendedor: {type: Schema.Types.ObjectId, ref: 'Usuario', required: true },
-    //items: [{ type: Schema.Types.ObjectId, ref: 'ItemPedido' }], required: true,
     items: {type: [schemaItemPedido], required: true},
     total: {type: Number, required: true, min: 0},
     moneda: {type: String, enum: monedaEnum ,required: true},

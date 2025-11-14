@@ -117,10 +117,20 @@ export class UsuariosController {
 
 
 
-    obtenerVendedores = (req, res, next) => {
+    obtenerTodosLosVendedores = (req, res, next) => {
         this.usuariosService.obtenerTodos("VENDEDOR")
             .then(vendedores => res.status(200).json(vendedores))
             .catch(error => next(error));
+    }
+
+    obtenerVendedores(req, res) {
+        const nombre = req.query.nombre;
+
+        if (nombre) {
+            return this.obtenerVendedor(req, res);
+        }
+
+        return this.obtenerTodosLosVendedores(req, res);
     }
 
     cambiarDireccionUsuario = (req, res, next) => {
