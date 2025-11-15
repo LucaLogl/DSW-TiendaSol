@@ -4,6 +4,7 @@ import { FaRegEnvelope, FaPhoneAlt, FaSun } from 'react-icons/fa';
 import {useNavigate} from "react-router-dom";
 import { HiHome } from 'react-icons/hi2';
 import {getUser} from "../../../services/UsersService.js";
+import {Skeleton} from "@mui/material";
 
 const VendedorCardPedido = ({ idVendedor }) => {
     const navigate = useNavigate();
@@ -22,7 +23,7 @@ const VendedorCardPedido = ({ idVendedor }) => {
             });
     }, [idVendedor]);
 
-    if (!vendedor) return <div className="loading">Cargando vendedor...</div>;
+    if (!vendedor) return <Skeleton variant={"rectangular"} height={144} animation={"fade"} ></Skeleton>;
 
 
     return (

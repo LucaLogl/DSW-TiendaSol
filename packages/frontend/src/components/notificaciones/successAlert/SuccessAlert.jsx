@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import './SuccessAlert.css';
-import {FaCheck} from "react-icons/fa";
+import {FaCheck, FaTimes} from "react-icons/fa";
 
 const SuccessAlert = ({ message, onClose, duration = 3000, children }) => {
     useEffect(() => {
@@ -19,6 +19,13 @@ const SuccessAlert = ({ message, onClose, duration = 3000, children }) => {
                 </div>
                 <div className="alert-message">{message}</div>
                 <div className={"alert-body"}> {children} </div>
+                <button
+                    className="alert-close-btn"
+                    onClick={onClose}
+                    aria-label="Cerrar"
+                >
+                    <FaTimes size={16} color="#ffffff" />
+                </button>
             </div>
         </div>
     );

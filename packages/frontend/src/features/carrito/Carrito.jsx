@@ -13,6 +13,7 @@ import "./Carrito.css";
 import ModalCambiarDireccion from "../../components/commons/modalCambiarDireccion/ModalCambiarDireccion.jsx";
 import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
 import {realizarPedido} from "../../services/PedidosService.js";
+import VendedorCardPedido from "../../components/pedidoDetalle/vendedorCardPedido/VendedorCardPedido.jsx";
 
 const Carrito = () => {
     const { carrito, total, agregarProducto, eliminarProducto, actualizarCantidad, vaciarCarrito } = useCart();
@@ -160,6 +161,12 @@ const Carrito = () => {
                         ))
                     )}
                 </div>
+
+                {itemsCarrito.length !== 0 && (
+                    <div className={"vendedor-cart-container"}>
+                        <VendedorCardPedido idVendedor={carrito[0].vendedor}/>
+                    </div>
+                )}
 
                 {/* Dirección de entrega */}
                 <DireccionEntregaCard

@@ -156,7 +156,9 @@
         flex-shrink: 0;
     }
 
-
+.vendedor-cart-container{
+    margin-bottom: 1.4rem;
+}
 
     /* Total */
     .carrito-total {

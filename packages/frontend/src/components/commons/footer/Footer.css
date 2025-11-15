@@ -3,6 +3,12 @@
     color: #b8b8b8;
     padding: 60px 20px 30px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
 }
 
 .footer-container {
@@ -116,28 +122,84 @@
 }
 
 /* Responsive */
+@media (max-width: 1200px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+        padding: 0 20px 40px;
+    }
+}
+
 @media (max-width: 1024px) {
+    .footer {
+        padding: 50px 20px 25px;
+    }
+
     .footer-container {
         grid-template-columns: repeat(2, 1fr);
         gap: 40px;
+    }
+
+    .footer-heading {
+        font-size: 14px;
+    }
+
+    .footer-links a,
+    .footer-contact li {
+        font-size: 13px;
     }
 }
 
 @media (max-width: 768px) {
     .footer {
-        padding: 40px 20px 20px;
+        padding: 40px 15px 20px;
     }
 
     .footer-container {
         grid-template-columns: 1fr;
         gap: 30px;
+        padding: 0 10px 30px;
     }
 
     .footer-title {
         font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .footer-subtitle {
+        font-size: 13px;
+    }
+
+    .footer-heading {
+        font-size: 14px;
+        margin-bottom: 15px;
     }
 
     .footer-links a {
         white-space: normal;
+        font-size: 13px;
+    }
+
+    .footer-contact li {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .footer-bottom {
+        padding-top: 20px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 30px 10px 15px;
+    }
+
+    .footer-container {
+        gap: 25px;
     }
 }

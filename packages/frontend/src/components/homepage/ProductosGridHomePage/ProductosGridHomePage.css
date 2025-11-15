@@ -1,7 +1,7 @@
 .productos-section {
-    padding: 1rem 0rem;
+    padding: 1rem 1rem; /* Cambiado de 0rem a 1rem en los lados */
     max-width: 1800px;
-    width: 100%;
+    width: 98%; /* Cambiado de 100% a 98% */
     margin: 0 auto;
     color: var(--primary-gray);
 }
@@ -32,7 +32,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 4rem;
+    padding: 0 3rem; /* Reducido de 4rem a 3rem */
 }
 
 /* --- Fila horizontal tipo carrusel --- */
@@ -73,17 +73,17 @@
 
 .carousel-homepage-btn.left {
     position: absolute;
-    left: 1rem;
+    left: 0.5rem; /* Más cerca del borde */
 }
 
 .carousel-homepage-btn.right {
     position: absolute;
-    right: 1rem;
+    right: 0.5rem; /* Más cerca del borde */
 }
 
 /* --- Estilos de las tarjetas dentro del carrusel --- */
 .carousel-homepage-track .product-card {
-    flex: 0 0 320px; /* ancho fijo de cada card */
+    flex: 0 0 320px;
     height: 480px;
     margin: 0;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -125,20 +125,36 @@
 
 /* Responsive Design */
 @media (max-width: 1200px) {
+    .productos-section {
+        width: 96%;
+    }
+
+    .carousel-homepage-container {
+        padding: 0 2.5rem;
+    }
+
     .carousel-homepage-track .product-card {
         flex: 0 0 300px;
     }
 
     .carousel-homepage-btn.left {
-        left: -1.5rem;
+        left: 0.5rem;
     }
 
     .carousel-homepage-btn.right {
-        right: -1.5rem;
+        right: 0.5rem;
     }
 }
 
 @media (max-width: 1024px) {
+    .productos-section {
+        width: 94%;
+    }
+
+    .carousel-homepage-container {
+        padding: 0 2rem;
+    }
+
     .carousel-homepage-track .product-card {
         flex: 0 0 280px;
     }
@@ -150,8 +166,8 @@
 
 @media (max-width: 768px) {
     .productos-section {
-        padding: 3rem 3rem;
-        width: 95%;
+        padding: 1rem 1rem;
+        width: 92%;
     }
 
     .productos-section h2 {
@@ -159,16 +175,20 @@
         margin-bottom: 2rem;
     }
 
+    .carousel-homepage-container {
+        padding: 0 1.5rem;
+    }
+
     .carousel-homepage-track {
         gap: 0.5rem;
     }
 
     .carousel-homepage-btn.left {
-        left: -1rem;
+        left: 0.3rem;
     }
 
     .carousel-homepage-btn.right {
-        right: -1rem;
+        right: 0.3rem;
     }
 
     .carousel-homepage-track .product-image {
@@ -178,7 +198,12 @@
 
 @media (max-width: 640px) {
     .productos-section {
-        padding: 2.5rem 0.75rem;
+        padding: 1rem 0.5rem;
+        width: 95%;
+    }
+
+    .carousel-homepage-container {
+        padding: 0 1rem;
     }
 
     .carousel-homepage-track {
@@ -199,6 +224,10 @@
 }
 
 @media (max-width: 480px) {
+    .productos-section {
+        width: 96%;
+    }
+
     .productos-section h2 {
         font-size: 1.5rem;
     }
@@ -210,6 +239,7 @@
 
 @media (max-width: 360px) {
     .productos-section {
-        padding: 2rem 0.5rem;
+        padding: 1rem 0.3rem;
+        width: 98%;
     }
 }

@@ -55,6 +55,22 @@
     flex: 1;
 }
 
+.alert-close-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    margin-left: auto;
+    font-size: 18px;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.alert-close-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
 /* Animación de salida */
 .alert-overlay.fade-out {
     animation: fadeOut 0.3s ease-out forwards;
