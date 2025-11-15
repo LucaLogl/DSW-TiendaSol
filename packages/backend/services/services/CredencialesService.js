@@ -46,6 +46,17 @@ export class CredencialesService {
             });
     }
 
+    obtenerEmailPorIdUsuario(idUsuario) {
+        return this.credencialesRepository
+            .obtenerEmailPorIdUsuario(idUsuario)
+            .then(email => {
+                if (!email) {
+                    throw new ErrorNotFound("Credencial no encontrada");
+                }
+                return email;
+            });
+    }
+
     agregarCredencial(credencial) {
         return this.credencialesRepository.agregar(credencial);
     }

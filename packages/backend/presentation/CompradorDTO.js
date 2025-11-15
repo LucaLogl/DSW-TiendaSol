@@ -19,6 +19,7 @@ export class CompradorDTO {
             },
         };
         this.pedidosRealizados = cantPedidosRealizados;
+        this.email = usuario.email;
 
     };
 }

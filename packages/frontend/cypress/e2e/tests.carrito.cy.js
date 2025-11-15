@@ -18,8 +18,6 @@ describe('Carrito', () => {
 
   it('Agrega cantidad de productos correctamente', () => {
 
-
-
       cy.contains('h3', 'Ver Tiendas').click();
 
       cy.url().should('include', '/vendedores/search');

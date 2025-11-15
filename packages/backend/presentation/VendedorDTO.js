@@ -20,6 +20,7 @@ export class VendedorDTO {
         };
         this.productosActivos = productosActivos;
         this.productosVendidos = productosVendidos;
+        this.email = usuario.email;
     };
 }
 

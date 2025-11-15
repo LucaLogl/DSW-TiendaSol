@@ -125,16 +125,20 @@ export class UsuariosService {
 
     usuarioToDTO(usuario, tipo) {
         if (tipo === "COMPRADOR") {
-            return this.calcularPedidosUsuario(usuario._id)
-                .then(cantPedidosRealizados => {
-                    return new CompradorDTO(usuario, cantPedidosRealizados);
+            return Promise.all([
+                this.calcularPedidosUsuario(usuario._id),
+                this.obtenerEmail(usuario._id)
+            ])
+                .then(([cantPedidosRealizados, email]) => {
+                    return new CompradorDTO(usuario, cantPedidosRealizados, email);
                 });
         } else {
             return Promise.all([
                 this.calcularProductosActivosUsuario(usuario._id),
                 this.calcularProductosVendidosUsuario(usuario._id),
-            ]).then(([cantProdsActivos, cantProdsVendidos]) => {
-                return new VendedorDTO(usuario, cantProdsActivos, cantProdsVendidos);
+                this.obtenerEmail(usuario._id)
+            ]).then(([cantProdsActivos, cantProdsVendidos, email]) => {
+                return new VendedorDTO(usuario, cantProdsActivos, cantProdsVendidos, email);
             });
         }
     }
@@ -153,6 +157,10 @@ export class UsuariosService {
     calcularPedidosUsuario(idUsuario){
         return this.pedidosService.contarPedidosUsuario(idUsuario)
             .then(cantidad => cantidad);
+    }
+
+    obtenerEmail(idUsuario) {
+        return this.credencialesService.obtenerEmailPorIdUsuario(idUsuario);
     }
 
     obtenerTodos(tipoUsuario) {

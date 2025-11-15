@@ -37,5 +37,15 @@ export class CredencialesRepository extends Repository {
             })
             .catch(() => false);
     }
+
+    obtenerEmailPorIdUsuario(idUsuario) {
+        const filtro = { usuario: idUsuario };
+
+        return this.model.findOne(filtro, null, null)
+            .then(credencial => {
+                if (!credencial) return null;
+                return credencial.email;
+            });
+    }
 }
 

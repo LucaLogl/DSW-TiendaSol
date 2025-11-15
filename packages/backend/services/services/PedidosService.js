@@ -34,8 +34,6 @@ export class PedidosService {
             .then(([comprador, vendedor, itemsPedido, cantPedidos]) => {
                 this.validarItems(itemsPedido);
 
-                console.log('Id relativo: ' ,cantPedidos);
-
                 const pedido = this.pedidosFactory.instanciarPedido({
                     idRelativo: cantPedidos + 1,
                     comprador,
@@ -58,7 +56,6 @@ export class PedidosService {
                             comprador: pedido.comprador.id,
                             vendedor: pedido.vendedor.id
                         };
-                        console.log(pedidoParaGuardar);
                         return this.pedidosRepository.agregar(pedidoParaGuardar)
                     });
             });
@@ -90,7 +87,6 @@ export class PedidosService {
         return this.pedidosRepository.obtenerDe(idUsuario, estado)
             .then(pedidos => {
                 const mapeados = pedidos.map(pedido => this.toDTO(pedido));
-                console.log(mapeados);
                 return mapeados;
             });
     }
