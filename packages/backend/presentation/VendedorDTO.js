@@ -1,6 +1,6 @@
 
 export class VendedorDTO {
-    constructor(usuario, productosActivos, productosVendidos, cantPedidosRealizados) {
+    constructor(usuario, productosActivos, productosVendidos, email) {
         this.id = usuario._id;
         this.nombre = usuario.nombre;
         this.telefono = usuario.telefono;
@@ -20,7 +20,7 @@ export class VendedorDTO {
         };
         this.productosActivos = productosActivos;
         this.productosVendidos = productosVendidos;
-        this.email = usuario.email;
+        this.email = email;
     };
 }
 

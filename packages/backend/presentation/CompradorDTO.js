@@ -1,6 +1,6 @@
 
 export class CompradorDTO {
-    constructor(usuario, cantPedidosRealizados) {
+    constructor(usuario, cantPedidosRealizados, email) {
         this.id = usuario._id;
         this.nombre = usuario.nombre;
         this.telefono = usuario.telefono;
@@ -19,7 +19,7 @@ export class CompradorDTO {
             },
         };
         this.pedidosRealizados = cantPedidosRealizados;
-        this.email = usuario.email;
+        this.email = email;
 
     };
 }
