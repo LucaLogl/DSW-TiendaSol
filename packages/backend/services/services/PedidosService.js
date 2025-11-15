@@ -34,6 +34,8 @@ export class PedidosService {
             .then(([comprador, vendedor, itemsPedido, cantPedidos]) => {
                 this.validarItems(itemsPedido);
 
+                console.log('Id relativo: ' ,cantPedidos);
+
                 const pedido = this.pedidosFactory.instanciarPedido({
                     idRelativo: cantPedidos + 1,
                     comprador,

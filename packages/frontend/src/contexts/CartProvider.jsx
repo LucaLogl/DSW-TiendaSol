@@ -73,7 +73,7 @@ export function CartProvider({ children }) {
 
     const checkVendedor = (idVendedor) => {
         if (carrito.length === 0) return true;
-        return carrito[0].vendedor.id === idVendedor;
+        return carrito[0].vendedor === idVendedor;
     }
 
 

@@ -15,6 +15,7 @@ export class PedidosRepository extends Repository {
 
     agregar(pedido) {
         return super.agregar({
+            idRelativo: pedido.idRelativo,
             comprador: pedido.comprador,
             vendedor: pedido.vendedor,
             items: pedido.items,
