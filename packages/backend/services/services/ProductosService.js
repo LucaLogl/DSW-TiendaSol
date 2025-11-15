@@ -41,7 +41,7 @@ export class ProductosService {
         return this.obtenerUsuario(body.vendedor)
             .then(vendedor => {
                 const nuevoProducto = new Producto(
-                    vendedor.id,
+                    vendedor._id,
                     body.nombre,
                     body.descripcion,
                     body.categorias,
