@@ -11,7 +11,7 @@ export class NotificacionFactory {
 
     crearSegunEstadoPedido(pedido, destinatario, estado) {
         const idNormalizado= pedido.idRelativo ? pedido.idRelativo : pedido.id;
-        const mensaje = `El pedido ${idNormalizado} cambio al estado ${estado}`
+        const mensaje = `El pedido ${pedido.idRelativo} cambio al estado ${estado}`
 
         return new Notificacion(pedido._id, destinatario, mensaje);
     }
@@ -20,7 +20,7 @@ export class NotificacionFactory {
 
         const productos = pedido.items.map(item => `${item.producto.nombre}`).join(", ");
 
-        const mensaje = `El pedido fue realizado por el comprador ${pedido.comprador.id} - ${pedido.comprador.nombre}. \n` +
+        const mensaje = `El pedido fue realizado por el comprador ${pedido.comprador.nombre}. \n` +
             `Incluye: ${productos}. \n` +
             `Total: $${pedido.total}. \n` +
             `Dirección de entrega: ${pedido.direccionEntrega.calle} ${pedido.direccionEntrega.altura}, ${pedido.direccionEntrega.codigoPostal}. \n` +

@@ -16,6 +16,7 @@ export default function Notificaciones() {
     const [showAlert, setShowAlert] = useState(false);
     const [showAllSinLeer, setShowAllSinLeer] = useState(false);
     const [showAllLeidas, setShowAllLeidas] = useState(false);
+    const [animatingId, setAnimatingId] = useState(null);
 
     const { unreadCount, setUnreadCount } = useOutletContext();
 
@@ -40,31 +41,37 @@ export default function Notificaciones() {
 
     const handleMarkAsRead = (notif) => {
         if (!notif.leida) {
-            markAsRead(notif.id)
-                .then(() => {
-                    setShowAlert(true);
-                    Promise.all([
-                        fetchUnread(id),
-                        fetchRead(id)
-                    ])
-                        .then(([sinLeer, leidas]) => {
-                            setNotificacionesSinLeer(sinLeer);
-                            setNotificacionesLeidas(leidas);
-                            setUnreadCount(sinLeer.length);
-                        })
-                        .catch(err => console.error("Error al refrescar notificaciones:", err));
-                })
-                .catch(err => {
-                    console.error("Error al marcar notificación como leída:", err);
-                });
+            setAnimatingId(notif.id);
+
+            setTimeout(() => {
+                markAsRead(notif.id)
+                    .then(() => {
+                        setShowAlert(true);
+                        Promise.all([
+                            fetchUnread(id),
+                            fetchRead(id)
+                        ])
+                            .then(([sinLeer, leidas]) => {
+                                setNotificacionesSinLeer(sinLeer);
+                                setNotificacionesLeidas(leidas);
+                                setUnreadCount(sinLeer.length);
+                                setAnimatingId(null);
+                            })
+                            .catch(err => console.error("Error al refrescar notificaciones:", err));
+                    })
+                    .catch(err => {
+                        console.error("Error al marcar notificación como leída:", err);
+                        setAnimatingId(null);
+                    });
+            }, 500);
         }
     };
 
     const sortedSinLeer = [...notificacionesSinLeer].sort(
-        (a, b) => new Date(b.fecha) - new Date(a.fecha)
+        (a, b) => new Date(b.fechaAlta) - new Date(a.fechaAlta)
     );
     const sortedLeidas = [...notificacionesLeidas].sort(
-        (a, b) => new Date(b.fecha) - new Date(a.fecha)
+        (a, b) => new Date(b.fechaAlta) - new Date(a.fechaAlta)
     );
 
     const displayedSinLeer = showAllSinLeer ? sortedSinLeer : sortedSinLeer.slice(0, 3);
@@ -81,8 +88,15 @@ export default function Notificaciones() {
             )}
 
             <div className="notificaciones-header">
-                <FaBell className="bell-icon" size={36} />
-                <h1>Notificaciones</h1>
+                <div className="header-icon-wrapper">
+                    <FaBell className="bell-icon" size={28} />
+                </div>
+                <div className="header-content">
+                    <h1>Notificaciones</h1>
+                    <p className="header-subtitle">
+                        Tienes {notificacionesSinLeer.length} notificaciones sin leer
+                    </p>
+                </div>
             </div>
 
             <NotificationsPanel
@@ -96,13 +110,13 @@ export default function Notificaciones() {
                 onToggleLeidas={() => setShowAllLeidas(!showAllLeidas)}
                 totalSinLeer={notificacionesSinLeer.length}
                 totalLeidas={notificacionesLeidas.length}
+                animatingId={animatingId}
             />
 
             {selectedNotification && (
                 <NotificationDetail
                     notification={selectedNotification}
                     onClose={() => setSelectedNotification(null)}
-                    onExtraDetails={handleAddAction}
                 />
             )}
         </div>

@@ -1,0 +1,116 @@
+.header-store-container {
+    border-radius: 12px 12px 0 0;
+    padding: 1.5rem;
+    margin-bottom: 0;
+    margin-top: 1rem;
+    background-color: var(--primary-yellow);
+}
+
+.header-store-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 100%;
+}
+
+.store-logo-large {
+    background-color: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 46px;
+    border: 5px solid var(--primary-yellow);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.store-logo-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.store-nombre {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-gray);
+    margin: 0;
+}
+
+.store-spacer {
+    flex: 1;
+}
+
+.store-stats-h {
+    display: flex;
+    gap: 2rem;
+    flex-shrink: 0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: white;
+}
+
+.stat-icon.chart {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #4a8fd4 100%);
+}
+
+.stat-icon.products {
+    background: linear-gradient(135deg, #f59e0b 0%, var(--primary-yellow) 100%);
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-gray);
+    margin: 0;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0.25rem 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+    .header-store-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .store-spacer {
+        display: none;
+    }
+
+    .store-stats-h {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .store-logo-large {
+        width: 100px;
+        height: 100px;
+    }
+}

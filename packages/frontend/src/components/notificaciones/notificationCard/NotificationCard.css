@@ -1,86 +1,183 @@
 .notification-card {
     display: flex;
     justify-content: space-between;
-    padding: 12px;
-    border-bottom: 1px solid #e0e0e0;
+    align-items: center;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
     position: relative;
-    background-color: white;
-    border-radius: 6px;
-    margin-bottom: 8px;
-    transition: transform 0.2s ease;
-    min-height: 72px;
+    overflow: hidden;
+}
 
+/* 🔸 NOTIFICACIÓN NO LEÍDA */
+.notification-card.unread {
+    background-color: #FFF7D1;
+    border-left: 4px solid #FFE29E;
+    box-shadow: 0 2px 8px rgba(255, 226, 158, 0.25);
+}
+
+/* 🔹 NOTIFICACIÓN LEÍDA */
+.notification-card.read {
+    background-color: #f5f5f5;
+    border-left: 4px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .notification-card:hover {
-    transform: translateX(4px);
+    transform: translateX(8px) scale(1.01);
 }
 
-.notification-card.unread {
-    background-color: #fef3c7;
-    border-left: 4px solid #f59e0b;
+.notification-card.unread:hover {
+    box-shadow: 0 4px 16px rgba(250, 184, 3, 0.30);
 }
 
-.notification-card.read {
-    background-color: #f3f4f6;
-    border-left: 4px solid #d1d5db;
+.notification-card.read:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
+/* 🔸 BARRA LATERAL DE PULSO */
+.notification-pulse-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(
+            180deg,
+            var(--primary-yellow) 0%,
+            var(--secondary-yellow) 100%
+    );
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 📘 ANIMACIÓN AL MARCAR COMO LEÍDA */
+.notification-card.marking-read {
+    animation: markAsRead 0.5s ease forwards;
+}
+
+@keyframes markAsRead {
+    0% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(20px); opacity: 0.5; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* 🔹 CONTENIDO */
 .notification-content {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-width: calc(100% - 40px); /* para que no choque con botones */
+    flex: 1;
+    min-width: 0;
 }
 
 .notification-title {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--primary-gray);
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .notification-title.read-title {
-    color: #6b7280;
+    font-weight: 500;
+    color: var(--primary-blue-dark);
 }
 
 .notification-date {
-    font-size: 12px;
-    color: #78716c;
+    font-size: 13px;
+    color: var(--primary-blue-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .notification-date.read-date {
-    color: #9ca3af;
+    color: rgba(0, 0, 0, 0.35);
 }
 
+/* 🔸 BADGE */
+.notification-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: var(--secondary-yellow);
+    color: var(--primary-yellow);
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(250, 184, 3, 0.35);
+}
 
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--primary-yellow);
+    animation: blink 1.5s ease-in-out infinite;
+}
 
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* 🔹 BOTONES DE ACCIÓN */
 .notification-actions {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding: 4px 0;
+    gap: 8px;
+    margin-left: 16px;
 }
 
-
-.btn-check, .btn-plus {
-    width: 28px;
-    height: 28px;
+.btn-check,
+.btn-plus {
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 20%;
+    border-radius: 8px;
     border: none;
     cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--primary-white);
 }
 
-/* Colores de cada botón */
+/* ✔ MARCAR LEÍDO (antes verde) → ahora AZUL, consistente */
 .btn-check {
-    background-color: #10b981;
-    color: white;
+    background-color: var(--primary-blue);
+}
+.btn-check:hover {
+    background-color: var(--primary-blue-dark);
+    transform: scale(1.1) rotate(5deg);
 }
 
+/* ➕ ACCIÓN EXTRA (azul oscuro) */
 .btn-plus {
-    background-color: #3b82f6;
-    color: white;
+    background-color: var(--primary-blue-dark);
+}
+.btn-plus:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+@media (max-width: 768px) {
+    .notification-card {
+        padding: 12px;
+    }
+
+    .notification-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn-check, .btn-plus {
+        width: 32px;
+        height: 32px;
+    }
 }

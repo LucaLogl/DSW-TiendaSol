@@ -20,8 +20,7 @@ jest.mock("../services/services/NotificacionService.js", () => ({
 jest.mock("../services/services/CredencialesService.js", () => ({
     CredencialesService: {
         instance: jest.fn(() => ({
-            createCredentials: jest.fn(),
-            agregarCredencial: jest.fn()
+
         }))
     }
 }));
@@ -48,7 +47,8 @@ describe("UsuariosService", () => {
 
         mockPedidosService = {
             obtenerPedidosDeUsuario: jest.fn(),
-            contarPedidosUsuario: jest.fn()
+            contarPedidosUsuario: jest.fn(),
+            obtenerEmail: jest.fn()
         };
 
         mockProductosService = {
@@ -63,7 +63,8 @@ describe("UsuariosService", () => {
 
         mockCredencialesService = {
             createCredentials: jest.fn(),
-            agregarCredencial: jest.fn()
+            agregarCredencial: jest.fn(),
+            obtenerEmailPorIdUsuario: jest.fn()
         };
 
         service = new UsuariosService();

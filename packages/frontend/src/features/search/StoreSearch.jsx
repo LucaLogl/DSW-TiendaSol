@@ -1,10 +1,12 @@
-import TiendasSearchBar from "../../components/storeSearch/tiendasSearchBar/TiendasSearchBar.jsx";
+import SearchBar from "../../components/commons/searchBar/SearchBar.jsx";
 import TiendaCard from "../../components/storeSearch/tiendaCard/TiendaCard.jsx";
 import { useEffect, useState } from "react";
 import Pagination from "../../components/commons/pagination/Pagination.jsx";
 import "./Search.css";
 import {getAllVendedores} from "../../services/UsersService.js";
 import Loader from "../../components/commons/Loader/Loader.jsx";
+import TiendasGridHomePage from "../../components/homepage/tiendasGridHomePage/TiendasGridHomePage.jsx";
+import {useNavigate} from "react-router-dom";
 
 
 const StoreSearch = () => {
@@ -18,6 +20,8 @@ const StoreSearch = () => {
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentItems = tiendas.slice(indexOfFirstItem, indexOfLastItem);
+
+    const navigate = useNavigate();
 
     const handlePageChange = (page) => {
         if (page >= 1 && page <= totalPages) {
@@ -42,27 +46,37 @@ const StoreSearch = () => {
         fetchVendedores();
     }, [searchText]);
 
+    const handleOnVisitar = (vendedor) => {
+        navigate(`/productos/${vendedor.id}/search`);
+    }
 
     return (
         <div className="store-search-page">
             <div className="store-search">
-                <TiendasSearchBar
+                <SearchBar
+                    item="tienda"
                     onSearch={(text) => {
                         setSearchText(text);
 
                     }}
+                    placeholder="¿Qué tienda quieres buscar?"
                 />
             </div>
 
             <div className="tiendas-cards">
                 {loading ? (
                     <Loader message="Cargando tiendas..." />
+                ) : currentItems.length === 0 ? (
+                    <div className="no-results">
+                        <p>No se encontraron productos.</p>
+                    </div>
                 ) : (
-                currentItems.map((tienda) => (
-                    <TiendaCard key={tienda.id} tienda={tienda} />
-                ))
+                    currentItems.map((tienda) => (
+                        <TiendaCard key={tienda.id} vendedor={tienda} onVisitar={handleOnVisitar} />
+                    ))
                 )}
             </div>
+
 
             {totalPages > 1 && (
                 <div className="paginacion">

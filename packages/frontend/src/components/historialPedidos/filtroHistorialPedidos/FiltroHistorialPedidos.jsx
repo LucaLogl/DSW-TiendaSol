@@ -1,8 +1,7 @@
 import React from "react";
 import './FiltroHistorialPedidos.css';
 
-const FiltroHistorialPedidos = ({ filter, setFilter }) => {
-
+const FiltroHistorialPedidos = ({ filter, setFilter, isLoading }) => {
     const estadoMap = {
         "TODOS": null,
         "PENDIENTE": "PENDIENTE",
@@ -21,18 +20,19 @@ const FiltroHistorialPedidos = ({ filter, setFilter }) => {
             role="group"
             aria-label="Filtros de pedidos por estado"
         >
-            {estados.map((f) => (
+            {estados.map((label) => (
                 <button
-                    key={f}
-                    className={`filter-btn ${filter === estadoMap[f] ? "active" : ""}`}
-                    onClick={() => setFilter(estadoMap[f])}
-                    aria-pressed={filter === f}
+                    key={label}
+                    className={`filter-btn ${filter === estadoMap[label] ? "active" : ""} ${isLoading ? "loading" : ""}`}
+                    onClick={() => setFilter(estadoMap[label])}
+                    aria-pressed={filter === estadoMap[label]}
+                    disabled={isLoading}
                 >
-                    {f}
+                    {label}
+                    {filter === estadoMap[label] && <span className="filter-indicator"></span>}
                 </button>
             ))}
         </div>
-
     );
 };
 

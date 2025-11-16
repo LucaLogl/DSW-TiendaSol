@@ -20,14 +20,18 @@ const PedidoDetalle = () => {
 
     const [pedido, setPedido] = useState(null);
     const [showCancelModal, setShowCancelModal] = useState(false);
-    const [showAlertChange,setShowAlertChange] = useState(false);
+    const [showAlertChange, setShowAlertChange] = useState(false);
     const [motivoCancelacion, setMotivoCancelacion] = useState("");
     const [showCambioEstadoModal, setShowCambioEstadoModal] = useState(false);
     const [motivoCambio, setMotivoCambio] = useState("");
+    const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
         obtenerPedidoPorID(id)
-            .then((data) => setPedido(data))
+            .then((data) => {
+                setPedido(data);
+                setTimeout(() => setIsVisible(true), 100);
+            })
             .catch((error) => console.error("Error al obtener el pedido:", error));
     }, [id]);
 
@@ -41,7 +45,6 @@ const PedidoDetalle = () => {
         ENVIADO: "ENTREGADO",
     };
 
-    // Función genérica para cambiar estado
     const actualizarEstadoPedido = (nuevoEstado, motivo, onCloseModal) => {
         if (motivo.trim() === "") {
             alert("Por favor ingresa un motivo");
@@ -72,7 +75,6 @@ const PedidoDetalle = () => {
     };
 
     const confirmarCambioEstado = () => {
-
         const siguienteEstado = estadoSiguiente[pedido.estado];
         if (!siguienteEstado) {
             alert("No se puede cambiar el estado desde este estado actual");
@@ -99,40 +101,43 @@ const PedidoDetalle = () => {
 
     return (
         <div className="pedido-detalle-container">
-
             {showAlertChange && (
-            <div className="alert-change-state">
-            <SuccessAlert
-                message={`Pedido actualizado a estado: ${pedido.estado}`}
-                onClose={() => setShowAlertChange(false)}
-                duration={5000}
-            >
-                Ver
-                <Link to={`/historialPedidos/${user.id}`}> mis Pedidos</Link>
-            </SuccessAlert>
-            </div>
-            )
-            }
+                <div className="alert-change-state slide-down">
+                    <SuccessAlert
+                        message={`Pedido actualizado a estado: ${pedido.estado}`}
+                        onClose={() => setShowAlertChange(false)}
+                        duration={5000}
+                    >
+                        Ver
+                        <Link to={`/historialPedidos/${user.id}`}> mis Pedidos</Link>
+                    </SuccessAlert>
+                </div>
+            )}
 
-            <div className="pedido-content">
-                {/* Columna Izquierda - Detalles del Pedido */}
+            <div className={`pedido-content ${isVisible ? 'fade-in-visible' : ''}`}>
                 <div className="pedido-left">
                     <div className="pedido-header">
-                        <h2>Pedido #{pedido.idRelativo}</h2>
+                        <div className="pedido-header-badge">
+                            <span className="pedido-numero">Pedido #{pedido.idRelativo}</span>
+                            <span className={`pedido-estado-badge estado-${pedido.estado.toLowerCase()}`}>
+                                {pedido.estado}
+                            </span>
+                        </div>
                         <p className="pedido-info">
-                            Realizado el {pedido.fechaCreacion} • {pedido.items.length} productos • {pedido.direccionEntrega}
+                            📅 {pedido.fechaCreacion} • 📦 {pedido.items.length} productos
                         </p>
                     </div>
 
                     <div className="pedido-items">
+                        <h3 className="section-title">Productos</h3>
                         {pedido.items.map((item, index) => (
-                            <ItemPedido key={index} item={item} moneda={pedido.moneda} />
+                            <ItemPedido key={index} item={item} moneda={pedido.moneda} index={index} />
                         ))}
                     </div>
 
                     <div className="pedido-resumen">
                         <div className="resumen-row total">
-                            <span>Total:</span>
+                            <span>Total del pedido</span>
                             <span className="total-amount">${pedido.total}</span>
                         </div>
                     </div>
@@ -164,12 +169,12 @@ const PedidoDetalle = () => {
                     confirmLabel="Confirmar"
                     cancelLabel="Cerrar"
                 >
-          <textarea
-              placeholder="Motivo"
-              value={motivoCancelacion}
-              onChange={(e) => setMotivoCancelacion(e.target.value)}
-              rows={6}
-          />
+                    <textarea
+                        placeholder="Explica el motivo de la cancelación..."
+                        value={motivoCancelacion}
+                        onChange={(e) => setMotivoCancelacion(e.target.value)}
+                        rows={6}
+                    />
                 </ModalCancel>
             )}
 
@@ -183,12 +188,12 @@ const PedidoDetalle = () => {
                     estadoActual={pedido.estado}
                     onConfirm={confirmarCambioEstado}
                 >
-          <textarea
-              placeholder="Motivo"
-              value={motivoCambio}
-              onChange={(e) => setMotivoCambio(e.target.value)}
-              rows={6}
-          />
+                    <textarea
+                        placeholder="Describe los detalles del cambio de estado..."
+                        value={motivoCambio}
+                        onChange={(e) => setMotivoCambio(e.target.value)}
+                        rows={6}
+                    />
                 </ModalCambioEstado>
             )}
         </div>

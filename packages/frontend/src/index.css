@@ -6,8 +6,9 @@
 :root {
     /* Variables globales */
     --primary-blue: #3a91f3;
+    --primary-blue-dark: #2b7ed1;
     --primary-white: #FFFFFF;
-    --primary-yellow: rgba(250, 184, 3, 0.89);
+    --primary-yellow: rgba(250, 184, 3, 0.4);
     --secondary-yellow: #FFD872;
     --primary-gray: #333333;
     --red-cancel: #FF6B6B;
@@ -19,7 +20,7 @@
 
     color-scheme: light dark;
     color: rgba(255, 255, 255, 0.87);
-    background: linear-gradient(to bottom, #60A5FA 0%, #BFDBFE 50%, #FFFFFF 100%);
+    background: linear-gradient(135deg, var(--primary-white) 0%, #c3cfe2 100%);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;

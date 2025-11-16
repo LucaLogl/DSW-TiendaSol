@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from "react";
 import { Package } from "lucide-react";
-import { FaSpinner } from "react-icons/fa";
 import FiltroHistorialPedidos from "../../components/historialPedidos/filtroHistorialPedidos/FiltroHistorialPedidos";
 import ListaHistorialPedidos from "../../components/historialPedidos/listaHistorialPedidos/ListaHistorialPedidos";
 import {obtenerPedidosDe} from "../../services/UsersService.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
-import Loader from "../../components/commons/Loader/Loader.jsx";
+import SkeletonCard from "../../components/historialPedidos/skeletonCard/SkeletonCard";
+import EmptyState from "../../components/historialPedidos/emptyState/EmptyState.jsx";
 import "./HistorialPedidos.css";
 
 const HistorialPedidos = () => {
@@ -13,6 +13,7 @@ const HistorialPedidos = () => {
     const [filter, setFilter] = useState(null);
     const [pedidos, setPedidos] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [transitioning, setTransitioning] = useState(false);
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -32,38 +33,67 @@ const HistorialPedidos = () => {
                 setPedidos([]);
             })
             .finally(() => setLoading(false));
-    }, [filter]);
+    }, [user?.id]);
+
+    const handleFilterChange = (newFilter) => {
+        if (filter === newFilter) return;
+
+        setTransitioning(true);
+        setFilter(newFilter);
+        setError(null);
+
+        obtenerPedidosDe(user.id, newFilter)
+            .then((data) => {
+                const orders = Array.isArray(data) ? data : (data?.pedidos ?? []);
+                setPedidos(orders);
+            })
+            .catch((err) => {
+                console.error(err);
+                setError("No se pudieron cargar los pedidos");
+                setPedidos([]);
+            })
+            .finally(() => {
+                setTimeout(() => setTransitioning(false), 300);
+            });
+    };
 
     return (
         <div className="page-container" role="main">
             <div className="order-history">
                 <div className="header">
-                    <Package className="header-icon" size={36} aria-hidden="true" />
+                    <div className="header-icon-wrapper">
+                        <Package size={36} aria-hidden="true" />
+                    </div>
                     <h1 id="order-history-title">Historial de Pedidos</h1>
                 </div>
 
                 <FiltroHistorialPedidos
                     filter={filter}
-                    setFilter={setFilter}
+                    setFilter={handleFilterChange}
+                    isLoading={transitioning}
                     aria-labelledby="order-history-title"
                 />
 
-                <div className={loading ? "loading-container center-loader" : "loading-container"}>
+                <div className={`orders-wrapper ${transitioning ? 'transitioning' : ''}`}>
                     {loading ? (
-                        <Loader message="Cargando pedidos..." />
+                        <>
+                            <SkeletonCard />
+                            <SkeletonCard />
+                            <SkeletonCard />
+                        </>
                     ) : error ? (
                         <p className="error-message">{error}</p>
+                    ) : pedidos.length === 0 ? (
+                        <EmptyState filter={filter} />
                     ) : (
-                    <ListaHistorialPedidos
-                        orders={pedidos}
-                        aria-labelledby="order-history-title"
-                        filter={filter}
-                    />
-                )}
+                        <ListaHistorialPedidos
+                            orders={pedidos}
+                            aria-labelledby="order-history-title"
+                        />
+                    )}
                 </div>
             </div>
         </div>
-
     );
 };
 

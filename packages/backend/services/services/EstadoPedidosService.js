@@ -10,7 +10,6 @@ export class EstadoPedidosService {
     constructor() {
 
         this.estados = [new Pendiente(), new Confirmado(), new EnPreparacion(), new Entregado(), new Enviado(), new Cancelado()];
-        this.contadorLlamadas = 0;
     }
 
     static instance(){
@@ -19,13 +18,10 @@ export class EstadoPedidosService {
     }
 
     obtenerEstadoPedido(estado) {
-        this.contadorLlamadas++;
-        console.log("Estado: " + estado + "Llamada: " + this.contadorLlamadas);
         return this.estados.find(e => e.estadoPedido === estado) || null;
     }
     puedePasarAEstado(estadoAnterior, nuevoEstado) {
         const estado = this.obtenerEstadoPedido(estadoAnterior);
-        console.log("Estado: " + estado.estadoPedido);
         return estado.puedeSerSiguiente(nuevoEstado);
     }
 

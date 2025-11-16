@@ -74,7 +74,6 @@ export class PedidosService {
                     .then(usuario => {
                         const estadoNuevo = this.estadoPedidosService.obtenerEstadoPedido(nuevoEstado);
                         const cambio = new CambioEstadoPedido(nuevoEstado, usuario.id, motivo);
-                        console.log("Estado nuevo: ", estadoNuevo);
                         pedido.actualizarEstado(estadoNuevo, cambio);
                         return this.pedidosRepository.actualizar(pedido);
                     })

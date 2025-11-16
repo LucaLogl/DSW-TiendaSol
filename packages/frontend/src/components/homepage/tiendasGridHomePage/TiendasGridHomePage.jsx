@@ -6,6 +6,8 @@ const TiendasGridHomePage = ({ vendedores }) => {
     const [selectedTienda, setSelectedTienda] = useState(null);
     const navigate = useNavigate();
 
+    const topVendedores = vendedores.slice(0, 3);
+
     const getInitials = (nombre) => {
         return nombre
             .split(" ")
@@ -56,7 +58,7 @@ const TiendasGridHomePage = ({ vendedores }) => {
             </div>
 
             <div className="tiendas-grid" role="list">
-                {vendedores.map((vendedor) => {
+                {topVendedores.map((vendedor) => {
                     const ubicacion = vendedor.direccion?.ubicacion
                         ? `${vendedor.direccion.ubicacion.ciudad}, ${vendedor.direccion.ubicacion.provincia}`
                         : "Ubicación no disponible";

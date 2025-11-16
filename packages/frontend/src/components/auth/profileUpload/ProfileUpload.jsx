@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaLink, FaUser } from "react-icons/fa";
-import FormInput from "../FormInput.jsx";
+import FormInput from "../../commons/FormInput.jsx";
 import "./ProfileUpload.css";
 
 const ProfileUpload = ({ imagenPerfil, setImagenPerfil }) => {

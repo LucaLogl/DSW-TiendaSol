@@ -1,15 +1,17 @@
 import React, { useState } from "react";
-import "./CrearProducto.css";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext.jsx";
+import { crearProducto } from "../../services/ProductService.js";
 import CancelButton from "../../components/crearProducto/cancelButton/CancelButton.jsx";
 import SubmitButton from "../../components/crearProducto/submitButton/SubmitButton.jsx";
 import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx";
-import { crearProducto } from "../../services/ProductService.js";
-import {useAuth} from "../../contexts/AuthContext.jsx";
+import MultipleImageLinks from "../../components/crearProducto/multipleImageLinks/MultipleImageLinks.jsx";
+import "./CrearProducto.css";
+import ModalCancel from "../../components/crearProducto/modalCancel/ModalCancel.jsx";
 
 const CrearProducto = () => {
-
     const { user } = useAuth();
+    const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
         nombre: "",
@@ -21,11 +23,20 @@ const CrearProducto = () => {
         imagenes: [],
     });
 
+    const [openCancelConfirm, setOpenCancelConfirm] = useState(false);
+
+    const handleOpenCancelConfirm = () => setOpenCancelConfirm(true);
+    const handleCloseCancelConfirm = () => setOpenCancelConfirm(false);
+    const handleConfirmCancel = () => {
+        setOpenCancelConfirm(false);
+        navigate("/"); // ir a homepage
+    };
+
+    const [errors, setErrors] = useState({});
+    const [touched, setTouched] = useState({});
     const [openConfirm, setOpenConfirm] = useState(false);
     const [nuevoProductoId, setNuevoProductoId] = useState(null);
-    const [errorMsg, setErrorMsg] = useState("");
-
-    const navigate = useNavigate();
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const categorias = [
         "Electrónica",
@@ -38,46 +49,110 @@ const CrearProducto = () => {
         "Alimentos",
     ];
 
+    const validateField = (name, value) => {
+        switch (name) {
+            case "nombre":
+                if (!value.trim()) return "El nombre es obligatorio";
+                if (value.trim().length < 3) return "El nombre debe tener al menos 3 caracteres";
+                return "";
+
+            case "descripcion":
+                if (!value.trim()) return "La descripción es obligatoria";
+                if (value.trim().length < 10) return "La descripción debe tener al menos 10 caracteres";
+                return "";
+
+            case "categoria":
+                if (!value) return "Debe seleccionar una categoría";
+                return "";
+
+            case "stock":
+                if (!value) return "El stock es obligatorio";
+                if (isNaN(value) || value <= 0) return "El stock debe ser un número mayor a 0";
+                if (!Number.isInteger(Number(value))) return "El stock debe ser un número entero";
+                return "";
+
+            case "precio":
+                if (!value) return "El precio es obligatorio";
+                if (isNaN(value) || value <= 0) return "El precio debe ser un número mayor a 0";
+                return "";
+
+            default:
+                return "";
+        }
+    };
+
     const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+
+        // Validar en tiempo real si el campo ya fue tocado
+        if (touched[name]) {
+            const error = validateField(name, value);
+            setErrors({ ...errors, [name]: error });
+        }
     };
 
-    const handleImageUpload = (e) => {
-        const files = Array.from(e.target.files);
-        setFormData({ ...formData, imagenes: [...formData.imagenes, ...files] });
+    const handleBlur = (e) => {
+        const { name, value } = e.target;
+        setTouched({ ...touched, [name]: true });
+        const error = validateField(name, value);
+        setErrors({ ...errors, [name]: error });
     };
-
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        setErrorMsg("");
 
-        // Creamos el objeto para enviar al backend
+        // Marcar todos los campos como tocados
+        const allTouched = {
+            nombre: true,
+            descripcion: true,
+            categoria: true,
+            stock: true,
+            precio: true,
+        };
+        setTouched(allTouched);
+
+        // Validar todos los campos
+        const newErrors = {};
+        Object.keys(allTouched).forEach((field) => {
+            const error = validateField(field, formData[field]);
+            if (error) newErrors[field] = error;
+        });
+
+        setErrors(newErrors);
+
+        // Si hay errores, no enviar
+        if (Object.keys(newErrors).length > 0) {
+            return;
+        }
+
+        setIsSubmitting(true);
+
         const productoData = {
-            vendedor: user.id, // o traelo del contexto/auth
+            vendedor: user.id,
             nombre: formData.nombre,
             descripcion: formData.descripcion,
             categorias: [formData.categoria],
             stock: Number(formData.stock),
             precio: Number(formData.precio),
             moneda: formData.moneda,
-            imagenes: formData.imagenes.map((file) => file.name), // o URLs si ya se subieron
+            imagenes: formData.imagenes.map((file) => file.name),
         };
 
-        // Llamada al service (devuelve una promesa)
         crearProducto(productoData)
             .then((nuevoProducto) => {
                 setNuevoProductoId(nuevoProducto.id);
                 setOpenConfirm(true);
+                setIsSubmitting(false);
             })
             .catch((error) => {
                 console.error("Error al crear producto:", error);
-                setErrorMsg("No se pudo crear el producto. Intente nuevamente.");
+                setErrors({ submit: "No se pudo crear el producto. Intente nuevamente." });
+                setIsSubmitting(false);
             });
     };
 
     const handleCancel = () => navigate("/");
-
     const handleCloseConfirm = () => setOpenConfirm(false);
 
     return (
@@ -85,42 +160,51 @@ const CrearProducto = () => {
             <div className="crear-producto-card">
                 <h2 className="crear-producto-title">Crear Nuevo Producto</h2>
 
-                <form className="crear-producto-form" onSubmit={handleSubmit}>
+                <form className="crear-producto-form" onSubmit={handleSubmit} noValidate>
                     {/* Nombre */}
-                    <div className="form-group">
-                        <label htmlFor="nombre">Nombre del Producto</label>
+                    <div className={`form-group ${errors.nombre && touched.nombre ? 'has-error' : ''} ${formData.nombre && !errors.nombre ? 'has-success' : ''}`}>
+                        <label htmlFor="nombre">Nombre del Producto *</label>
                         <input
                             id="nombre"
                             name="nombre"
                             type="text"
                             value={formData.nombre}
                             onChange={handleChange}
-                            required
+                            onBlur={handleBlur}
+                            className={errors.nombre && touched.nombre ? 'error' : ''}
                         />
+                        {errors.nombre && touched.nombre && (
+                            <span className="error-text">{errors.nombre}</span>
+                        )}
                     </div>
 
                     {/* Descripción */}
-                    <div className="form-group">
-                        <label htmlFor="descripcion">Descripción</label>
+                    <div className={`form-group ${errors.descripcion && touched.descripcion ? 'has-error' : ''} ${formData.descripcion && !errors.descripcion ? 'has-success' : ''}`}>
+                        <label htmlFor="descripcion">Descripción *</label>
                         <textarea
                             id="descripcion"
                             name="descripcion"
                             value={formData.descripcion}
                             onChange={handleChange}
-                            required
+                            onBlur={handleBlur}
+                            className={errors.descripcion && touched.descripcion ? 'error' : ''}
                         />
+                        {errors.descripcion && touched.descripcion && (
+                            <span className="error-text">{errors.descripcion}</span>
+                        )}
                     </div>
 
                     {/* Categoría y Stock */}
                     <div className="form-row">
-                        <div className="form-group">
-                            <label htmlFor="categoria">Categoría</label>
+                        <div className={`form-group ${errors.categoria && touched.categoria ? 'has-error' : ''} ${formData.categoria && !errors.categoria ? 'has-success' : ''}`}>
+                            <label htmlFor="categoria">Categoría *</label>
                             <select
                                 id="categoria"
                                 name="categoria"
                                 value={formData.categoria}
                                 onChange={handleChange}
-                                required
+                                onBlur={handleBlur}
+                                className={errors.categoria && touched.categoria ? 'error' : ''}
                             >
                                 <option value="">Seleccione una categoría</option>
                                 {categorias.map((cat) => (
@@ -129,10 +213,13 @@ const CrearProducto = () => {
                                     </option>
                                 ))}
                             </select>
+                            {errors.categoria && touched.categoria && (
+                                <span className="error-text">{errors.categoria}</span>
+                            )}
                         </div>
 
-                        <div className="form-group">
-                            <label htmlFor="stock">Stock</label>
+                        <div className={`form-group ${errors.stock && touched.stock ? 'has-error' : ''} ${formData.stock && !errors.stock ? 'has-success' : ''}`}>
+                            <label htmlFor="stock">Stock *</label>
                             <input
                                 id="stock"
                                 name="stock"
@@ -140,24 +227,33 @@ const CrearProducto = () => {
                                 min="1"
                                 value={formData.stock}
                                 onChange={handleChange}
-                                required
+                                onBlur={handleBlur}
+                                className={errors.stock && touched.stock ? 'error' : ''}
                             />
+                            {errors.stock && touched.stock && (
+                                <span className="error-text">{errors.stock}</span>
+                            )}
                         </div>
                     </div>
 
                     {/* Precio y Moneda */}
                     <div className="form-row">
-                        <div className="form-group">
-                            <label htmlFor="precio">Precio</label>
+                        <div className={`form-group ${errors.precio && touched.precio ? 'has-error' : ''} ${formData.precio && !errors.precio ? 'has-success' : ''}`}>
+                            <label htmlFor="precio">Precio *</label>
                             <input
                                 id="precio"
                                 name="precio"
                                 type="number"
-                                min="1"
+                                min="0.01"
+                                step="0.01"
                                 value={formData.precio}
                                 onChange={handleChange}
-                                required
+                                onBlur={handleBlur}
+                                className={errors.precio && touched.precio ? 'error' : ''}
                             />
+                            {errors.precio && touched.precio && (
+                                <span className="error-text">{errors.precio}</span>
+                            )}
                         </div>
 
                         <div className="form-group">
@@ -176,34 +272,26 @@ const CrearProducto = () => {
                     </div>
 
                     {/* Imágenes */}
-                    <div className="form-group">
-                        <label>Imágenes del Producto</label>
-                        <input
-                            type="file"
-                            multiple
-                            onChange={handleImageUpload}
-                            accept="image/*"
-                        />
-                        {formData.imagenes.length > 0 && (
-                            <div className="images-preview">
-                                {formData.imagenes.map((img, i) => (
-                                    <img
-                                        key={i}
-                                        src={URL.createObjectURL(img)}
-                                        alt={`preview-${i}`}
-                                    />
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <MultipleImageLinks
+                        imagenes={formData.imagenes}
+                        setImagenes={(imgs) => setFormData({...formData, imagenes: imgs})}
+                    />
 
-                    {/* Error */}
-                    {errorMsg && <p className="error-message">{errorMsg}</p>}
+                    {/* Error General */}
+                    {errors.submit && (
+                        <div className="error-message-general">
+                            {errors.submit}
+                        </div>
+                    )}
 
                     {/* Botones */}
                     <div className="form-actions">
-                        <CancelButton handle={handleCancel} text="Cancelar" />
-                        <SubmitButton handle={handleSubmit} text="Crear Producto" />
+                        <CancelButton handle={handleOpenCancelConfirm} text="Cancelar" />
+                        <SubmitButton
+                            handle={handleSubmit}
+                            text={isSubmitting ? "Creando..." : "Crear Producto"}
+                            disabled={isSubmitting}
+                        />
                     </div>
 
                     {/* Modal */}
@@ -213,6 +301,13 @@ const CrearProducto = () => {
                         context="producto"
                         navigateTo={`/productos/${nuevoProductoId ?? ""}`}
                     />
+
+                    <ModalCancel
+                        open={openCancelConfirm}
+                        handleClose={handleCloseCancelConfirm}
+                        handleConfirm={handleConfirmCancel}
+                    />
+
                 </form>
             </div>
         </div>

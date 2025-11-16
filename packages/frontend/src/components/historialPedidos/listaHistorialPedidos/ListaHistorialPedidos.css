@@ -1,86 +1,17 @@
-
 .orders-container {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-    max-width: 1320px;
-    margin: 0 auto;
+    gap: 16px;
 }
 
-.no-orders {
-    text-align: center;
-    font-size: 16px;
-    color: #6b7280;
-    padding: 40px 20px;
-    margin: 0;
-}
-
-/* Estilos para el contenedor principal */
-.historial-pedidos-container {
-    background-color: #f3f4f6;
-    min-height: 100vh;
-    padding: 40px 20px;
-}
-
-/* Header del historial */
-.historial-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-width: 1320px;
-    margin: 0 auto 30px;
-    padding: 0 20px;
-}
-
-.historial-header h1 {
-    font-size: 32px;
-    font-weight: 600;
-    color: #1f2937;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.historial-header .icon {
-    color: #f59e0b;
-    font-size: 36px;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
     .orders-container {
-        padding: 16px;
-        gap: 16px;
-    }
-
-    .historial-header {
-        padding: 0 16px;
-        margin-bottom: 24px;
-    }
-
-    .historial-header h1 {
-        font-size: 24px;
-    }
-
-    .historial-header .icon {
-        font-size: 28px;
-    }
-
-    .no-orders {
-        padding: 30px 16px;
-        font-size: 14px;
+        gap: 14px;
     }
 }
 
 @media (max-width: 480px) {
     .orders-container {
-        padding: 12px;
         gap: 12px;
-    }
-
-    .historial-pedidos-container {
-        padding: 20px 12px;
     }
 }

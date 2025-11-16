@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {Link, useNavigate} from "react-router-dom";
 import { FaUser, FaEnvelope, FaPhoneAlt, FaLock } from 'react-icons/fa';
-import FormInput from "./FormInput";
+import FormInput from "../commons/FormInput.jsx";
 import RoleSelector from "./RoleSelector";
 import InteractiveMap from "./mapaInteractivo/MapaInteractivo.jsx";
 import "./Auth.css";

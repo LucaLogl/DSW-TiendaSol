@@ -1,140 +1,275 @@
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
 .pedido-detalle-container {
     min-height: calc(100vh - 70px);
-    padding: 20px;
+    padding: 32px 20px;
+    background: linear-gradient(135deg, var(--primary-white) 0%, #e2e8f0 100%);
 }
 
-.breadcrumb {
-    font-size: 14px;
-    color: #313131;
-    margin-bottom: 20px;
-    max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
+/* ALERTA */
+.alert-change-state {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 90%;
+    max-width: 600px;
 }
 
-.breadcrumb span {
-    cursor: pointer;
+.slide-down {
+    animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.breadcrumb span:hover {
-    text-decoration: underline;
-    font-weight: bold;
-    color: #000000;
-}
-
-.breadcrumb-active {
-    font-weight: 600;
-}
-
+/* GRID */
 .pedido-content {
     max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 350px;
-    gap: 20px;
+    grid-template-columns: 1fr 400px;
+    gap: 24px;
+    opacity: 0;
+    transition: opacity 0.6s ease;
 }
 
-/* Columna Izquierda */
+.pedido-content.fade-in-visible {
+    opacity: 1;
+}
+
+/* COLUMNA IZQUIERDA */
 .pedido-left {
-    background-color: white;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: var(--primary-white);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(0, 0, 0, 0.03);
+    animation: fadeIn 0.6s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.pedido-header h2 {
-    font-size: 24px;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 10px;
+.pedido-left:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08), 0 16px 32px rgba(0, 0, 0, 0.05);
+}
+
+.pedido-header {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.pedido-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.pedido-numero {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary-gray);
+    letter-spacing: -0.5px;
+}
+
+/* BADGES ESTADOS CON TU PALETA */
+.pedido-estado-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* pendiente → amarillo */
+.estado-pendiente {
+    background: var(--primary-yellow);
+    color: var(--primary-gray);
+    box-shadow: 0 2px 8px rgba(250, 184, 3, 0.3);
+}
+
+/* confirmado → azul */
+.estado-confirmado {
+    background: var(--primary-blue);
+    color: var(--primary-white);
+    box-shadow: 0 2px 8px rgba(58, 145, 243, 0.25);
+}
+
+/* en preparación → azul oscuro */
+.estado-en_preparacion {
+    background: var(--primary-blue-dark);
+    color: var(--primary-white);
+    box-shadow: 0 2px 8px rgba(43, 126, 209, 0.25);
+}
+
+/* enviado → azul claro */
+.estado-enviado {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    color: var(--primary-white);
+    box-shadow: 0 2px 8px rgba(58, 145, 243, 0.25);
+}
+
+/* entregado → gris */
+.estado-entregado {
+    background: var(--primary-gray);
+    color: var(--primary-white);
+    box-shadow: 0 2px 8px rgba(51, 51, 51, 0.25);
+}
+
+/* cancelado → rojo */
+.estado-cancelado {
+    background: var(--red-cancel);
+    color: var(--primary-white);
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.25);
 }
 
 .pedido-info {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 20px;
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* TÍTULOS */
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-gray);
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: var(--primary-blue);
+    border-radius: 2px;
 }
 
 .pedido-items {
-    border-top: 2px solid #fbbf24;
-    padding-top: 20px;
-    margin-top: 20px;
+    margin-bottom: 28px;
 }
 
-/* Resumen de Costos */
+/* RESUMEN */
 .pedido-resumen {
-    padding-top: 10px;
-}
-
-.resumen-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
-    font-size: 14px;
-    color: #666;
+    padding: 24px;
+    background: var(--secondary-yellow);
+    border-radius: 16px;
+    margin-bottom: 28px;
 }
 
 .resumen-row.total {
-    border-top: 1px solid #e0e0e0;
-    margin-top: 10px;
-    padding-top: 10px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-gray);
 }
 
 .total-amount {
-    color: #f97316;
-    font-size: 20px;
+    color: var(--primary-yellow);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
-/* Cards del Footer */
+/* FOOTER */
 .pedido-footer-cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 30px;
+    gap: 20px;
 }
 
-
-
-/* Columna Derecha - Historial */
+/* COLUMNA DERECHA */
 .pedido-right {
     display: flex;
     flex-direction: column;
+    animation: fadeIn 0.6s ease 0.2s both;
 }
 
 .historial-card {
-    background-color: white;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: var(--primary-white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 90px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.historial-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08), 0 16px 32px rgba(0, 0, 0, 0.05);
+}
 
-
-
-/* Modal */
-
-.modal-body textarea, .modal-body-cambio-estado textarea {
+/* MODAL */
+.modal-body textarea,
+.modal-body-cambio-estado textarea {
     color: var(--primary-gray);
     width: 100%;
-    min-height: 50px;
-    padding: 0.5rem;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 14px;
+    min-height: 120px;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
     font-family: inherit;
     resize: vertical;
     margin-bottom: 20px;
-    background-color: white;
+    background-color: var(--primary-white);
+    transition: all 0.3s ease;
 }
 
+.modal-body textarea:focus,
+.modal-body-cambio-estado textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(58, 145, 243, 0.25);
+}
 
-/* Responsive */
+/* RESPONSIVE */
 @media (max-width: 1024px) {
     .pedido-content {
         grid-template-columns: 1fr;
+    }
+
+    .historial-card {
+        position: relative;
+        top: 0;
     }
 
     .pedido-footer-cards {
@@ -143,11 +278,41 @@
 }
 
 @media (max-width: 768px) {
+    .pedido-detalle-container {
+        padding: 20px 12px;
+    }
+
     .pedido-left {
         padding: 20px;
+        border-radius: 16px;
     }
 
     .historial-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .pedido-numero {
+        font-size: 24px;
+    }
+
+    .total-amount {
+        font-size: 28px;
+    }
+
+    .pedido-header-badge {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pedido-footer-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-resumen {
         padding: 20px;
     }
 }

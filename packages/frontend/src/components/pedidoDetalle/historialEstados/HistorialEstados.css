@@ -1,19 +1,58 @@
-/* HistorialPedido.css */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
 
 .historial-pedido-card {
-    background: white;
-    border: 3px solid #60A5FA;
-    border-radius: 16px;
-    padding: 32px 24px;
-    max-width: 400px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: var(--primary-white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.historial-header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--secondary-yellow);
 }
 
 .historial-titulo {
     font-size: 24px;
-    font-weight: bold;
-    color: #1F2937;
-    margin: 0 0 32px 0;
+    font-weight: 800;
+    color: var(--primary-gray);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+.historial-subtitle {
+    font-size: 14px;
+    color: var(--primary-gray);
+    opacity: 0.7;
+    font-weight: 500;
 }
 
 /* Timeline */
@@ -21,13 +60,20 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
 
 .timeline-item {
     display: flex;
-    gap: 16px;
+    gap: 20px;
     position: relative;
+    opacity: 0;
+    animation: slideInRight 0.5s ease forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.timeline-item-active {
+    animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .timeline-left {
@@ -39,146 +85,211 @@
 
 /* Icono circular */
 .timeline-icon {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--primary-white);
     flex-shrink: 0;
     z-index: 2;
     position: relative;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--primary-blue);
 }
 
-.timeline-icon.completado {
-    /* Estilo para estados completados (con check) */
+.timeline-icon:hover {
+    transform: scale(1.1) rotate(5deg);
 }
 
-.timeline-icon.actual {
-    /* Estilo para el estado actual (círculo hueco) */
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5),
-    0 0 0 8px currentColor;
-    opacity: 0.9;
+.timeline-icon-pulse {
+    animation: iconPulse 2s ease-in-out infinite;
 }
 
 .timeline-icon .icon {
-    font-size: 20px;
+    font-size: 24px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 /* Línea conectora */
 .timeline-line {
     width: 3px;
-    height: 60px;
-    margin: 4px 0;
+    height: 50px;
+    margin: 8px 0;
     flex-shrink: 0;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    background: var(--primary-blue);
+}
+
+.timeline-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 100% 200%;
+    animation: shimmer 2s linear infinite;
 }
 
 /* Contenido del estado */
 .timeline-content {
-    padding-bottom: 40px;
+    padding-bottom: 32px;
     flex: 1;
 }
 
 .estado-nombre {
     font-size: 18px;
-    font-weight: bold;
-    color: #1F2937;
-    margin: 0 0 4px 0;
+    font-weight: 700;
+    color: var(--primary-gray);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.3px;
 }
 
 .estado-fecha {
     font-size: 14px;
-    color: #6B7280;
-    margin: 0;
+    color: var(--primary-gray);
+    opacity: 0.7;
+    margin: 0 0 6px 0;
+    font-weight: 500;
 }
 
-/* Botón cancelar */
+.estado-motivo {
+    font-size: 13px;
+    color: var(--primary-gray);
+    margin: 8px 0 0 0;
+    padding: 8px 12px;
+    background: var(--primary-white);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-blue);
+    font-style: italic;
+}
 
+/* Botones */
 .historial-botones {
     display: flex;
-    gap: 16px;
+    flex-direction: column;
+    gap: 12px;
     margin-top: 8px;
 }
 
-.btn-modificar {
+.btn-modificar,
+.btn-cancelar {
     width: 100%;
-    background: #6366F1;
-    color: white;
     border: none;
-    border-radius: 8px;
-    padding: 16px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
-    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ripple */
+.btn-modificar::before,
+.btn-cancelar::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-modificar:hover::before,
+.btn-cancelar:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-icon-wrapper {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+.btn-modificar:hover .btn-icon-wrapper,
+.btn-cancelar:hover .btn-icon-wrapper {
+    transform: rotate(360deg);
+}
+
+/* MODIFICAR = azul */
+.btn-modificar {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    color: var(--primary-white);
+    box-shadow: 0 4px 12px rgba(58, 145, 243, 0.3);
 }
 
 .btn-modificar:hover {
-    background: #4F46E5;
+    background: linear-gradient(135deg, var(--primary-blue-dark) 0%, #1d5fa8 100%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 8px 20px rgba(58, 145, 243, 0.4);
 }
 
 .btn-modificar:active {
     transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(58, 145, 243, 0.3);
 }
+
+/* CANCELAR = rojo */
 .btn-cancelar {
-    width: 100%;
-    background: var(--red-cancel);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 16px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    transition: all 0.2s;
-    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, var(--red-cancel) 0%, #d95353 100%);
+    color: var(--primary-white);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
 }
 
 .btn-cancelar:hover {
-    background: #F87171;
+    background: linear-gradient(135deg, #d95353 0%, #c54242 100%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
 }
 
 .btn-cancelar:active {
     transform: translateY(0);
-}
-
-.btn-cancelar .btn-icon {
-    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
 }
 
 /* Responsive */
 @media (max-width: 480px) {
     .historial-pedido-card {
-        padding: 24px 16px;
-        max-width: 100%;
+        padding: 20px 16px;
     }
 
     .historial-titulo {
         font-size: 20px;
-        margin-bottom: 24px;
     }
 
     .timeline-icon {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
     }
 
     .timeline-icon .icon {
-        font-size: 16px;
+        font-size: 20px;
     }
 
     .timeline-line {
-        height: 50px;
+        height: 40px;
     }
 
     .estado-nombre {
@@ -190,16 +301,12 @@
     }
 
     .timeline-content {
-        padding-bottom: 30px;
+        padding-bottom: 24px;
     }
-}
 
-/* Variantes de estado actual con círculo hueco */
-.timeline-icon.actual.outline {
-    background: transparent !important;
-    border: 4px solid currentColor;
-}
-
-.timeline-icon.actual.outline .icon {
-    color: currentColor;
+    .btn-modificar,
+    .btn-cancelar {
+        padding: 14px 18px;
+        font-size: 14px;
+    }
 }

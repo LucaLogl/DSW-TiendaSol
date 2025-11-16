@@ -12,30 +12,33 @@ export default function NotificationSection({
                                                 onMarkAsRead,
                                                 showAll,
                                                 onToggle,
-                                                total
+                                                total,
+                                                animatingId
                                             }) {
     return (
         <div className="notification-section">
             <div className="section-header">
                 <div className="header-left">
                     <h2>{title}</h2>
-                    <span className="notification-count">({count})</span>
+                    <span className={`notification-count ${state ? 'read-count' : 'unread-count'}`}>
+                        {count}
+                    </span>
                 </div>
 
                 {total > 3 && (
                     <button
-                        className="collapse-btn"
+                        className={`collapse-btn ${showAll ? 'active' : ''}`}
                         onClick={onToggle}
                     >
                         {showAll ? (
                             <>
-                                <FaChevronUp size={16} />
+                                <FaChevronUp size={14} />
                                 Mostrar menos
                             </>
                         ) : (
                             <>
-                                <FaChevronDown size={16} />
-                                Ver más ({total - 3} más)
+                                <FaChevronDown size={14} />
+                                Ver más ({total - 3})
                             </>
                         )}
                     </button>
@@ -50,10 +53,13 @@ export default function NotificationSection({
                             notification={notif}
                             onExtraDetails={onExtraDetails}
                             onMarkAsRead={onMarkAsRead}
+                            isAnimating={animatingId === notif.id}
                         />
                     ))
                 ) : (
-                    <p className="no-notifications">No hay notificaciones</p>
+                    <p className="no-notifications">
+                        {state ? 'No hay notificaciones leídas' : 'No tienes notificaciones sin leer'}
+                    </p>
                 )}
             </div>
         </div>

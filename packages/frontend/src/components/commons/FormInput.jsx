@@ -1,5 +1,5 @@
 import React from "react";
-import "./Auth.css";
+import "../auth/Auth.css";
 
 const FormInput = ({
                        label,

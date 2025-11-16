@@ -12,7 +12,8 @@ export default function NotificationsPanel({
                                                onToggleSinLeer,
                                                onToggleLeidas,
                                                totalSinLeer,
-                                               totalLeidas
+                                               totalLeidas,
+                                               animatingId
                                            }) {
     return (
         <div className="notifications-container">
@@ -27,6 +28,7 @@ export default function NotificationsPanel({
                     showAll={showAllSinLeer}
                     onToggle={onToggleSinLeer}
                     total={totalSinLeer}
+                    animatingId={animatingId}
                 />
 
                 <NotificationSection
@@ -35,6 +37,7 @@ export default function NotificationsPanel({
                     state={true}
                     count={totalLeidas}
                     onExtraDetails={onExtraDetails}
+                    onMarkAsRead={onMarkAsRead}
                     showAll={showAllLeidas}
                     onToggle={onToggleLeidas}
                     total={totalLeidas}

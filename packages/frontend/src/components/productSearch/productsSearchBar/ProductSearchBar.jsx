@@ -31,56 +31,7 @@ const ProductSearchBar = ({   filters,
                     disabled={loading}
                 />
 
-                <div className="price-filters">
-                    <input
-                        type="number"
-                        className="price-input"
-                        placeholder="Precio mín"
-                        value={filters.minPrice ?? ''}
-                        onChange={(e) => setFilter('minPrice', e.target.value)}
-                        min="0"
-                        step="0.01"
-                        disabled={loading}
-                    />
-                    <input
-                        type="number"
-                        className="price-input"
-                        placeholder="Precio máx"
-                        value={filters.maxPrice}
-                        onChange={(e) => setFilter('maxPrice', e.target.value)}
-                        min="0"
-                        step="0.01"
-                        disabled={loading}
-                    />
-                </div>
 
-                <div className="sort-control">
-                    <label>Ordenar por:</label>
-                    <select
-                        value={filters.sort}
-                        onChange={(e) => setFilter('sort', e.target.value)}
-                        className="sort-select"
-                        disabled={loading}
-                    >
-                        <option value="precio_asc">Precio menor</option>
-                        <option value="precio_desc">Precio mayor</option>
-                        <option value="mas_vendido">Más vendido</option>
-                    </select>
-                </div>
-
-                <div className="currency-control">
-                    <label>Moneda:</label>
-                    <select
-                        value={filters.moneda}
-                        onChange={(e) => setFilter('moneda', e.target.value)}
-                        className="currency-select"
-                        disabled={loading}
-                    >
-                        <option value="PESOS_ARG">ARS (Peso Argentino)</option>
-                        <option value="DOLAR_USA">USD (Dólar Estadounidense)</option>
-                        <option value="REAL">Real (Brasil)</option>
-                    </select>
-                </div>
 
                 {/* Botón de búsqueda personalizado */}
                 <SearchButton onSearch={fetchProductos} disabled={loading} />

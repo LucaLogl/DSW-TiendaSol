@@ -1,15 +1,19 @@
+// CancelButton.jsx
 import './CancelButton.css'
-import { FaTimes} from "react-icons/fa";
+import { FaTimes } from "react-icons/fa";
 
 const CancelButton = ({ text, handle }) => {
     return (
         <button
             type="button"
-            className={"cancel-button"}
+            className="cancel-button"
             onClick={handle}
         >
-            <FaTimes className={"cancel-button-icon"} />
-            {text}
+            <span className="cancel-button-content">
+                <FaTimes className="cancel-button-icon" />
+                <span className="cancel-button-text">{text}</span>
+            </span>
+            <span className="cancel-button-wave"></span>
         </button>
     );
 };

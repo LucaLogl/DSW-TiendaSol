@@ -3,7 +3,7 @@ import "./ProductoDetalle.css";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import ProductCarousel from "../../components/productoDetalle/productCarousel/ProductCarousel";
 import CantidadSelector from "../../components/commons/cantidadSelector/CantidadSelector";
-import ModalWarning from "../../components/commons/modalWarning/ModalWarning.jsx";
+import ModalWarning from "../../components/carrito/modalWarning/ModalWarning.jsx";
 import {useCart} from "../../contexts/CartContext.jsx";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 import {fetchProducto} from "../../services/ProductService.js";

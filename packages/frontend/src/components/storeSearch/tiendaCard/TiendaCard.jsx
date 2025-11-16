@@ -1,47 +1,65 @@
+import React from "react";
 import "./TiendaCard.css";
-import {Link} from "react-router-dom";
-import defaultLogo from "../../../assets/logo-color.png";
 
-const TiendaCard = ({tienda}) => {
+const TiendaCard = ({ vendedor, isLoading, onVisitar }) => {
+    const getInitials = (nombre) =>
+        nombre
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase();
+
+    console.log(vendedor);
+    const ubicacion = vendedor.direccion?.ubicacion
+        ? `${vendedor.direccion.ubicacion.ciudad}, ${vendedor.direccion.ubicacion.provincia}`
+        : "Ubicación no disponible";
+
+    const hasImage = !!vendedor.imagenPerfil;
+
     return (
-        <div key={tienda.id} className="tienda-card-search">
-            <div className="tienda-struct">
-                <img
-                    src={tienda.imagenPerfil || defaultLogo}
-                    alt={tienda.nombre}
-                    className="tienda-image-search"
-                />
-                <div className="tienda-info">
-                    <h3 className="tienda-name">{tienda.nombre}</h3>
-                    <div className="tienda-statistics">
-
-                        <div className="tienda-stat-row">
-                            <div className="tienda-stat">
-                                <p className="tienda-stat-number">{tienda.productosActivos}</p>
-                                <p className="tienda-stat-desc">Productos activos</p>
-                            </div>
-
-                            <div className="tienda-stat">
-                                <p className="tienda-stat-number">{tienda.productosVendidos}</p>
-                                <p className="tienda-stat-desc">Productos vendidos</p>
-                            </div>
-                        </div>
-
+        <article role="listitem" className="tienda-card">
+            <div className="tienda-logo-container">
+                {hasImage ? (
+                    <img
+                        src={vendedor.imagenPerfil}
+                        alt={`Logo de ${vendedor.nombre}`}
+                        className="tienda-logo tienda-logo-img"
+                        loading="lazy"
+                    />
+                ) : (
+                    <div
+                        className="tienda-logo tienda-logo-fallback"
+                        aria-label={`Logo de ${vendedor.nombre}`}
+                    >
+                        {getInitials(vendedor.nombre)}
                     </div>
-
-                    <div className="tienda-details">
-
-
-                    </div>
-                    <div className="ver-tienda">
-                        <span className="ver-detalles">
-                        <Link to={`/productos/${tienda.id}/search`} className="link-no-style">Ver Tienda</Link>
-                    </span>
-                    </div>
-                </div>
+                )}
+                <div className="tienda-status-badge" aria-hidden="true"></div>
             </div>
-        </div>
-    )
-}
 
-export default TiendaCard
+            <h3>{vendedor.nombre}</h3>
+
+            <div className="tienda-rating">
+                <span aria-label={`Productos vendidos: ${vendedor.productosVendidos}`}>
+                    🛒 {vendedor.productosVendidos.toLocaleString()} ventas
+                </span>
+            </div>
+
+            <div className="tienda-info">
+                {vendedor.productosActivos} productos · {ubicacion}
+            </div>
+
+            <button
+                onClick={() => onVisitar(vendedor)}
+                disabled={isLoading}
+                aria-label={`Visitar la tienda ${vendedor.nombre}`}
+                className={`tienda-button ${isLoading ? "loading" : ""}`}
+            >
+                {isLoading ? "Cargando..." : "Visitar tienda →"}
+            </button>
+        </article>
+    );
+};
+
+export default TiendaCard;

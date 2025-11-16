@@ -19,8 +19,10 @@ const ProductCard = ({ producto }) => {
     } = producto;
 
 
-    //console.log(vendedor);
+    console.log(vendedor);
+    console.log(producto);
     const nombreVendedor = vendedor?.nombre || 'Sin Vendedor';
+
 
     const [imageError, setImageError] = useState(false);
 

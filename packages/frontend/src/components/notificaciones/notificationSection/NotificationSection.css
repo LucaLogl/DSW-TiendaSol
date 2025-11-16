@@ -1,34 +1,102 @@
+.notification-section {
+    margin-bottom: 40px;
+}
+
+.notification-section:last-child {
+    margin-bottom: 0;
+}
+
+/* HEADER */
 .section-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
-    padding: 8px 0;
+    margin-bottom: 20px;
 }
 
 .header-left {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: black;
+    gap: 12px;
 }
 
-.section-header .collapse-btn {
+.header-left h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-gray);
+}
+
+/* COUNTS */
+.notification-count {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.notification-count.unread-count {
+    background-color: var(--secondary-yellow);
+    color: rgba(8, 6, 0, 0.3);
+    border: 2px solid var(--primary-yellow);
+}
+
+.notification-count.read-count {
+    background-color: var(--primary-white);
+    color: var(--primary-blue-dark);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+/* COLLAPSE BUTTON */
+.collapse-btn {
     padding: 8px 16px;
-    background-color: white;
-    color: #0b94f5;
-    border: none;
-    border-radius: 6px;
+    border-radius: 10px;
+    border: 2px solid var(--primary-blue);
+    background-color: var(--primary-white);
+    color: var(--primary-blue);
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
     transition: all 0.2s ease;
 }
 
-.section-header .collapse-btn:hover {
-    opacity: 0.9;
-    transform: scale(1.02);
+.collapse-btn.active {
+    background-color: var(--primary-blue);
+    color: var(--primary-white);
+    border-color: var(--primary-blue);
+}
+
+.collapse-btn:not(.active):hover {
+    background-color: rgba(58, 145, 243, 0.1);
+}
+
+/* NOTIFICATIONS LIST */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.no-notifications {
+    text-align: center;
+    color: var(--primary-blue-dark);
+    padding: 40px;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .collapse-btn {
+        width: 100%;
+        justify-content: center;
+    }
 }

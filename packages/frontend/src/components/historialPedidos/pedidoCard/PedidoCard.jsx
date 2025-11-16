@@ -3,35 +3,59 @@ import { ChevronRight, Truck, XCircle, Clock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import './PedidoCard.css';
 
-const PedidoCard = ({ order }) => {
+const PedidoCard = ({ order, index = 0 }) => {
     const navigate = useNavigate();
 
-    const getStatusClass = (estado) => {
-        switch (estado?.toLowerCase()) {
-            case "enviado":
-            case "entregado":
-                return "status-enviado";
-            case "cancelado":
-                return "status-cancelado";
-            case "confirmado":
-            case "en preparación":
-                return "status-pendiente";
-            default:
-                return "";
-        }
+    const getStatusConfig = (estado) => {
+        const configs = {
+            enviado: {
+                class: "status-enviado",
+                icon: Truck,
+                label: "ENVIADO"
+            },
+
+            entregado: {
+                class: "status-enviado",
+                icon: Truck,
+                label: "ENTREGADO"
+            },
+
+            cancelado: {
+                class: "status-cancelado",
+                icon: XCircle,
+                label: "CANCELADO"
+            },
+
+            pendiente: {
+                class: "status-pendiente",
+                icon: Clock,
+                label: "PENDIENTE"
+            },
+
+            confirmado: {
+                class: "status-confirmado",
+                icon: Clock,
+                label: "CONFIRMADO"
+            },
+
+            "en preparación": {
+                class: "status-en-preparacion",
+                icon: Clock,
+                label: "EN PREPARACIÓN"
+            },
+
+            en_preparacion: {
+                class: "status-en-preparacion",
+                icon: Clock,
+                label: "EN PREPARACIÓN"
+            }
+        };
+
+        return configs[estado?.toLowerCase()] || { class: "", icon: Clock, label: estado?.toUpperCase() };
     };
 
-    const getStatusIcon = (estado) => {
-        switch (estado?.toLowerCase()) {
-            case "enviado":
-            case "entregado":
-                return <Truck size={18} />;
-            case "cancelado":
-                return <XCircle size={18} />;
-            default:
-                return <Clock size={18} />;
-        }
-    };
+    const statusConfig = getStatusConfig(order.estado);
+    const StatusIcon = statusConfig.icon;
 
     const currencyMap = {
         PESOS_ARG: "ARS",
@@ -39,7 +63,7 @@ const PedidoCard = ({ order }) => {
         REAL: "BRL"
     };
 
-    const cantidadProductos = order.items.length || 0;
+    const cantidadProductos = order.items?.length || 0;
 
     const formatCurrency = (amount, moneda) => {
         const validCurrency = currencyMap[moneda] || "ARS";
@@ -59,7 +83,12 @@ const PedidoCard = ({ order }) => {
     };
 
     return (
-        <div className="order-card" role="listitem" aria-labelledby={`order-${order.id}-title`}>
+        <div
+            className="order-card"
+            role="listitem"
+            aria-labelledby={`order-${order.idRelativo}-title`}
+            style={{ animationDelay: `${index * 0.05}s` }}
+        >
             <div className="order-content">
                 <div className="order-left">
                     <h2 id={`order-${order.idRelativo}-title`}>Pedido #{order.idRelativo}</h2>
@@ -69,33 +98,33 @@ const PedidoCard = ({ order }) => {
                         <span>{cantidadProductos} productos</span>
                         <span className="dot" aria-hidden="true">•</span>
                         <span>
-                    {order.direccionEntrega.calle}, {order.direccionEntrega.ciudad}
-                </span>
+                            {order.direccionEntrega.calle}, {order.direccionEntrega.ciudad}
+                        </span>
                     </div>
                     <div className="order-total">
-                        Total: {formatCurrency(order.total, order.moneda)}
+                        {formatCurrency(order.total, order.moneda)}
                     </div>
                 </div>
 
                 <div className="order-right">
-            <span
-                className={`status-badge ${getStatusClass(order.estado)}`}
-                role="status"
-                aria-label={`Estado del pedido: ${order.estado}`}
-            >
-                {getStatusIcon(order.estado)} {order.estado?.toUpperCase()}
-            </span>
+                    <span
+                        className={`status-badge ${statusConfig.class}`}
+                        role="status"
+                        aria-label={`Estado del pedido: ${statusConfig.label}`}
+                    >
+                        <StatusIcon size={16} />
+                        {statusConfig.label}
+                    </span>
                     <button
                         className="arrow-btn"
                         onClick={() => navigate(`/pedidos/${order.id}`)}
-                        aria-label={`Ver detalles del pedido ${order.id}`}
+                        aria-label={`Ver detalles del pedido ${order.idRelativo}`}
                     >
-                        <ChevronRight size={22} aria-hidden="true" />
+                        <ChevronRight size={20} aria-hidden="true" />
                     </button>
                 </div>
             </div>
         </div>
-
     );
 };
 

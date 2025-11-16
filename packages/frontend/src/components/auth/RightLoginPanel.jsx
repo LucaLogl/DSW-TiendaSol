@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { AiOutlineMail, AiFillLock } from "react-icons/ai";
-import FormInput from "./FormInput";
+import FormInput from "../commons/FormInput.jsx";
 import { getUsuarioPorDimensiones } from "../../services/CredentialsService.js";
 import { getUser } from "../../services/UsersService.js";
 import "./Auth.css";

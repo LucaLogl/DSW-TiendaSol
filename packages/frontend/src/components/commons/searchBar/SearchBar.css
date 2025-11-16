@@ -1,0 +1,43 @@
+.tiendas-search-container {
+    max-width: 100%;
+    margin: 1.75rem;
+    padding: 0 2rem;
+}
+
+.search-field {
+    margin-bottom: 1.75rem;
+    margin-left: 0.4rem;
+    font-size: 2rem;
+    color: black;
+    font-weight: 700;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.tiendas-search {
+    background-color: var(--primary-white);
+    border-radius: 12px;
+    padding: 20px 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.input-wrapper {
+    flex: 1;
+}
+
+.input-text {
+    width: 100%;
+    font-size: 15px;
+    color: var(--primary-gray);
+    background-color: #f9fafb;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.search-button-wrapper {
+    flex-shrink: 0;
+}

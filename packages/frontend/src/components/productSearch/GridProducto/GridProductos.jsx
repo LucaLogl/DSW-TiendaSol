@@ -4,6 +4,7 @@ import ProductCard from '../../commons/productCard/ProductCard.jsx';
 import { Package, Loader2 } from 'lucide-react';
 import Pagination from '../../commons/pagination/Pagination.jsx';
 import {FaCross} from "react-icons/fa";
+import ProductCardHorizontal from "../productCard/ProductCardHorizontal.jsx";
 
 const GridProductos = ({
                            productos = [],
@@ -44,7 +45,7 @@ const GridProductos = ({
         <>
             <div className="products-grid">
                 {productos.map(producto => (
-                    <ProductCard key={producto.id} producto={producto} />
+                    <ProductCardHorizontal key={producto.id} producto={producto} />
                 ))}
             </div>
 

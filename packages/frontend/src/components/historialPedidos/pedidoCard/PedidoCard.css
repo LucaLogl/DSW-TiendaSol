@@ -1,22 +1,46 @@
 .order-card {
     background: var(--primary-white);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 24px;
-    border: 1px solid #e5e7eb; /* Podrías crear --border-gray si quieres consistencia */
-    transition: all 0.2s ease;
+    border: 2px solid rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out backwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-blue);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
 }
 
 .order-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     border-color: var(--primary-blue);
+    box-shadow: 0 12px 24px rgba(58, 145, 243, 0.20);
+    transform: translateY(-4px);
 }
 
-.order-card.expanded {
-    background: var(--primary-white);
-    border-color: var(--primary-blue);
-    box-shadow: 0 4px 16px rgba(91, 163, 245, 0.15); /* usando color de --primary-blue */
+.order-card:hover::before {
+    transform: scaleY(1);
 }
 
 .order-content {
@@ -32,18 +56,18 @@
 }
 
 .order-left h2 {
-    font-size: 24px;
+    font-size: 1.5rem;
     color: var(--primary-gray);
     margin: 0 0 8px 0;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .order-info {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #6b7280; /* opcional: crear --secondary-gray */
-    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 0.875rem;
     margin-bottom: 12px;
     flex-wrap: wrap;
 }
@@ -54,15 +78,18 @@
 
 .order-info .dot {
     font-weight: bold;
-    color: #d1d5db; /* opcional: --dot-gray */
+    color: rgba(0, 0, 0, 0.25);
     line-height: 1;
 }
 
 .order-total {
-    font-size: 22px;
-    color: var(--primary-gray);
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 700;
     margin: 0;
+    background: var(--primary-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .order-right {
@@ -72,10 +99,11 @@
     flex-shrink: 0;
 }
 
+/* STATUS BADGES */
 .status-badge {
-    padding: 10px 24px;
+    padding: 10px 20px;
     border-radius: 24px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -83,55 +111,84 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out;
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Enviado → verde */
 .status-enviado {
-    background: #22c55e;
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
     color: var(--primary-white);
 }
 
+/* Cancelado → rojo */
 .status-cancelado {
-    background: #ef4444;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     color: var(--primary-white);
 }
 
+/* Pendiente → amarillo */
 .status-pendiente {
-    background: var(--primary-yellow);
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
     color: #78350f;
+}
+
+/* Confirmado → azul */
+.status-confirmado {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    color: var(--primary-white);
+}
+
+/* En preparación → naranja */
+.status-en-preparacion {
+    background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+    color: var(--primary-white);
 }
 
 .status-badge svg {
     flex-shrink: 0;
 }
 
+/* ARROW BUTTON */
 .arrow-btn {
-    background: #e5e7eb; /* opcional: crear --btn-gray */
-    border: none;
     width: 48px;
     height: 48px;
     border-radius: 50%;
+    border: none;
+    background: var(--primary-white);
+    color: var(--primary-gray);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     flex-shrink: 0;
-    color: #6b7280;
     padding: 0;
 }
 
 .arrow-btn:hover {
-    background: #d1d5db;
-    color: #374151;
-    transform: scale(1.05);
+    background-color: var(--primary-blue);
+    color: var(--primary-white);
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 4px 12px rgba(58, 145, 243, 0.3);
 }
 
 .arrow-btn:active {
-    transform: scale(0.98);
+    transform: scale(1.05) rotate(90deg);
 }
 
-/* Responsive Design */
+/* RESPONSIVE */
 @media (max-width: 768px) {
     .order-content {
         flex-direction: column;
@@ -145,11 +202,11 @@
     }
 
     .order-left h2 {
-        font-size: 20px;
+        font-size: 1.25rem;
     }
 
     .order-total {
-        font-size: 20px;
+        font-size: 1.25rem;
     }
 
     .order-card {
@@ -163,21 +220,21 @@
     }
 
     .order-left h2 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .order-info {
-        font-size: 13px;
+        font-size: 0.8125rem;
         gap: 6px;
     }
 
     .order-total {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .status-badge {
         padding: 8px 16px;
-        font-size: 11px;
+        font-size: 0.6875rem;
         gap: 4px;
     }
 
@@ -189,20 +246,4 @@
     .order-right {
         gap: 12px;
     }
-}
-
-/* Animaciones suaves */
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.order-card.expanded .order-details {
-    animation: slideIn 0.3s ease;
 }
