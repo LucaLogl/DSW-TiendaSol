@@ -56,8 +56,8 @@ const PedidoDetalle = () => {
             nuevoEstado: nuevoEstado,
         }
         cambiarEstadoPedido(pedido.id, data)
-            .then(() => {
-                setPedido((prev) => ({ ...prev, estado: nuevoEstado }));
+            .then((nuevoPedido) => {
+                setPedido(nuevoPedido);
                 onCloseModal();
                 setShowAlertChange(true);
             })
@@ -114,50 +114,77 @@ const PedidoDetalle = () => {
                 </div>
             )}
 
-            <div className={`pedido-content ${isVisible ? 'fade-in-visible' : ''}`}>
-                <div className="pedido-left">
-                    <div className="pedido-header">
-                        <div className="pedido-header-badge">
-                            <span className="pedido-numero">Pedido #{pedido.idRelativo}</span>
-                            <span className={`pedido-estado-badge estado-${pedido.estado.toLowerCase()}`}>
-                                {pedido.estado}
-                            </span>
+            {/* HEADER SUPERIOR */}
+            <div className={`page-header ${isVisible ? 'fade-in-visible' : ''}`}>
+                <div className="header-left">
+                    <button
+                        className="back-button"
+                        onClick={() => navigate(-1)}
+                        aria-label="Volver"
+                    >
+                        ←
+                    </button>
+                    <div className="pedido-badge-header">
+                        <span className="pedido-numero-header">Pedido #{pedido.idRelativo}</span>
+                        <div className="pedido-meta">
+                            <span>📅 {pedido.fechaCreacion}</span>
+                            <span>•</span>
+                            <span>📦 {pedido.items.length} productos</span>
                         </div>
-                        <p className="pedido-info">
-                            📅 {pedido.fechaCreacion} • 📦 {pedido.items.length} productos
-                        </p>
-                    </div>
-
-                    <div className="pedido-items">
-                        <h3 className="section-title">Productos</h3>
-                        {pedido.items.map((item, index) => (
-                            <ItemPedido key={index} item={item} moneda={pedido.moneda} index={index} />
-                        ))}
-                    </div>
-
-                    <div className="pedido-resumen">
-                        <div className="resumen-row total">
-                            <span>Total del pedido</span>
-                            <span className="total-amount">${pedido.total}</span>
-                        </div>
-                    </div>
-
-                    <div className="pedido-footer-cards">
-                        <VendedorCardPedido idVendedor={pedido.vendedor} />
-                        <DireccionEntregaCard direccion={pedido.direccionEntrega} ubicacion={pedido.ubicacionEntrega} />
                     </div>
                 </div>
+                <span className={`estado-badge-header estado-${pedido.estado.toLowerCase()}`}>
+                    {pedido.estado}
+                </span>
+            </div>
 
-                <div className="pedido-right">
-                    <div className="historial-card">
-                        <HistorialEstados
-                            pedido={pedido}
-                            handleCancelar={handleCancelar}
-                            handleCambiarEstado={handleModificarEstado}
-                            idUser={user.id}
+            {/* GRID PRINCIPAL */}
+            <div className={`main-grid ${isVisible ? 'fade-in-visible' : ''}`}>
+
+                {/* COLUMNA IZQUIERDA */}
+                <div className="left-column">
+
+                    {/* PRODUCTOS + RESUMEN INTEGRADO */}
+                    <div className="productos-card">
+                        <h3 className="card-title">Productos del Pedido</h3>
+
+                        <div className="productos-list">
+                            {pedido.items.map((item, index) => (
+                                <ItemPedido key={index} item={item} moneda={pedido.moneda} index={index} />
+                            ))}
+                        </div>
+
+                        {/* RESUMEN DENTRO, ABAJO */}
+                        <div className="resumen-integrado">
+                            <div className="resumen-row total">
+                                <span>Total</span>
+                                <span className="total-amount">${pedido.total}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* FILA: VENDEDOR + DIRECCIÓN */}
+                    <div className="fila-vendedor-direccion">
+                        <VendedorCardPedido idVendedor={pedido.vendedor} />
+
+                        <DireccionEntregaCard
+                            direccion={pedido.direccionEntrega}
+                            ubicacion={pedido.ubicacionEntrega}
                         />
                     </div>
+
                 </div>
+
+                {/* COLUMNA DERECHA */}
+                <div className="right-column">
+                    <HistorialEstados
+                        pedido={pedido}
+                        handleCancelar={handleCancelar}
+                        handleCambiarEstado={handleModificarEstado}
+                        idUser={user.id}
+                    />
+                </div>
+
             </div>
 
             {showCancelModal && (

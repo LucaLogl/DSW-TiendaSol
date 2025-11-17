@@ -1,3 +1,7 @@
+/* ============================
+   ANIMACIONES
+============================ */
+
 @keyframes slideInUp {
     from {
         opacity: 0;
@@ -29,6 +33,20 @@
     }
 }
 
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+/* ============================
+   CONTENEDOR DEL ITEM
+============================ */
+
 .item-pedido-link {
     text-decoration: none;
     color: inherit;
@@ -38,22 +56,22 @@
     opacity: 0;
 }
 
-.item-pedido {
-    display: flex;
-    align-items: center;
+.item-pedido-nuevo {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
     gap: 20px;
     padding: 20px;
-    border: 2px solid var(--border-light);
+    border: 2px solid var(--gray-light);
     border-radius: 16px;
     margin-bottom: 16px;
-    background: linear-gradient(135deg, #ffffff 0%, #f6f9ff 100%);
+    background: linear-gradient(135deg, var(--primary-white) 0%, var(--gray-light) 100%);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     overflow: hidden;
 }
 
-/* barra lateral → azul */
-.item-pedido::before {
+/* Barra lateral al hover */
+.item-pedido-nuevo::before {
     content: '';
     position: absolute;
     top: 0;
@@ -63,24 +81,29 @@
     background: var(--primary-blue);
     transform: scaleY(0);
     transition: transform 0.3s ease;
+    transform-origin: top;
 }
 
-/* hover → azul */
-.item-pedido:hover {
+.item-pedido-nuevo:hover {
     border-color: var(--primary-blue);
     transform: translateX(8px);
-    box-shadow: 0 8px 20px rgba(58, 145, 243, 0.25);
+    box-shadow: 0 8px 24px rgba(58, 145, 243, 0.2);
 }
 
-.item-pedido:hover::before {
+.item-pedido-nuevo:hover::before {
     transform: scaleY(1);
 }
 
-.item-imagen {
+
+/* ============================
+   IMAGEN
+============================ */
+
+.item-imagen-nuevo {
     width: 100px;
     height: 100px;
     flex-shrink: 0;
-    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    background: linear-gradient(135deg, var(--gray-light) 0%, var(--gray-medium) 100%);
     border-radius: 12px;
     overflow: hidden;
     display: flex;
@@ -88,9 +111,15 @@
     justify-content: center;
     position: relative;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
 }
 
-.item-imagen img {
+.item-pedido-nuevo:hover .item-imagen-nuevo {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.item-imagen-nuevo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -98,7 +127,7 @@
     transition: opacity 0.3s ease;
 }
 
-.item-imagen img.loaded {
+.item-imagen-nuevo img.loaded {
     opacity: 1;
     animation: fadeInImage 0.4s ease;
 }
@@ -111,9 +140,9 @@
     height: 100%;
     background: linear-gradient(
             90deg,
-            #eef2f6 0%,
-            #e3e9ef 50%,
-            #eef2f6 100%
+            var(--gray-light) 0%,
+            var(--gray-medium) 50%,
+            var(--gray-light) 100%
     );
     background-size: 200% 100%;
     animation: skeletonLoading 1.5s ease-in-out infinite;
@@ -124,120 +153,189 @@
     opacity: 0.3;
 }
 
-/* badge → azul */
-.cantidad-badge {
+
+/* ============================
+   BADGE DE CANTIDAD
+============================ */
+
+.cantidad-badge-nuevo {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: -8px;
+    right: -8px;
     background: var(--primary-blue);
-    color: white;
-    padding: 4px 10px;
-    border-radius: 20px;
+    color: var(--primary-white);
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 13px;
     font-weight: 700;
-    box-shadow: 0 2px 8px rgba(58, 145, 243, 0.4);
+    box-shadow: 0 4px 12px rgba(58, 145, 243, 0.4);
     letter-spacing: 0.5px;
+    border: 2px solid var(--primary-white);
+    transition: all 0.3s ease;
 }
 
-.item-info {
-    flex: 1;
+.item-pedido-nuevo:hover .cantidad-badge-nuevo {
+    animation: badgePulse 0.6s ease;
+    box-shadow: 0 6px 16px rgba(58, 145, 243, 0.5);
+}
+
+
+/* ============================
+   INFO DEL PRODUCTO
+============================ */
+
+.item-info-nuevo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     min-width: 0;
 }
 
-.item-info h4 {
-    font-size: 17px;
+.item-info-nuevo h4 {
+    font-size: 18px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--primary-gray);
     margin: 0 0 8px 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     letter-spacing: -0.3px;
+    transition: color 0.3s ease;
 }
 
-.item-detalles {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 8px;
-}
-
-.precio-unitario {
-    font-size: 14px;
-    color: #64748b;
-    font-weight: 600;
-    padding: 4px 12px;
-    background: #f1f5f9;
-    border-radius: 8px;
-}
-
-.item-precio {
-    text-align: right;
-    padding-left: 16px;
-}
-
-.precio-total {
-    font-size: 24px;
-    font-weight: 800;
-    color: #1e293b;
-    margin-bottom: 4px;
-    letter-spacing: -0.5px;
-}
-
-.precio-label {
-    font-size: 12px;
-    color: #64748b;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* hover effects */
-.item-pedido:hover .item-imagen {
-    transform: scale(1.05) rotate(2deg);
-}
-
-.item-pedido:hover .cantidad-badge {
-    transform: scale(1.1);
-}
-
-/* titulo del producto → azul */
-.item-pedido:hover .item-info h4 {
+.item-pedido-nuevo:hover .item-info-nuevo h4 {
     color: var(--primary-blue);
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-    .item-pedido {
-        flex-direction: column;
-        text-align: center;
+.precio-unitario-nuevo {
+    font-size: 14px;
+    color: var(--gray-medium);
+    font-weight: 600;
+    margin: 0;
+    padding: 6px 14px;
+    background: var(--gray-light);
+    border-radius: 8px;
+    display: inline-block;
+    width: fit-content;
+    transition: all 0.3s ease;
+}
+
+.item-pedido-nuevo:hover .precio-unitario-nuevo {
+    background: rgba(58, 145, 243, 0.12);
+    color: var(--primary-blue);
+}
+
+
+/* ============================
+   PRECIO TOTAL
+============================ */
+
+.item-precio-nuevo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding-left: 16px;
+}
+
+.precio-total-nuevo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-gray);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+    line-height: 1;
+}
+
+.precio-label-nuevo {
+    font-size: 11px;
+    color: var(--gray-medium);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+
+/* ============================
+   RESPONSIVE
+============================ */
+
+@media (max-width: 768px) {
+    .item-pedido-nuevo {
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+    }
+
+    .item-imagen-nuevo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .item-placeholder {
+        font-size: 36px;
+    }
+
+    .cantidad-badge-nuevo {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 12px;
+    }
+
+    .item-precio-nuevo {
+        grid-column: 2;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-left: 0;
+        margin-top: 12px;
+    }
+
+    .precio-total-nuevo {
+        font-size: 20px;
+        margin-bottom: 0;
+    }
+
+    .precio-label-nuevo {
+        order: -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .item-pedido-nuevo {
         padding: 16px;
     }
 
-    .item-imagen {
-        width: 120px;
-        height: 120px;
+    .item-info-nuevo h4 {
+        font-size: 16px;
     }
 
-    .item-info {
-        width: 100%;
+    .precio-unitario-nuevo {
+        font-size: 13px;
+        padding: 5px 12px;
     }
 
-    .item-info h4 {
-        white-space: normal;
-        text-overflow: initial;
+    .item-pedido-nuevo:hover {
+        transform: translateY(-2px) translateX(0);
     }
+}
 
-    .item-detalles {
-        justify-content: center;
-    }
 
-    .item-precio {
-        width: 100%;
-        padding-left: 0;
-    }
+/* ============================
+   ACCESIBILIDAD
+============================ */
 
-    .item-pedido:hover {
-        transform: translateY(-4px);
+@media (prefers-reduced-motion: reduce) {
+    .item-pedido-link,
+    .item-pedido-nuevo,
+    .item-imagen-nuevo,
+    .cantidad-badge-nuevo {
+        animation: none !important;
+        transition: none !important;
     }
 }

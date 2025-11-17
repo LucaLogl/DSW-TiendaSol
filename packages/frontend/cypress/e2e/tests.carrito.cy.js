@@ -20,11 +20,11 @@ describe('Carrito', () => {
 
       cy.contains('h3', 'Ver Tiendas').click();
 
-      cy.url().should('include', '/vendedores/search');
+      cy.url().should('include', '/vendedores/productosSearch');
 
       cy.get('.tienda-card-search').first().contains('a','Ver Tienda').click();
 
-      cy.url().should('include', '/productos/'); cy.url().should('include', '/search');
+      cy.url().should('include', '/productos/'); cy.url().should('include', '/productosSearch');
 
       cy.get('.products-grid > div:nth-child(2)').contains('a','Ver Producto').click();
       cy.url().should('include', '/productos/');

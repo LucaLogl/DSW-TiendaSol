@@ -1,17 +1,15 @@
 import React, { useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import './SuccessAlert.css';
 import { FaCheck, FaTimes } from "react-icons/fa";
 
 const SuccessAlert = ({ message, onClose, duration = 3000, children }) => {
     useEffect(() => {
-        const timer = setTimeout(() => {
-            onClose();
-        }, duration);
-
+        const timer = setTimeout(() => onClose(), duration);
         return () => clearTimeout(timer);
     }, [duration, onClose]);
 
-    return (
+    const content = (
         <div className="alert-overlay">
             <div className="alert-container success">
                 <div className="alert-icon">
@@ -19,16 +17,14 @@ const SuccessAlert = ({ message, onClose, duration = 3000, children }) => {
                 </div>
                 <div className="alert-message">{message}</div>
                 {children && <div className="alert-body">{children}</div>}
-                <button
-                    className="alert-close-btn"
-                    onClick={onClose}
-                    aria-label="Cerrar"
-                >
+                <button className="alert-close-btn" onClick={onClose}>
                     <FaTimes size={12} color="#ffffff" />
                 </button>
             </div>
         </div>
     );
+
+    return ReactDOM.createPortal(content, document.body);
 };
 
 export default SuccessAlert;

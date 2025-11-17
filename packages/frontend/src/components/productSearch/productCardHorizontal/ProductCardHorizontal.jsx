@@ -83,12 +83,16 @@ const ProductCardHorizontal = ({ producto }) => {
 
                     <div className="product-actions-horizontal">
                         <span className="vendedor-name">Vendedor: {nombreVendedor}</span>
-                        <Link
-                            to={`/productos/${producto.id}`}
-                            className={`go-to-product-btn ${stock === 0 ? 'disabled' : ''}`}
-                        >
-                            {stock > 0 ? 'Ver Producto' : 'Sin stock'}
-                        </Link>
+                        {stock > 0 ? (
+                            <Link to={`/productos/${producto.id}`} className="go-to-product-btn">
+                                Ver Producto
+                            </Link>
+                        ) : (
+                            <button className="go-to-product-btn disabled" disabled>
+                                Sin stock
+                            </button>
+                        )}
+
                     </div>
                 </div>
             </div>

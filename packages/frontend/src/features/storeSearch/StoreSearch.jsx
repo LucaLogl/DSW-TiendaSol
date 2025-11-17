@@ -2,9 +2,9 @@ import SearchBar from "../../components/commons/searchBar/SearchBar.jsx";
 import TiendaCard from "../../components/storeSearch/tiendaCard/TiendaCard.jsx";
 import { useEffect, useState } from "react";
 import Pagination from "../../components/commons/pagination/Pagination.jsx";
-import "./Search.css";
+import "./StoreSearch.css";
 import {getAllVendedores} from "../../services/UsersService.js";
-import Loader from "../../components/commons/Loader/Loader.jsx";
+import Loader from "../../components/commons/loader/Loader.jsx";
 import TiendasGridHomePage from "../../components/homepage/tiendasGridHomePage/TiendasGridHomePage.jsx";
 import {useNavigate} from "react-router-dom";
 
@@ -78,7 +78,7 @@ const StoreSearch = () => {
             </div>
 
 
-            {totalPages > 1 && (
+            {totalPages > 0 && (
                 <div className="paginacion">
                     <Pagination
                         currentPage={currentPage}

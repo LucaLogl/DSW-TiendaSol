@@ -1,0 +1,301 @@
+/* === CONTENEDOR PRINCIPAL === */
+.store-search-page {
+    max-width: 1400px;
+    margin: 1.5rem auto;
+    padding: 40px 20px;
+    background-color: rgba(256, 256, 256, 0.7);
+    min-height: 100vh;
+}
+
+/* === BARRA DE BÚSQUEDA === */
+.store-search {
+    margin: 0 auto;
+}
+
+.tiendas-search {
+    background-color: var(--primary-white);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.search-field {
+    margin-bottom: 12px;
+}
+
+.field-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary-gray);
+    display: block;
+}
+
+.input-wrapper {
+    position: relative;
+    margin: auto;
+}
+
+.input-wrapper .MuiTextField-root {
+    width: 100%;
+}
+
+.input-wrapper .MuiInput-root {
+    font-size: 15px;
+    color: var(--primary-gray);
+    background-color: #f9fafb;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper .MuiInput-root::before,
+.input-wrapper .MuiInput-root:hover:not(.Mui-disabled)::before,
+.input-wrapper .MuiInput-root::after {
+    border-bottom: none !important;
+}
+
+.input-wrapper .MuiInput-root.Mui-focused {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(91, 163, 245, 0.1);
+}
+
+.input-wrapper .MuiInput-input {
+    padding: 0;
+}
+
+.input-wrapper .MuiInput-input::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+.search-button {
+    width: 100%;
+    padding: 12px 24px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    border-radius: 8px !important;
+    border: 2px solid var(--primary-blue) !important;
+    color: var(--primary-blue) !important;
+    background-color: transparent !important;
+    transition: all 0.3s ease !important;
+}
+
+.search-button:hover {
+    background-color: var(--primary-blue) !important;
+    color: var(--primary-white) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(91, 163, 245, 0.3) !important;
+}
+
+.button-icon {
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+/* === GRID DE TARJETAS === */
+.tiendas-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+    gap: 0.2rem;
+    padding: 0 3rem;
+    justify-content: center;
+}
+
+.tiendas-cards:has(.loader-container) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+}
+
+/* === TARJETA DE TIENDA === */
+.tienda-card {
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
+    background-color: var(--primary-white);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.tienda-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Sol decorativo */
+.tienda-card::after {
+    content: '☀️';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 32px;
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.tienda-struct {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Imagen */
+.tienda-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFE082 100%);
+    display: block;
+}
+
+/* Contenido */
+.tienda-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tienda-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-gray);
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+}
+
+/* Estadísticas */
+.tienda-statistics {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 16px 0;
+    margin: 12px 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    gap: 12px;
+}
+
+.tienda-statistics span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    font-size: 11px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.tienda-products,
+.tienda-ventas,
+.tienda-anioInicio {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-gray);
+    display: block;
+    margin-bottom: 4px;
+    line-height: 1;
+}
+
+/* Ubicación */
+.tienda-details {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+/* Botón */
+.ver-tienda {
+    margin-top: auto;
+    margin: auto;
+}
+
+.ver-tienda .link-no-style {
+    display: block;
+    width: 100%;
+    background-color: #FF6B35;
+    color: var(--primary-white);
+    text-align: center;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
+}
+
+.ver-tienda .link-no-style:hover {
+    background-color: #e65100;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35);
+}
+
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .store-search-page {
+        padding: 24px 16px;
+    }
+
+    .store-search {
+        margin-bottom: 32px;
+    }
+
+    .tiendas-search {
+        padding: 20px;
+    }
+
+    .search-button {
+        padding: 14px 24px !important;
+    }
+
+    .tiendas-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0;
+    }
+
+    .tienda-card {
+        max-width: 100%;
+    }
+
+    .tienda-image {
+        height: 180px;
+    }
+
+    .paginacion {
+        margin-top: 32px;
+    }
+
+    .paginacion .MuiPaginationItem-root {
+        min-width: 36px;
+        height: 36px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .tiendas-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1025px) {
+    .tiendas-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

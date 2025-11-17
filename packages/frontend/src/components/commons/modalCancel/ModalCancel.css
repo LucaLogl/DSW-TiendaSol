@@ -1,66 +1,265 @@
-.modal-overlay {
+/* Overlay */
+.cancelmodal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
+    animation: cancelmodal-fadeIn 0.2s ease-out;
 }
 
-.modal-content {
-    background-color: #f8b4b4;
-    border-radius: 12px;
-    padding: 30px;
+@keyframes cancelmodal-fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes cancelmodal-floatGlow {
+    0%, 100% {
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 25px 70px rgba(58, 145, 243, 0.15);
+    }
+}
+
+.cancelmodal-content {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 16px;
+    padding: 32px;
     width: 90%;
     max-width: 500px;
     position: relative;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: cancelmodal-slideUp 0.3s ease-out,
+    cancelmodal-floatGlow 3s ease-in-out infinite;
 }
 
-.modal-close {
+@keyframes cancelmodal-slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Close button */
+.cancelmodal-close {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    background-color: white;
-    border: none;
-    width: 32px;
-    height: 32px;
+    top: 16px;
+    right: 16px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e0e0e0;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     font-size: 18px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #666;
+    color: var(--primary-gray);
+    transition: all 0.2s ease;
 }
 
-.modal-close:hover {
+.cancelmodal-close:hover {
     background-color: #f5f5f5;
-}
-.modal-title {
-    margin: 0 0 12px 0;
+    border-color: var(--red-cancel);
+    color: var(--red-cancel);
+    transform: rotate(90deg);
 }
 
-.modal-body {
-    margin-bottom: 12px;
+/* Title */
+.cancelmodal-title {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary-gray);
+    padding-right: 40px;
+    animation: cancelmodal-slideInLeft 0.4s ease-out 0.1s backwards;
 }
-.modal-actions {
+
+@keyframes cancelmodal-slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Body */
+.cancelmodal-body {
+    margin-bottom: 24px;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.6;
+    animation: cancelmodal-fadeInUp 0.4s ease-out 0.2s backwards;
+}
+
+@keyframes cancelmodal-fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Actions */
+.cancelmodal-actions {
     display: flex;
-    gap: 8px;
+    gap: 12px;
     justify-content: flex-end;
+    padding-top: 8px;
+    animation: cancelmodal-fadeInUp 0.4s ease-out 0.3s backwards;
 }
-.btn-cancel, .btn-confirm {
+
+/* Buttons */
+.cancelmodal-btn-cancel,
+.cancelmodal-btn-confirm {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border-radius: 6px;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
     border: none;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
 }
-.btn-cancel { background: var(--red-cancel); }
-.btn-confirm { background: #10b981; color: #fff; }
+
+.cancelmodal-btn-cancel::before,
+.cancelmodal-btn-confirm::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.cancelmodal-btn-cancel:hover::before,
+.cancelmodal-btn-confirm:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.cancelmodal-btn-cancel svg,
+.cancelmodal-btn-confirm svg {
+    transition: transform 0.3s ease;
+}
+
+/* Cancel button */
+.cancelmodal-btn-cancel {
+    background: var(--red-cancel);
+    color: var(--primary-white);
+}
+
+.cancelmodal-btn-cancel:hover {
+    background: #e74c3c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.cancelmodal-btn-cancel:active {
+    transform: translateY(0);
+}
+
+/* Confirm button */
+.cancelmodal-btn-confirm {
+    background: var(--primary-blue);
+    color: var(--primary-white);
+}
+
+.cancelmodal-btn-confirm:hover {
+    background: var(--primary-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(58, 145, 243, 0.3);
+}
+
+.cancelmodal-btn-confirm:active {
+    transform: translateY(0);
+}
+
+.cancelmodal-btn-confirm:hover svg {
+    transform: scale(1.2);
+    animation: cancelmodal-checkPulse 0.6s ease;
+}
+
+.cancelmodal-body input,
+.cancelmodal-body textarea,
+.cancelmodal-body select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+.cancelmodal-body input:focus,
+.cancelmodal-body textarea:focus,
+.cancelmodal-body select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(58, 145, 243, 0.15);
+}
+
+@keyframes cancelmodal-checkPulse {
+    0%, 100% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1.4);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cancelmodal-content {
+        width: 95%;
+        padding: 24px;
+    }
+
+    .cancelmodal-title {
+        font-size: 20px;
+    }
+
+    .cancelmodal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancelmodal-btn-cancel,
+    .cancelmodal-btn-confirm {
+        width: 100%;
+        justify-content: center;
+    }
+}

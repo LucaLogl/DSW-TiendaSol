@@ -1,4 +1,4 @@
-.modal-backdrop {
+.modalcancel-backdrop {
     position: fixed;
     top: 0;
     left: 0;
@@ -10,10 +10,10 @@
     justify-content: center;
     align-items: center;
     z-index: 1000;
-    animation: fadeIn 0.3s ease-out;
+    animation: modalcancel-fadeIn 0.3s ease-out;
 }
 
-.modal {
+.modalcancel-container {
     background: var(--primary-white);
     padding: 2rem;
     border-radius: 24px;
@@ -22,35 +22,35 @@
     text-align: center;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(250, 184, 3, 0.3);
-    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: modalcancel-slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.modal-header {
+.modalcancel-header {
     margin-bottom: 2rem;
 }
 
-.modal h3 {
+.modalcancel-container h3 {
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--primary-gray);
     margin-bottom: 0.75rem;
 }
 
-.modal p {
+.modalcancel-container p {
     font-size: 0.875rem;
     color: var(--primary-gray);
     line-height: 1.5;
     margin: 0;
 }
 
-.modal-actions {
+.modalcancel-actions {
     display: flex;
     gap: 0.75rem;
     margin-top: 2rem;
 }
 
-.btn-cancel,
-.btn-confirm {
+.modalcancel-btn-cancel,
+.modalcancel-btn-confirm {
     flex: 1;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -61,46 +61,49 @@
     transition: all 0.2s ease;
 }
 
-.btn-cancel {
+/* BOTÓN CANCELAR */
+.modalcancel-btn-cancel {
     background-color: var(--red-cancel);
     color: var(--primary-white);
     border: 2px solid rgba(255, 107, 107, 0.5);
     box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
 }
 
-.btn-cancel:hover {
+.modalcancel-btn-cancel:hover {
     background-color: rgba(255, 107, 107, 0.8);
     border-color: rgba(255, 107, 107, 0.7);
     transform: scale(1.05);
 }
 
-.btn-cancel:active {
+.modalcancel-btn-cancel:active {
     transform: scale(0.95);
 }
 
-.btn-confirm {
+/* BOTÓN CONFIRMAR */
+.modalcancel-btn-confirm {
     background: var(--primary-blue);
     color: var(--primary-white);
     box-shadow: 0 8px 20px rgba(58, 145, 243, 0.4);
 }
 
-.btn-confirm:hover {
+.modalcancel-btn-confirm:hover {
     background: var(--primary-yellow);
     color: var(--primary-gray);
     box-shadow: 0 12px 28px rgba(250, 184, 3, 0.5);
     transform: scale(1.05);
 }
 
-.btn-confirm:active {
+.modalcancel-btn-confirm:active {
     transform: scale(0.95);
 }
 
-@keyframes fadeIn {
+/* ANIMACIONES */
+@keyframes modalcancel-fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-@keyframes slideUp {
+@keyframes modalcancel-slideUp {
     from {
         opacity: 0;
         transform: translateY(20px) scale(0.95);

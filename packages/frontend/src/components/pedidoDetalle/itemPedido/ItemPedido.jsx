@@ -26,8 +26,8 @@ const ItemPedido = ({ item, moneda, index }) => {
             className="item-pedido-link"
             style={{ '--item-index': index }}
         >
-            <div className="item-pedido">
-                <div className="item-imagen">
+            <div className="item-pedido-nuevo">
+                <div className="item-imagen-nuevo">
                     {imagen ? (
                         <>
                             <img
@@ -41,19 +41,17 @@ const ItemPedido = ({ item, moneda, index }) => {
                     ) : (
                         <div className="item-placeholder">📦</div>
                     )}
-                    <div className="cantidad-badge">{cantidad}x</div>
+                    <div className="cantidad-badge-nuevo">{cantidad}x</div>
                 </div>
-                <div className="item-info">
+
+                <div className="item-info-nuevo">
                     <h4>{nombreProducto}</h4>
-                    <div className="item-detalles">
-                        <span className="precio-unitario">
-                            ${precioUnitario.toFixed(2)} c/u
-                        </span>
-                    </div>
+                    <p className="precio-unitario-nuevo">${precioUnitario.toFixed(2)} c/u</p>
                 </div>
-                <div className="item-precio">
-                    <div className="precio-total">${total.toFixed(2)}</div>
-                    <div className="precio-label">Total</div>
+
+                <div className="item-precio-nuevo">
+                    <div className="precio-total-nuevo">${total.toFixed(2)}</div>
+                    <div className="precio-label-nuevo">TOTAL</div>
                 </div>
             </div>
         </Link>

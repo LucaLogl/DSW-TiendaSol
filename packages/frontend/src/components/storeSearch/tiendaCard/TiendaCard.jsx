@@ -10,7 +10,6 @@ const TiendaCard = ({ vendedor, isLoading, onVisitar }) => {
             .slice(0, 2)
             .toUpperCase();
 
-    console.log(vendedor);
     const ubicacion = vendedor.direccion?.ubicacion
         ? `${vendedor.direccion.ubicacion.ciudad}, ${vendedor.direccion.ubicacion.provincia}`
         : "Ubicación no disponible";

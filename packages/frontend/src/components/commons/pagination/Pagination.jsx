@@ -1,4 +1,3 @@
-// src/components/pagination/Pagination.jsx
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import './Pagination.css';
 

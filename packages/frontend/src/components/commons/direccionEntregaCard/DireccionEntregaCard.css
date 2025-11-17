@@ -1,71 +1,149 @@
-.direccion-card {
-    background-color: #f5f5f5;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 20px;
+/* --- Animaciones compartidas --- */
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
 
-.direccion-header {
+@keyframes shimmerBorder {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* CARD PRINCIPAL (gris, similar a vendedor) */
+.direccion-card {
+    background: #fafafa;
+    border: 2px solid #d3d3d3;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(80, 80, 80, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Barra superior animada */
+.direccion-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+
+    background: linear-gradient(
+            90deg,
+            #bfbfbf 0%,
+            #e5e5e5 50%,
+            #bfbfbf 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmerBorder 3s linear infinite;
+}
+
+.direccion-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(60, 60, 60, 0.24);
+    border-color: #b5b5b5;
+}
+
+/* BADGE */
+.direccion-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(135deg, #bfbfbf, #dcdcdc);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 6px;
+    animation: floatBadge 3s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(120, 120, 120, 0.3);
 }
 
-.direccion-icon {
-    font-size: 24px;
-    margin-right: 6px;
-    flex-shrink: 0;
+/* HEADER */
+.direccion-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #4c4c4c;
+    margin-bottom: 16px;
 }
+
+/* CONTENIDO */
+.direccion-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ICONO */
+.direccion-icon {
+    font-size: 28px;
+    color: #777;
+    flex-shrink: 0;
+    animation: pulseIcon 2s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.13); opacity: 0.8; }
+}
+
 .direccion-info {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    flex-grow: 1;
-}
-
-.direccion-header h2 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #333;
-    margin: 0;
-}
-
-.direccion-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    gap: 3px;
+    flex: 1;
 }
 
 .direccion-text {
     font-size: 14px;
-    color: #666;
-    margin: 5px 0;
-    padding-left: 5px;
+    color: #555;
+    font-weight: 600;
 }
 
+/* ACTIONS */
 .actions-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin-left: 10px;
-
+    margin-left: auto;
 }
 
 .ubicacion-cambiar {
-    background: #F97316;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
+    background: #e3e3e3;
+    color: #555;
+    border: 2px solid #bfbfbf;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s;
+
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ubicacion-cambiar:hover {
-    background: #EA580C;
-    transform: rotate(90deg);
+    background: #dadada;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(90, 90, 90, 0.18);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .direccion-card {
+        padding: 22px;
+    }
+
+    .direccion-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .actions-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+    }
 }

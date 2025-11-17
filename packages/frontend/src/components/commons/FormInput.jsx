@@ -29,7 +29,7 @@ const FormInput = ({
                 aria-describedby={error ? `${name}-error` : undefined}
                 className={error ? "input-field-password input-error-password" : "input-field-password"}
             />
-            {Icon && <Icon className="input-icon" color={iconColor || "#000"} />}
+            {Icon && <Icon className="input-icon-login" color={iconColor || "#000"} />}
         </div>
         {error && (
             <p id={`${name}-error`} className="error-message-password">

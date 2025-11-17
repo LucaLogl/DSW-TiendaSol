@@ -25,55 +25,58 @@ const VendedorCardPedido = ({ idVendedor }) => {
     if (!vendedor) {
         return (
             <div className="vendedor-card-skeleton">
-                <Skeleton variant="rectangular" height={200} animation="wave" style={{ borderRadius: '16px' }} />
+                <Skeleton variant="rectangular" height={100} animation="wave" style={{ borderRadius: '20px' }} />
             </div>
         );
     }
 
     return (
-        <div className="vendedor-card">
-            <div className="vendedor-badge">
+        <div className="vendedor-card-nuevo">
+            <div className="vendedor-badge-nuevo">
                 <FaStore /> Vendedor
             </div>
 
-            <div className="vendedor-header">
-                <div className="vendedor-logo">
+            <div className="vendedor-header-nuevo">
+                <div className="vendedor-avatar-nuevo">
                     {vendedor?.imagenPerfil ? (
                         <img src={vendedor.imagenPerfil} alt={vendedor.nombre} />
                     ) : (
-                        <div className="logo-placeholder">
+                        <div className="avatar-placeholder">
                             {vendedor.nombre.charAt(0).toUpperCase()}
                         </div>
                     )}
-                    <div className="vendedor-status"></div>
+                    <div className="vendedor-status-nuevo"></div>
                 </div>
-                <div className=".vendedor-info-ped">
+                <div className="vendedor-info-nuevo">
                     <h4>{vendedor.nombre}</h4>
-                    <div className="vendedor-info-email">
+                    <div className="vendedor-email">
                         <FaRegEnvelope />
                         <span>{vendedor.email}</span>
                     </div>
                 </div>
             </div>
 
-            <div className="vendedor-actions">
+            <div className="vendedor-actions-nuevo">
                 <button
-                    className="btn-tienda"
+                    className="btn-tienda-nuevo"
                     type="button"
                     onClick={() => navigate(`/productos/${vendedor.id}/search`)}
                     aria-label={`Ver tienda de ${vendedor.nombre}`}
                 >
                     <HiHome className="icon" />
-                    <span className="btn-text">Ver Tienda</span>
+                    <span>Ver Tienda</span>
                 </button>
 
                 <button
-                    className="btn-contactar"
+                    className="btn-contactar-nuevo"
                     type="button"
                     aria-label={`Contactar ${vendedor.nombre}`}
+                    onClick={() => {
+                        window.location.href = `mailto:${vendedor.email}?subject=Consulta%20sobre%20mi%20pedido&body=Hola%20${vendedor.nombre},`;
+                    }}
                 >
-                    <FaPhoneAlt className="icon" />
-                    <span className="btn-text">Contactar</span>
+                    <FaRegEnvelope className="icon" />
+                    <span>Contactar</span>
                 </button>
             </div>
         </div>

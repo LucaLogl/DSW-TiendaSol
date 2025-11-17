@@ -2,16 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
     /* Variables globales */
     --primary-blue: #3a91f3;
     --primary-blue-dark: #2b7ed1;
+    --primary-blue-light: #6bb2ff;
+
     --primary-white: #FFFFFF;
+
     --primary-yellow: rgba(250, 184, 3, 0.4);
-    --secondary-yellow: #FFD872;
+    --secondary-yellow: rgba(255, 222, 114, 0.87);
+
     --primary-gray: #333333;
+    --gray-light: #f1f5f9;
+    --gray-medium: #64748b;
+
     --red-cancel: #FF6B6B;
+
+    --green-success: #10b981;
+
+    /* Variables utilizadas para animación */
+    --delay: 0s;
+    --item-index: 0;
 
     /* Propiedades base */
     font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -20,7 +32,13 @@
 
     color-scheme: light dark;
     color: rgba(255, 255, 255, 0.87);
-    background: linear-gradient(135deg, var(--primary-white) 0%, #c3cfe2 100%);
+
+    /* Gradiente actual */
+    background: linear-gradient(
+            135deg,
+            var(--primary-white) 0%,
+            #c3cfe2 100%
+    );
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -28,36 +46,40 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Estos estilos no son variables: los usás donde los necesites */
+/*
+animation-delay: var(--delay, 0s);
+animation-delay: calc(var(--item-index, 0) * 0.1s);
+*/
 
 a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+    font-weight: 500;
+    color: #646cff;
+    text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+    color: #535bf2;
 }
 
-
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+    font-size: 3.2em;
+    line-height: 1.1;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 1em;
+    font-weight: 500;
+    font-family: inherit;
+    background-color: #1a1a1a;
+    cursor: pointer;
+    transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+    border-color: #646cff;
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+    outline: 4px auto -webkit-focus-ring-color;
 }

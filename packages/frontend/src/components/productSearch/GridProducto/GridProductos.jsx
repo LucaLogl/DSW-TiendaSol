@@ -4,7 +4,7 @@ import ProductCard from '../../commons/productCard/ProductCard.jsx';
 import { Package, Loader2 } from 'lucide-react';
 import Pagination from '../../commons/pagination/Pagination.jsx';
 import {FaCross} from "react-icons/fa";
-import ProductCardHorizontal from "../productCard/ProductCardHorizontal.jsx";
+import ProductCardHorizontal from "../productCardHorizontal/ProductCardHorizontal.jsx";
 
 const GridProductos = ({
                            productos = [],
@@ -49,13 +49,12 @@ const GridProductos = ({
                 ))}
             </div>
 
-            {totalPages > 1 && (
+
                 <Pagination
                     currentPage={currentPage}
                     totalPages={totalPages}
                     onPageChange={onPageChange}
                 />
-            )}
         </>
     );
 };

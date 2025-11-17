@@ -78,28 +78,29 @@ export class ProductosService {
         pageNumber = pageNumber ?? this.defaultPage;
         sizeNumber = sizeNumber ?? this.defaultSize;
 
-        return this.productosRepository
-            .obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
-            .then(productos => {
-                // Array de promesas para convertir cada producto a DTO
-                const dtoPromises = productos.map(producto => this.toDTO(producto));
+        return this.contarProductosActivosPor(filtros.vendedor)
+            .then(totalProductos => {
+                return this.productosRepository
+                    .obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
+                    .then(productos => {
+                        const dtoPromises = productos.map(producto => this.toDTO(producto));
 
-                // Esperamos a que todas las promesas se resuelvan
-                return Promise.all(dtoPromises)
-                    .then(productosDTO => {
-                        const totalProductos = productosDTO.length;
-                        return {
-                            productos: productosDTO,
-                            metadata: {
-                                page: pageNumber === 0 ? 1 : pageNumber,
-                                size: sizeNumber,
-                                totalResults: totalProductos,
-                                totalPages: Math.ceil(totalProductos / sizeNumber)
-                            }
-                        };
+                        return Promise.all(dtoPromises)
+                            .then(productosDTO => {
+                                return {
+                                    productos: productosDTO,
+                                    metadata: {
+                                        page: pageNumber === 0 ? 1 : pageNumber,
+                                        size: sizeNumber,
+                                        totalResults: totalProductos,
+                                        totalPages: Math.ceil(totalProductos / sizeNumber)
+                                    }
+                                };
+                            });
                     });
             });
     }
+
 
     contarProductosVendidosPor(idUsuario) {
         return this.productosRepository.contarProductosVendidos(idUsuario)

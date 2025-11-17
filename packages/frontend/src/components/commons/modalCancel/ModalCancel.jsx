@@ -3,29 +3,32 @@ import { FaTimes, FaCheck } from 'react-icons/fa';
 import './ModalCancel.css';
 
 const ModalCancel = ({
-                   isOpen,
-                   onClose,
-                   title,
-                   children,
-                   onConfirm,
-                   confirmLabel = 'Confirmar',
-                   cancelLabel = 'Cerrar',
-                   showConfirm = true,
-                   showCancel = true,
-               }) => {
+                         isOpen,
+                         onClose,
+                         title,
+                         children,
+                         onConfirm,
+                         confirmLabel = 'Confirmar',
+                         cancelLabel = 'Cerrar',
+                         showConfirm = true,
+                         showCancel = true,
+                     }) => {
     if (!isOpen) return null;
 
     return (
         <div
-            className="modal-overlay"
+            className="cancelmodal-overlay"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
             aria-label={title || 'Modal'}
         >
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div
+                className="cancelmodal-content"
+                onClick={(e) => e.stopPropagation()}
+            >
                 <button
-                    className="modal-close"
+                    className="cancelmodal-close"
                     onClick={onClose}
                     type="button"
                     aria-label={cancelLabel}
@@ -33,19 +36,28 @@ const ModalCancel = ({
                     <FaTimes />
                 </button>
 
-                {title && <h3 className="modal-title">{title}</h3>}
+                {title && <h3 className="cancelmodal-title">{title}</h3>}
 
-                <div className="modal-body">{children}</div>
+                <div className="cancelmodal-body">{children}</div>
 
-                <div className="modal-actions">
+                <div className="cancelmodal-actions">
                     {showCancel && (
-                        <button className="btn-cancel" onClick={onClose} type="button">
+                        <button
+                            className="cancelmodal-btn-cancel"
+                            onClick={onClose}
+                            type="button"
+                        >
                             <FaTimes style={{ marginRight: 8 }} />
                             {cancelLabel}
                         </button>
                     )}
+
                     {showConfirm && (
-                        <button className="btn-confirm" onClick={onConfirm} type="button">
+                        <button
+                            className="cancelmodal-btn-confirm"
+                            onClick={onConfirm}
+                            type="button"
+                        >
                             <FaCheck style={{ marginRight: 8 }} />
                             {confirmLabel}
                         </button>
