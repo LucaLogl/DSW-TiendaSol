@@ -74,9 +74,9 @@ const FiltrosProducto = ({ filters, onApplyFilters }) => {
                     onChange={(e) => handleSelectChange('moneda', e.target.value)}
                 >
                     <option value="">Todas</option>
-                    <option value="ARS">ARS</option>
-                    <option value="USD">USD</option>
-                    <option value="REA">REA</option>
+                    <option value="PESOS_ARG">ARS</option>
+                    <option value="DOLAR_USA">USD</option>
+                    <option value="REAL">REA</option>
                 </select>
             </div>
 

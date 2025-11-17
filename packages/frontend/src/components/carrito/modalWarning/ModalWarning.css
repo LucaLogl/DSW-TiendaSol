@@ -1,20 +1,206 @@
+/* Overlay del modal con backdrop blur */
+.MuiModal-root .MuiBackdrop-root {
+    backdrop-filter: blur(4px);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
 .box-warning-cart {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 25%;
-    padding: 1.2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow:
+            0 20px 25px -5px rgba(0, 0, 0, 0.1),
+            0 10px 10px -5px rgba(0, 0, 0, 0.04);
     color: #1a1a1a;
     text-align: center;
-    background-color: #f3de78;
+    background: linear-gradient(135deg, #ffffff 0%, #fffef8 100%);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Icono de advertencia */
+.box-warning-cart::before {
+    content: "⚠";
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    animation: warningPulse 2s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 4px 16px rgba(251, 191, 36, 0.5);
+    }
+}
+
+.box-warning-cart h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #92400e;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.3;
+}
+
+.box-warning-cart p {
+    font-size: 1rem;
+    color: #78350f;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Destacar información importante */
+.warning-highlight {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background-color: #fef3c7;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    color: #92400e;
+    border-left: 4px solid #fbbf24;
+    text-align: left;
+    font-weight: 500;
+}
+
+.warning-highlight strong {
+    color: #78350f;
+    display: block;
+    margin-bottom: 0.25rem;
 }
 
 .warning-cart-buttons {
     display: flex;
     justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.warning-cart-buttons button {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    text-transform: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 160px;
+}
+
+/* Botón primario (acción principal) */
+.warning-cart-buttons .MuiButton-contained {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border: none;
+}
+
+.warning-cart-buttons .MuiButton-contained:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.warning-cart-buttons .MuiButton-contained:active {
+    transform: translateY(0);
+}
+
+/* Botón secundario (cancelar) */
+.warning-cart-buttons .MuiButton-outlined {
+    background-color: white;
+    color: #78350f;
+    border: 2px solid #fbbf24;
+}
+
+.warning-cart-buttons .MuiButton-outlined:hover {
+    background-color: #fffbeb;
+    border-color: #f59e0b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(251, 191, 36, 0.2);
+}
+
+.warning-cart-buttons .MuiButton-outlined:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .box-warning-cart {
+        width: 92%;
+        padding: 1.5rem;
+    }
+
+    .box-warning-cart::before {
+        width: 50px;
+        height: 50px;
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .box-warning-cart h2 {
+        font-size: 1.25rem;
+    }
+
+    .box-warning-cart p {
+        font-size: 0.9375rem;
+    }
+
+    .warning-cart-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .warning-cart-buttons button {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .box-warning-cart {
+        padding: 1.25rem;
+    }
+
+    .box-warning-cart h2 {
+        font-size: 1.125rem;
+    }
+
+    .box-warning-cart p {
+        font-size: 0.875rem;
+    }
+
+    .warning-cart-buttons button {
+        padding: 0.625rem 1.5rem;
+        font-size: 0.9375rem;
+    }
 }

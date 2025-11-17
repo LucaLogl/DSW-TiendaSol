@@ -1,5 +1,7 @@
 .home-container {
-    min-height: 70vh;
+    min-height: 100vh; /* Cambiado de 70vh a 100vh */
+    display: flex;
+    flex-direction: column;
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;

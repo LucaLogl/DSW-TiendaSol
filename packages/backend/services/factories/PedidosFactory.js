@@ -11,8 +11,8 @@ export class PedidosFactory {
 
     constructor() {
         this.productosService = productosService;
-        this.ubicacionService = UbicacionService.instance();
-        this.estadoPedidosService = EstadoPedidosService.instance();
+        //this.ubicacionService = UbicacionService.instance();
+        //this.estadoPedidosService = EstadoPedidosService.instance();
     }
 
     static instance(){

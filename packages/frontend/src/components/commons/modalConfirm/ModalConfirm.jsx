@@ -12,13 +12,13 @@ const ModalConfirm = ({ open, handleClose, context, navigateTo, extraInfo }) => 
     // Diccionario de mensajes según el contexto
     const mensajes = {
         pedido: {
-            titulo: "Pedido realizado con éxito",
-            descripcion: "Tu pedido ha sido registrado correctamente.",
+            titulo: "¡Pedido realizado con éxito!",
+            descripcion: "Tu pedido ha sido registrado correctamente y está siendo procesado.",
             boton: "Ir al pedido",
         },
         producto: {
-            titulo: "Producto creado con éxito",
-            descripcion: "El producto ha sido guardado correctamente.",
+            titulo: "¡Producto creado con éxito!",
+            descripcion: "El producto ha sido guardado correctamente y ya está visible en tu tienda.",
             boton: "Ver producto",
         },
     };
@@ -39,24 +39,40 @@ const ModalConfirm = ({ open, handleClose, context, navigateTo, extraInfo }) => 
             aria-describedby="modal-confirmacion-descripcion"
         >
             <Box className="box-confirmar-pedido">
-                <Typography id="modal-confirmacion-titulo" variant="h6" component="h2">
+                <Typography
+                    id="modal-confirmacion-titulo"
+                    variant="h6"
+                    component="h2"
+                >
                     {titulo}
                 </Typography>
-                <Typography id="modal-confirmacion-descripcion" sx={{ mt: 2 }}>
+
+                <Typography
+                    id="modal-confirmacion-descripcion"
+                    sx={{ mt: 1 }}
+                >
                     {descripcion}
                 </Typography>
 
                 {extraInfo && (
-                    <Typography sx={{ mt: 1, color: "#555" }}>
+                    <Typography className="extra-info">
                         {extraInfo}
                     </Typography>
                 )}
 
                 <div className="modal-buttons">
-                    <Button variant="contained" color="primary" onClick={handleRedirect}>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={handleRedirect}
+                    >
                         {boton}
                     </Button>
-                    <Button variant="outlined" color="secondary" onClick={handleClose}>
+                    <Button
+                        variant="outlined"
+                        color="secondary"
+                        onClick={handleClose}
+                    >
                         Cerrar
                     </Button>
                 </div>

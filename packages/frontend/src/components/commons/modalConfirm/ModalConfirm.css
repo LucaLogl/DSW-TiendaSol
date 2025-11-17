@@ -1,20 +1,198 @@
+/* Overlay del modal con backdrop blur */
+.MuiModal-root .MuiBackdrop-root {
+    backdrop-filter: blur(4px);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
 .box-confirmar-pedido {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 25%;
-    padding: 1.2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 480px;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow:
+            0 20px 25px -5px rgba(0, 0, 0, 0.1),
+            0 10px 10px -5px rgba(0, 0, 0, 0.04);
     color: #1a1a1a;
     text-align: center;
-    background-color: #DAFFD1FF;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+    border: 1px solid rgba(218, 255, 209, 0.3);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Icono de éxito */
+.box-confirmar-pedido::before {
+    content: "✓";
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    animation: checkBounce 0.6s ease-out;
+}
+
+@keyframes checkBounce {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.box-confirmar-pedido h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.3;
+}
+
+.box-confirmar-pedido p {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Información extra */
+.extra-info {
+    margin-top: 1rem;
+    padding: 0.875rem;
+    background-color: #f3f4f6;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #374151;
+    border-left: 3px solid #10b981;
 }
 
 .modal-buttons {
     display: flex;
     justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.modal-buttons button {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    text-transform: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 140px;
+}
+
+/* Botón primario */
+.modal-buttons .MuiButton-contained {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+}
+
+.modal-buttons .MuiButton-contained:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.modal-buttons .MuiButton-contained:active {
+    transform: translateY(0);
+}
+
+/* Botón secundario */
+.modal-buttons .MuiButton-outlined {
+    background-color: white;
+    color: #6b7280;
+    border: 2px solid #e5e7eb;
+}
+
+.modal-buttons .MuiButton-outlined:hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal-buttons .MuiButton-outlined:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .box-confirmar-pedido {
+        width: 92%;
+        padding: 1.5rem;
+    }
+
+    .box-confirmar-pedido::before {
+        width: 50px;
+        height: 50px;
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .box-confirmar-pedido h2 {
+        font-size: 1.25rem;
+    }
+
+    .box-confirmar-pedido p {
+        font-size: 0.9375rem;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .modal-buttons button {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .box-confirmar-pedido {
+        padding: 1.25rem;
+    }
+
+    .box-confirmar-pedido h2 {
+        font-size: 1.125rem;
+    }
+
+    .box-confirmar-pedido p {
+        font-size: 0.875rem;
+    }
+
+    .modal-buttons button {
+        padding: 0.625rem 1.5rem;
+        font-size: 0.9375rem;
+    }
 }

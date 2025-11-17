@@ -1,8 +1,15 @@
+/* Ensure padding calculations are predictable and prevent unexpected overflow */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 .search-page-container {
     max-width: 80rem;
     margin: 0 auto;
     padding: 0 1rem;
     width: 100%;
+    /* allow content to be visible if something grows a little due to rounding */
+    overflow-x: visible;
 }
 
 .search-page-container > * {
@@ -16,6 +23,8 @@
     gap: 1rem;
     margin-bottom: 2rem;
     width: 100%;
+    padding-top: 1rem;
+    box-sizing: border-box; /* prevenir overflow por padding/borders */
 }
 
 .product-card-horizontal {
@@ -30,6 +39,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
     border-left: 4px solid var(--primary-yellow);
+    box-sizing: border-box; /* ensure paddings/borders don't cause overflow */
 }
 
 .product-card-horizontal:hover {
@@ -51,6 +61,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    max-width: 100%;
+    display: block;
 }
 
 .product-info-horizontal {
@@ -60,6 +72,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
+    min-width: 0; /* allow flex children to shrink properly */
 }
 
 .product-header-horizontal {
@@ -125,10 +138,15 @@
     gap: 2rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
+    /* allow children to overflow slightly when needed, avoids clipping rounded corners */
+    overflow: visible;
 }
 
 .search-main-content {
     min-width: 0;
+    overflow-x: visible;
+    box-sizing: border-box; /* asegurar que paddings no expandan el ancho */
+    width: 100%;
 }
 
 /* Búsqueda integrada */
@@ -197,9 +215,15 @@
         min-height: auto;
     }
 
+    /* evitar que el hover haga translate en móviles y provoque recorte */
+    .product-card-horizontal:hover {
+        transform: none;
+    }
+
     .product-image-horizontal {
         width: 100%;
         height: 180px;
+        min-width: 0; /* prevent forcing width on small screens */
     }
 
     .product-details-horizontal {
@@ -217,6 +241,11 @@
 
     .search-btn {
         width: 100%;
+    }
+
+    /* reduce horizontal padding so content fits */
+    .search-page-container {
+        padding: 0 0.75rem;
     }
 }
 
