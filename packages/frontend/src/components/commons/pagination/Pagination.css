@@ -62,15 +62,15 @@
 }
 
 .pagination-number.active {
-    background-color: #FF6B35;
-    border-color: #FF6B35;
+    background-color: var(--primary-yellow);
+    border-color: var(--primary-yellow);
     color: #ffffff;
     box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
 }
 
 .pagination-number.active:hover {
-    background-color: #e65100;
-    border-color: #e65100;
+    background-color: var(--secondary-yellow);
+    border-color: var(--primary-yellow);
 }
 
 .pagination-ellipsis {

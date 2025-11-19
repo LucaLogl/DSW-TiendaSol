@@ -103,7 +103,7 @@ const ProductSearch = () => {
         setFilters(prev => ({
             ...prev,
             ...newFilters,
-            page: 0 // Reinicia la página
+            page: 0
         }));
     };
 

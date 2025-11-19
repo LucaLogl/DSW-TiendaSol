@@ -30,11 +30,11 @@ const ProductCardHorizontal = ({ producto }) => {
     const formatPrecio = (precio, moneda) => {
         switch (moneda) {
             case MONEDAS.PESO_ARG:
-                return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(precio);
+                return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', currencyDisplay: 'code' }).format(precio);
             case MONEDAS.DOLAR_USA:
-                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(precio);
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(precio);
             case MONEDAS.REAL:
-                return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(precio);
+                return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', currencyDisplay: 'code'  }).format(precio);
             default:
                 return `${moneda} ${precio.toLocaleString('es-AR', { minimumFractionDigits: 2 })}`;
         }

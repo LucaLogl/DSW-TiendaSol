@@ -72,6 +72,7 @@ export class ProductosRepository extends Repository {
     filtrarProductos({vendedor, term, minPrecio, maxPrecio, moneda}) {
         let filtrado = {};
         if (vendedor) filtrado.vendedor = vendedor;
+
         if (moneda !== undefined && moneda !== null && moneda !== "") filtrado.moneda = moneda;
 
         if (term) {
