@@ -16,5 +16,7 @@ export default function productosRoutes(){
     //obtener producto por id
     router.get(path + "/:id", controller.obtenerProductoPorId);
 
+
+
     return router;
 }

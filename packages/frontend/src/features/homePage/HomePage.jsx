@@ -15,9 +15,6 @@ const HomePage = () => {
     const [stats, setStats] = useState({ productos: 0, vendedores: 0, ventas: 0 });
 
     const fetchStats = (productosData, vendedoresData) => {
-        const productosArray = Array.isArray(productosData)
-            ? productosData
-            : productosData?.data || [];
 
         const vendedoresArray = Array.isArray(vendedoresData)
             ? vendedoresData
@@ -29,8 +26,8 @@ const HomePage = () => {
         );
 
         setStats({
-            productos: productosArray.length,
-            vendedores: vendedoresArray.length,
+            productos: productosData.metadata.totalResults,
+            vendedores: vendedoresData.metadata.total,
             ventas: totalVentas
         });
     };
@@ -41,8 +38,8 @@ const HomePage = () => {
         Promise.all([fetchProductosMasVendidos(), getAllVendedores()])
             .then(([productosData, vendedoresData]) => {
 
-                const productosArray = Array.isArray(productosData)
-                    ? productosData
+                const productosArray = Array.isArray(productosData.productos)
+                    ? productosData.productos
                     : productosData?.data || [];
 
                 const vendedoresArray = Array.isArray(vendedoresData.vendedores)
@@ -56,7 +53,7 @@ const HomePage = () => {
                 setProductos(productosArray);
                 setVendedores(topVendedores);
 
-                fetchStats(productosArray, vendedoresArray);
+                fetchStats(productosData, vendedoresData);
                 setIsLoaded(true);
             })
             .catch((err) => console.error("Error al cargar datos iniciales:", err));

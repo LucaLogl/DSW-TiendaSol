@@ -21,6 +21,8 @@ const ProductSearch = () => {
     const [error, setError] = useState(null);
     const [searchText, setSearchText] = useState("");
     const [totalPages, setTotalPages] = useState(0);
+    const [currentPage, setCurrentPage] = useState(1);
+
     const [filters, setFilters] = useState({
         search: '',
         minPrice: 0,
@@ -31,15 +33,21 @@ const ProductSearch = () => {
         limit: 4
     });
 
-    const currentPage = filters.page + 1;
 
     const setFilter = (key, value, resetPage = true) => {
         setFilters(prev => ({
             ...prev,
             [key]: value,
-            ...(resetPage && key !== 'page' ? { page: 0 } : {})
+            ...(resetPage && key !== 'page' ? { page: 0 } : {}) // API sigue 0-indexed
         }));
+
+        if (key === 'page') {
+            setCurrentPage(value + 1);
+        } else if (resetPage) {
+            setCurrentPage(1);
+        }
     };
+
 
     const fetchVendedor = () => {
         setLoadingTienda(true);
@@ -57,6 +65,7 @@ const ProductSearch = () => {
                 setProductos(data.productos || []);
                 setTotalProductos(data.metadata?.totalResults || 0);
                 setTotalPages(data.metadata?.totalPages || 0);
+                console.log(data);
             })
             .catch(err => setError(err.message || "Error al cargar productos"))
             .finally(() => setLoading(false));
@@ -70,7 +79,7 @@ const ProductSearch = () => {
     useEffect(() => {
         const searchLayout = document.querySelector('.search-layout');
         if (searchLayout) {
-            const headerOffset = 10; // Ajusta según la altura de tu header
+            const headerOffset = 10;
             const elementPosition = searchLayout.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.scrollY - headerOffset;
 
@@ -84,7 +93,9 @@ const ProductSearch = () => {
     useEffect(() => {
         if (!idVendedor) return;
         fetchProductos();
+
     }, [idVendedor, filters.page, filters.search, filters.minPrice, filters.maxPrice, filters.sort, filters.limit, filters.moneda]);
+
 
     useEffect(() => {
         if (mainContentRef.current) {
@@ -94,7 +105,7 @@ const ProductSearch = () => {
 
     const handlePageChange = (page) => {
         if (page < 1) page = 1;
-        if (page > (totalPages || 1)) page = totalPages || 1;
+        if (page > totalPages) page = totalPages;
 
         setFilter('page', page - 1, false);
     };
@@ -105,6 +116,8 @@ const ProductSearch = () => {
             ...newFilters,
             page: 0
         }));
+        setCurrentPage(1);
+
     };
 
 

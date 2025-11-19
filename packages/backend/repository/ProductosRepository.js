@@ -36,31 +36,40 @@ export class ProductosRepository extends Repository {
         return this.model.bulkWrite(bulkOps);
     }
 
+
     obtenerProductosDeVendedor(parametros, page, size, sorts) {
-        let productos = this.filtrarProductos(parametros);
-        productos = this.ordernarProductos(productos, sorts);
-        productos = this.paginarResultado(productos, page, size);
-        return productos;
+        return this.filtrarProductos(parametros)
+            .then(productos => {
+                const totalResults = productos.length;
+                return this.ordernarProductos(productos, sorts)
+                    .then(sorted => this.paginarResultado(Promise.resolve(sorted), page, size))
+                    .then(productos => [productos, totalResults]);
+            });
     }
+
+
 
     ordernarProductos(productos, sort) {
         if (sort == null || sort === undefined) sort = "";
         else sort = sort.replace(/^"+|"+$/g, '');
         if (sort === "precio_asc") {
-            return Promise.resolve(productos.sort({precio: 1}));
+            // Sort ascending by precio
+            return Promise.resolve(productos.sort((a, b) => a.precio - b.precio));
         } else if (sort === "precio_desc") {
-            return Promise.resolve(productos.sort({precio: -1}));
+            // Sort descending by precio
+            return Promise.resolve(productos.sort((a, b) => b.precio - a.precio));
         } else if (sort === "mas_vendido") {
-            return productos.then(arr =>
-                arr.sort((a, b) => {
+            return Promise.resolve(
+                productos.sort((a, b) => {
                     const vendidosA = (a.cantInicial ?? 0) - (a.stock ?? 0);
                     const vendidosB = (b.cantInicial ?? 0) - (b.stock ?? 0);
                     return vendidosB - vendidosA;
                 })
             );
         }
-        return productos;
+        return Promise.resolve(productos);
     }
+
 
     paginarResultado(query, page, size) {
         return query.then(arr =>
@@ -99,6 +108,7 @@ export class ProductosRepository extends Repository {
         return this.model.countDocuments({vendedor: idUsuario, activo: true});
     }
 
+
     contarProductosVendidos(idUsuario) {
         return this.model.aggregate([
             { $match: { vendedor: idUsuario } },
@@ -108,36 +118,44 @@ export class ProductosRepository extends Repository {
     }
 
     obtenerProductosMasVendidos() {
-        return this.model.aggregate([
-            { $addFields: { vendidos: { $subtract: ["$cantInicial", "$stock"] } } },
-            { $match: { cantInicial: { $ne: null }, stock: { $ne: null }, activo: true } },
-            { $sort: { vendidos: -1 } },
-            { $limit: 10 },
-            {
-                $lookup: {
-                    from: "usuarios",
-                    localField: "vendedor",
-                    foreignField: "_id",
-                    as: "vendedor"
-                }
-            },
-            { $unwind: "$vendedor" },
-            { $project: {
-                    _id: 1,
-                    vendedor: 1,
-                    nombre: 1,
-                    descripcion: 1,
-                    categorias: 1,
-                    precio: 1,
-                    moneda: 1,
-                    stock: 1,
-                    imagenes: 1,
-                    fechaAlta: 1,
-                    fechaModificacion: 1,
-                    activo: 1
-                }}
-        ]);
+        return this.model.countDocuments({ activo: true })
+            .then(totalResults => {
+                return this.model.aggregate([
+                    { $addFields: { vendidos: { $subtract: ["$cantInicial", "$stock"] } } },
+                    { $match: { cantInicial: { $ne: null }, stock: { $ne: null }, activo: true } },
+                    { $sort: { vendidos: -1 } },
+                    { $limit: 8 },
+                    {
+                        $lookup: {
+                            from: "usuarios",
+                            localField: "vendedor",
+                            foreignField: "_id",
+                            as: "vendedor"
+                        }
+                    },
+                    { $unwind: "$vendedor" },
+                    { $project: {
+                            _id: 1,
+                            vendedor: 1,
+                            nombre: 1,
+                            descripcion: 1,
+                            categorias: 1,
+                            precio: 1,
+                            moneda: 1,
+                            stock: 1,
+                            imagenes: 1,
+                            fechaAlta: 1,
+                            fechaModificacion: 1,
+                            activo: 1
+                        }}
+                ]).then(productos => ({
+                    totalResults,
+                    count: productos.length,
+                    productos
+                }));
+            });
     }
+
 }
 
 

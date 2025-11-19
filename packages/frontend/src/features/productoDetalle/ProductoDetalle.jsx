@@ -175,7 +175,11 @@ const ProductoDetalle = () => {
             />
 
             <div className="producto-content">
+
+                <h1 className="producto-titulo">{producto.nombre}</h1>
+
                 {/* Columna Izquierda - Imágenes */}
+
                 <div className="producto-left">
                     <ProductCarousel producto={producto} />
                 </div>
@@ -183,7 +187,6 @@ const ProductoDetalle = () => {
                 {/* Columna Derecha - Información */}
                 <div className="producto-right">
                     <div className="producto-info-card">
-                        <h1 className="producto-titulo">{producto.nombre}</h1>
 
                         {/* Mensaje si es el vendedor */}
                         {esVendedorDelProducto() && (

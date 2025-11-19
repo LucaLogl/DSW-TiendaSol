@@ -73,28 +73,23 @@ export class ProductosService {
         pageNumber = pageNumber ?? this.defaultPage;
         sizeNumber = sizeNumber ?? this.defaultSize;
 
-        return this.contarProductosActivosPor(filtros.vendedor)
-            .then(totalProductos => {
-                return this.productosRepository
-                    .obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
-                    .then(productos => {
-                        const dtoPromises = productos.map(producto => this.toDTO(producto));
-
-                        return Promise.all(dtoPromises)
-                            .then(productosDTO => {
-                                return {
-                                    productos: productosDTO,
-                                    metadata: {
-                                        page: pageNumber === 0 ? 1 : pageNumber,
-                                        size: sizeNumber,
-                                        totalResults: totalProductos,
-                                        totalPages: Math.ceil(totalProductos / sizeNumber)
-                                    }
-                                };
-                            });
-                    });
+        return this.productosRepository
+            .obtenerProductosDeVendedor(filtros, pageNumber, sizeNumber, sort)
+            .then(([productos, totalResults]) => {
+                const dtoPromises = productos.map(producto => this.toDTO(producto));
+                return Promise.all(dtoPromises)
+                    .then(productosDTO => ({
+                        productos: productosDTO,
+                        metadata: {
+                            page: pageNumber === 0 ? 1 : pageNumber,
+                            size: sizeNumber,
+                            totalResults: totalResults,
+                            totalPages: Math.ceil(totalResults / sizeNumber)
+                        }
+                    }));
             });
     }
+
 
 
     contarProductosVendidosPor(idUsuario) {
@@ -109,15 +104,19 @@ export class ProductosService {
 
     obtenerProductosMasVendidos () {
         return this.productosRepository.obtenerProductosMasVendidos()
-            .then(productos => {
+            .then(({ totalResults, count, productos }) => {
                 const dtoPromises = productos.map(producto => this.toDTO(producto));
                 return Promise.all(dtoPromises)
-                    .then(productosDTO => {
-
-                        return productosDTO;
-                    });
+                    .then(productosDTO => ({
+                        productos: productosDTO,
+                        metadata: {
+                            totalResults: totalResults,
+                            cantMasVendidos: count,
+                        }
+                    }));
             });
     }
+
 }
 
 

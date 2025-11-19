@@ -51,6 +51,23 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
     };
 
     useEffect(() => {
+        if (menuOpen) {
+            // Guardar posición actual
+            const scrollY = window.scrollY;
+            document.body.classList.add('no-scroll');
+            document.body.style.top = `-${scrollY}px`;
+        } else {
+            // Restaurar posición
+            const scrollY = document.body.style.top;
+            document.body.classList.remove('no-scroll');
+            document.body.style.top = '';
+            if (scrollY) {
+                window.scrollTo(0, parseInt(scrollY || '0') * -1);
+            }
+        }
+    }, [menuOpen]);
+
+    useEffect(() => {
         fetchUnreadCountHandler();
     }, [user]);
 

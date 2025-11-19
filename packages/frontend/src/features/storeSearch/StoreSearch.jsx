@@ -56,7 +56,7 @@ const StoreSearch = () => {
                     item="tienda"
                     onSearch={(text) => {
                         setSearchText(text);
-
+                        setCurrentPage(0);
                     }}
                     placeholder="¿Qué tienda quieres buscar?"
                 />

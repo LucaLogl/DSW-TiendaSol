@@ -31,8 +31,6 @@ const ProductCard = ({ producto }) => {
     };
 
     const formatPrecio = (precio, moneda) => {
-        console.log("moneda:", moneda);
-        console.log("valor real:", MONEDAS[moneda]);
         switch (moneda) {
             case MONEDAS.PESOS_ARG:
                 return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(precio);

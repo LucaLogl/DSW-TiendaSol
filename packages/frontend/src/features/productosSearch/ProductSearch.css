@@ -38,6 +38,7 @@
     transition: all 0.3s ease;
     border-left: 4px solid var(--primary-yellow);
     box-sizing: border-box;
+    
 }
 
 .product-card-horizontal:hover {
@@ -156,6 +157,7 @@
     display: flex;
     gap: 1rem;
     align-items: center;
+
 }
 
 .search-input {

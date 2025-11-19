@@ -1,6 +1,7 @@
 .producto-detalle-container {
     min-height: calc(100vh - 70px);
     padding: 20px;
+    margin-top: 0.5rem;
 }
 
 .breadcrumb {
@@ -28,10 +29,24 @@
 
 .producto-content {
     max-width: 1400px;
-    margin: 0 auto;
+    margin: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 30px;
+    row-gap: 0;
+    column-gap: 30px;
+}
+
+.producto-titulo {
+    grid-column: span 2; /* Ocupa ambas columnas en desktop */
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-top: 3px solid #fbbf24;
 }
 
 /* Columna Izquierda */
@@ -40,8 +55,7 @@
     padding: 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     background: #ffffff;
-    height: 70vh;
-;
+    height: 75vh;
 }
 
 /* Columna Derecha */
@@ -255,12 +269,40 @@
 }
 
 @media (max-width: 768px) {
+    .producto-detalle-container {
+        padding: 10px;
+    }
+
+    .producto-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .producto-left {
+        height: auto;
+        padding: 15px;
+    }
+
     .producto-info-card {
         padding: 20px;
     }
 
     .producto-titulo {
         font-size: 22px;
+        padding: 15px;
+        order: 1;
+        grid-column: 1;
+    }
+
+    .producto-right{
+        order: 3;
+    }
+    .producto-descripcion-corta {
+        font-size: 14px;
+    }
+
+    .producto-precio-container {
+        padding: 12px 15px;
     }
 
     .producto-precio {
@@ -274,5 +316,26 @@
     .btn-agregar-carrito,
     .btn-comprar-ahora {
         width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .vendedor-warning {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    .producto-descripcion h3 {
+        font-size: 16px;
+    }
+
+    .producto-descripcion p,
+    .producto-descripcion li {
+        font-size: 13px;
+    }
+
+    .producto-left {
+        order: 2;
+        min-height: 250px;
     }
 }

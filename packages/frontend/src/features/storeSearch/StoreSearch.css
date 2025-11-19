@@ -253,15 +253,33 @@
     }
 
     .store-search {
-        margin-bottom: 32px;
+        width: 100%;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .input-wrapper {
+        flex: 3;
+        width: 100%;
+        padding: 0;
     }
 
     .tiendas-search {
-        padding: 20px;
+        flex-direction: column;
+        gap: 12px;
+        padding: 5px;
+        width: 100%;
+
     }
 
+
     .search-button {
-        padding: 14px 24px !important;
+        flex: 1;
+        min-width: 120px;
+        padding: 12px 24px !important;
     }
 
     .tiendas-cards {

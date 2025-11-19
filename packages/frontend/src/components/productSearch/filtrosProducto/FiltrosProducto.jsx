@@ -19,8 +19,32 @@ const FiltrosProducto = ({ filters, onApplyFilters }) => {
         }));
     };
 
+    const currencyRanges = {
+        "PESOS_ARG": { min: 0, max: 1000000 },
+        "DOLAR_USA": { min: 0, max: 10000 },
+        "REAL": { min: 0, max: 50000 },
+        "": { min: 0, max: 1000000 }
+    };
+
+    const currencySteps = {
+        "PESOS_ARG": 1000,
+        "DOLAR_USA": 10,
+        "REAL": 100,
+        "": 1000
+    };
+
     const handleSelectChange = (key, value) => {
-        setLocalFilters(prev => ({ ...prev, [key]: value }));
+        if (key === "moneda") {
+            const range = currencyRanges[value] || currencyRanges[""];
+            setLocalFilters(prev => ({
+                ...prev,
+                moneda: value,
+                minPrice: range.min,
+                maxPrice: range.max
+            }));
+        } else {
+            setLocalFilters(prev => ({ ...prev, [key]: value }));
+        }
     };
 
     const handleClearFilters = () => {
@@ -44,9 +68,9 @@ const FiltrosProducto = ({ filters, onApplyFilters }) => {
                 <Slider
                     value={[localFilters.minPrice, localFilters.maxPrice]}
                     onChange={handlePriceChange}
-                    min={0}
-                    max={1000000}
-                    step={1000}
+                    min={currencyRanges[localFilters.moneda]?.min ?? 0}
+                    max={currencyRanges[localFilters.moneda]?.max ?? 1000000}
+                    step={currencySteps[localFilters.moneda] ?? 1000}
                     sx={{
                         color: "var(--primary-blue)",
                         height: 6,
@@ -62,9 +86,10 @@ const FiltrosProducto = ({ filters, onApplyFilters }) => {
                     }}
                 />
                 <div className="price-labels">
-                    <span>${Number(localFilters.minPrice).toLocaleString()}</span>
-                    <span>${Number(localFilters.maxPrice).toLocaleString()}</span>
+                    <span>${Number(localFilters.minPrice).toLocaleString('es-AR')}</span>
+                    <span>${Number(localFilters.maxPrice).toLocaleString('es-AR')}</span>
                 </div>
+
             </div>
 
             <div className="filter-section">
