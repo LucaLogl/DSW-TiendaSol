@@ -23,6 +23,7 @@ const Carrito = () => {
     const [openConfirm, setOpenConfirm] = useState(false);
     const [selectedAddress, setSelectedAddress] = useState(null);
     const [showAlert, setShowAlert] = useState(false);
+    const [warningModal, setWarningModal] = useState(false);
 
     const [pedidoId, setPedidoId] = useState(null);
 

@@ -7,6 +7,7 @@ import {getAllVendedores} from "../../services/UsersService.js";
 import Loader from "../../components/commons/loader/Loader.jsx";
 import TiendasGridHomePage from "../../components/homepage/tiendasGridHomePage/TiendasGridHomePage.jsx";
 import {useNavigate} from "react-router-dom";
+import {FaStore} from "react-icons/fa";
 
 
 const StoreSearch = () => {
@@ -17,6 +18,7 @@ const StoreSearch = () => {
     const [totalTiendas, setTotalTiendas] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
     const [currentPage, setCurrentPage] = useState(1);
+    const [debouncedSearchText, setDebouncedSearchText] = useState("");
 
     const navigate = useNavigate();
 
@@ -43,16 +45,27 @@ const StoreSearch = () => {
                 setTotalTiendas(res.metadata?.total || 0);
                 setTotalPages(res.metadata?.totalPages || 0);
             })
-            .catch((error) => console.log(error))
+            .catch((error) => {
+                console.error(error);
+                setTiendas([]);
+                setTotalTiendas(0);
+                setTotalPages(0);
+            })
             .finally(() => setLoading(false));
     };
 
     useEffect(() => {
         fetchVendedores();
-    }, [currentPage, searchText]);
+    }, [currentPage, debouncedSearchText]);
 
+    useEffect(() => {
+        const handler = setTimeout(() => {
+            setDebouncedSearchText(searchText);
+            setCurrentPage(1); // Reset a página 1 cuando cambia la búsqueda
+        }, 500);
 
-
+        return () => clearTimeout(handler);
+    }, [searchText]);
 
 
     const handleOnVisitar = (vendedor) => {
@@ -77,8 +90,13 @@ const StoreSearch = () => {
                     <Loader message="Cargando tiendas..." />
                 ) : totalTiendas === 0 ? (
                     <div className="no-results">
-                        <p>No se encontraron tiendas.</p>
+                        <div className="no-results-icon">
+                            <FaStore />
+                        </div>
+                        <h3>No encontramos tiendas</h3>
+                        <p>Intenta con otro término de búsqueda o explora todas las tiendas disponibles.</p>
                     </div>
+
                 ) : (
                     tiendas.map((tienda) => (
                         <TiendaCard key={tienda.id} vendedor={tienda} onVisitar={handleOnVisitar} />

@@ -71,8 +71,11 @@ export class PedidosService {
                         pedido.actualizarEstado(estadoNuevo, cambio);
                         return this.pedidosRepository.actualizar(pedido);
                     })
-            )
-            .then(pedidoActualizado => pedidoActualizado);
+                    .then(pedido => {
+                        this.productosService.reponerStock(pedido.items);
+                        return pedido;
+                    })
+            .then(pedidoActualizado => pedidoActualizado));
     }
 
     obtenerPedidosDeUsuario(idUsuario, estado) {

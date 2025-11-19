@@ -60,6 +60,10 @@ export class ProductosService {
         return this.usuariosService.obtenerPor(id);
     }
 
+    reponerStock(items){
+        const productos = items.map(item => item.producto);
+        return this.productosRepository.actualizarStock(productos);
+    }
     actualizarStock(items) {
         items.forEach(item => {
             item.actualizarStock();

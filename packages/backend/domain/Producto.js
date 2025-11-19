@@ -35,6 +35,7 @@ export class Producto {
     aumentarStock(cantidad) {
         this.stock += cantidad;
         this.fechaModificacion = new Date(Date.now());
+
     }
 }
 

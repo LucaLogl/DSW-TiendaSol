@@ -8,6 +8,7 @@
     padding: 0 1rem;
     width: 100%;
     overflow-x: visible;
+    min-height: 100vh;
 }
 
 .search-page-container > * {
@@ -38,7 +39,7 @@
     transition: all 0.3s ease;
     border-left: 4px solid var(--primary-yellow);
     box-sizing: border-box;
-    
+
 }
 
 .product-card-horizontal:hover {
