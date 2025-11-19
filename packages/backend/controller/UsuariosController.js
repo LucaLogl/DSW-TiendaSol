@@ -2,8 +2,6 @@ import {Validator} from "../validation/Validator.js";
 import {Mapper} from "./Mapper.js";
 import { usuariosService } from "../services/factories/ServiceFactory.js";
 import {direccionEntregaSchema, usuarioSchema} from "./Schemas.js";
-import * as querystring from "node:querystring";
-
 
 export class UsuariosController {
     constructor() {
@@ -52,14 +50,11 @@ export class UsuariosController {
 
         let estadoLeidaFiltro = null;
 
-        // Convertir la string del query parameter a booleano, si está presente.
         if (estadoLeidaQuery !== undefined) {
             estadoLeidaFiltro = estadoLeidaQuery.toLowerCase() === 'true';
         } else estadoLeidaFiltro = false;
-        //si es undefined, trae las no leidas por defecto
 
         this.validator.checkObtenerNotiUsuario(idUsuario)
-            // El Service recibe el ID y el filtro booleano (true/false/null)
             .then(() => this.usuariosService.obtenerNotisUsuario(idUsuario, estadoLeidaFiltro))
             .then(notificaciones => res.status(200).json(notificaciones))
             .catch(error => next(error));
@@ -73,14 +68,16 @@ export class UsuariosController {
             maxPrice,
             page,
             limit, //size pag
-            sort
+            sort,
+            moneda
         } = req.query;
 
         const filtros = {
             vendedor: idVendedor,
             term: search,
             minPrecio: minPrice ? Number(minPrice) : undefined,
-            maxPrecio: maxPrice ? Number(maxPrice) : undefined
+            maxPrecio: maxPrice ? Number(maxPrice) : undefined,
+            moneda: moneda
         };
         const pageNumber = page ? Number(page) : undefined;
         const sizeNumber = limit ? Number(limit) : undefined;
@@ -92,21 +89,6 @@ export class UsuariosController {
 
     }
 
-    obtenerVendedor = (req, res, next) => {
-        const {nombre} = req.query;
-
-        const filtros = {
-            nombreVendedor: nombre
-        };
-
-        const pageNumber = page ? Number(page) : undefined;
-        const sizeNumber = limit ? Number(limit) : undefined;
-
-        this.usuariosService.obtenerPorNombre(filtros, pageNumber, sizeNumber, sort)
-            .then(resultado => res.status(200).json(resultado))
-            .catch(error => next(error));
-    };
-
     obtenerUsuarioPorID = (req, res, next) => {
         const idUsuario = req.params.idUsuario;
 
@@ -115,21 +97,18 @@ export class UsuariosController {
             .catch(error => next(error));
     }
 
-
-
-    obtenerTodosLosVendedores = (req, res, next) => {
-        this.usuariosService.obtenerTodos("VENDEDOR")
-            .then(vendedores => res.status(200).json(vendedores))
-            .catch(error => next(error));
-    }
-
     obtenerVendedores = (req, res, next) => {
         const nombre = req.query.nombre;
+        const { page, limit} = req.query;
 
-        this.usuariosService.obtenerPorNombre(nombre)
+        const pageNum = page ? Number(page) : 0;
+        const limitNum = limit ? Number(limit) : 10;
+
+        this.usuariosService.obtenerPorNombre(nombre, pageNum, limitNum)
             .then(resultado => res.status(200).json(resultado))
             .catch(error => next(error));
     };
+
 
     cambiarDireccionUsuario = (req, res, next) => {
         const idUsuario = req.params.idUsuario;
@@ -141,5 +120,4 @@ export class UsuariosController {
             .then(usuarioActualizado => res.status(200).json(usuarioActualizado))
             .catch(error => next(error));
     }
-
 }

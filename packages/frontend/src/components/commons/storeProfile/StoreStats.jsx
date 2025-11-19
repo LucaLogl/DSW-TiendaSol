@@ -7,7 +7,6 @@ export default function StoreStats({ stats }) {
     const statConfig = [
         { icon: <TrendingUp />, label: "Ventas totales", key: "productosVendidos", color: "blue" },
         { icon: <Package />, label: "Productos activos", key: "productosActivos", color: "orange" },
-        // Calificación eliminada
     ];
 
     return (

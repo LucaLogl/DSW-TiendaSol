@@ -103,10 +103,6 @@ export class Validator {
             });
     }
 
-    conseguirUsuario(idUsuario) {
-        return this.usuariosService.obtenerPor(idUsuario);
-    }
-
     validarUsuario(data){
         return this.usuariosService.existeUsuario(data)
             .then(existe => {

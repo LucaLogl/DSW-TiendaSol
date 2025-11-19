@@ -15,7 +15,7 @@ export class PedidoDTO {
             pedido.direccionEntrega.ubicacion.ciudad,
             pedido.direccionEntrega.ubicacion.provincia,
             pedido.direccionEntrega.ubicacion.pais
-        ].filter(Boolean) // elimina null, undefined o strings vacíos
+        ].filter(Boolean)
             .join(', ');
         this.estado = pedido.estado;
         this.fechaCreacion = pedido.fechaCreacion;

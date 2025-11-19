@@ -6,7 +6,6 @@ import {fetchProductosDeVendedor} from "../../services/ProductService.js";
 import {getUser} from "../../services/UsersService.js";
 import Loader from "../../components/commons/Loader/Loader.jsx";
 import HeaderStore from "../../components/productSearch/headerStore/HeaderStore.jsx";
-import Pagination from "../../components/commons/pagination/Pagination.jsx";
 import {FaSearch} from "react-icons/fa";
 import FiltrosProducto from "../../components/productSearch/filtrosProducto/FiltrosProducto.jsx";
 
@@ -82,26 +81,21 @@ const ProductSearch = () => {
         }
     }, [filters.page]);
 
-
-    // Fetch cuando cambien los filtros.page (o idVendedor)
     useEffect(() => {
         if (!idVendedor) return;
         fetchProductos();
-    }, [idVendedor, filters.page, filters.search, filters.minPrice, filters.maxPrice, filters.sort, filters.limit]);
+    }, [idVendedor, filters.page, filters.search, filters.minPrice, filters.maxPrice, filters.sort, filters.limit, filters.moneda]);
 
-    // SCROLL: cuando cambie la página, scrollear el contenedor de productos al top
     useEffect(() => {
         if (mainContentRef.current) {
             mainContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
         }
-    }, [filters.page]);// se ejecuta justo después de que filters.page cambie y el fetch se dispare
+    }, [filters.page]);
 
     const handlePageChange = (page) => {
-        // Validar límites
         if (page < 1) page = 1;
         if (page > (totalPages || 1)) page = totalPages || 1;
 
-        // Convertir de 1-indexed (UI) a 0-indexed (backend)
         setFilter('page', page - 1, false);
     };
 

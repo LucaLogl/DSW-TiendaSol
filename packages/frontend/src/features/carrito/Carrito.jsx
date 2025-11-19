@@ -38,7 +38,6 @@ const Carrito = () => {
     };
 
     const handleCambiarUbicacion = () => {
-        // Si el usuario no está logueado, redirigimos al login
         if (!user) {
             navigate("/login", { replace: true });
             return;
@@ -95,8 +94,6 @@ const Carrito = () => {
 
                 alert("Hubo un error al procesar tu pedido. Por favor, intenta nuevamente. Error: " + error.message);
             });
-
-
     };
 
     const handleOpenConfirm = () => {
@@ -115,7 +112,6 @@ const Carrito = () => {
         setSelectedAddress(false);
     }
 
-   // const itemsCarrito = Array.from(carrito.values());
     const itemsCarrito = carrito;
     return (
         <div className="carrito-page" role="main" aria-label="Página del carrito de compras">

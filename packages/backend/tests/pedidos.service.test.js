@@ -11,7 +11,7 @@ const mockRepoPedidos = {
     obtenerCantPedidosDe: jest.fn()
 };
 
-// Mock de la clase PedidosRepository para devolver nuestro objeto mock
+// Mock PedidosRepository
 jest.mock("../repository/PedidosRepository.js", () => ({
     PedidosRepository: {
         instance: jest.fn(() => mockRepoPedidos)

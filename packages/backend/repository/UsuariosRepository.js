@@ -15,15 +15,31 @@ export class UsuariosRepository extends Repository {
 
     }
 
-    obtenerVendedoresPorNombre(nombre) {
-        let filtrado={tipo: "VENDEDOR"};
+    obtenerVendedoresPorNombre(nombre, page = 1, limit = 10) {
+        // Convertir a número y forzar mínimo 1
+        page = Math.max(1, Number(page));
+        limit = Math.max(1, Number(limit));
 
-        if(nombre){
-            filtrado.nombre={ $regex: nombre, $options: "i" };
+        let filtrado = { tipo: "VENDEDOR" };
+
+        if (nombre) {
+            filtrado.nombre = { $regex: nombre, $options: "i" };
         }
 
-        return this.model.find(filtrado, null, null);
+
+        const skip = (page - 1) * limit;
+
+        return Promise.all([
+            this.model.find(filtrado, null, { skip, limit }).exec(),
+            this.model.countDocuments(filtrado).exec()
+        ]).then(([usuarios, total]) => ({
+            usuarios,
+            total
+        }));
     }
+
+
+
 
     obtenerTodos(tipo) {
         const filtro = {tipo: tipo,};

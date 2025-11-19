@@ -5,8 +5,6 @@ export class NotificacionRepository extends Repository {
 
     constructor() {
         super();
-        //this.notificacionesPorUsuario = new Map();
-
         this.model=NotificacionModel;
     }
     static instance(){

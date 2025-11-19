@@ -16,11 +16,6 @@ export class PedidosService {
         this.productosService = productosService;
         this.usuariosService = usuariosService;
     }
-    /*
-        static instance(){
-            this._singleton ||= new this();
-            return this._singleton;
-        }*/
 
     // ---------------------- Principales
 
@@ -61,7 +56,6 @@ export class PedidosService {
             });
     }
 
-
     obtenerPedidoPorID(id) {
         return this.pedidosRepository.obtenerPorID(id);
     }
@@ -80,7 +74,6 @@ export class PedidosService {
             )
             .then(pedidoActualizado => pedidoActualizado);
     }
-
 
     obtenerPedidosDeUsuario(idUsuario, estado) {
         return this.pedidosRepository.obtenerDe(idUsuario, estado)
@@ -115,11 +108,6 @@ export class PedidosService {
         );
     }
 
-    esPedidoDe(idPedido, idUsuario) {
-        const pedido = this.obtenerPedidoPorID(idPedido);
-        return pedido.vendedor.id === idUsuario || pedido.comprador.id === idUsuario;
-    }
-
     validarItems(items) {
         if (!this.validarStock(items)) {
             throw new ErrorConflict("No hay stock suficiente para uno o más productos del pedido.");
@@ -141,7 +129,4 @@ export class PedidosService {
         const vendedorId = items[0].producto.vendedor._id;
         return items.every(item => item.producto.vendedor._id.equals(vendedorId));
     }
-
-
-
 }

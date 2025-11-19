@@ -390,7 +390,11 @@
     box-shadow: 0 4px 15px rgba(58, 145, 243, 0.3);
 }
 
-.btn-crear:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(58, 145, 243, 0.4); }
+.btn-crear:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(58, 145, 243, 0.4);
+}
+
 .btn-crear:active:not(:disabled) { transform: translateY(0); }
 .btn-crear:disabled {
     background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);

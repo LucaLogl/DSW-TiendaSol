@@ -14,7 +14,7 @@ const FormInput = ({
                        error,
                        className = ""
                    }) => (
-    <div className={`form-group ${className}`}> {/* 👈 aplica la clase extra */}
+    <div className={`form-group ${className}`}>
         <label htmlFor={name}>{label}</label>
         <div className="input-wrapper">
             <input

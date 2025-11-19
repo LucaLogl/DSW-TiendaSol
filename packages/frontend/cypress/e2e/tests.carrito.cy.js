@@ -1,12 +1,3 @@
-/**
- Pasos para ejecutar tests de Cypress:
-1) Abre Cypress desde la línea de comandos con el comando: npx cypress open
-2) En la ventana de Cypress, selecciona el archivo [nombnre].cy.js para ejecutar los tests.
-
- Se puede correr npx cypress run para ejecutar los tests en modo headless (sin interfaz gráfica).
-
- **/
-
 describe('Carrito', () => {
   beforeEach(() => {
       cy.visit('https://tienda-sol-grupo-4.netlify.app/login');
@@ -14,7 +5,6 @@ describe('Carrito', () => {
       cy.get('input[name="password"]').type('JuanP123');
       cy.get('button[type="submit"]').click();
   });
-
 
   it('Agrega cantidad de productos correctamente', () => {
 
@@ -31,7 +21,6 @@ describe('Carrito', () => {
 
       const botonAgregarProd= cy.get('.cantidad-selector').contains('button', '+');
       botonAgregarProd.click(); botonAgregarProd.click();
-
 
       cy.get('.vendedor-nombre').should('contain.text', 'ElectroMundo');
       cy.get('.btn-agregar-carrito').contains('button', 'Agregar al Carrito').click();

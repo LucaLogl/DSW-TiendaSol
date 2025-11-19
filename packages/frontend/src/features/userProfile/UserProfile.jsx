@@ -9,7 +9,6 @@ import StoreInfoSection from "../../components/userProfile/storeProfile/storeInf
 
 
 const UserProfile = () => {
-    const [loading, setLoading] = useState(true);
     const { user } = useAuth();
     const { id } = useParams();
 

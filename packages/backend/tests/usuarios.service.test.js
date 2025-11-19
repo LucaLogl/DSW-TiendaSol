@@ -95,7 +95,6 @@ describe("UsuariosService", () => {
         mockRepo.agregar.mockResolvedValue(fakeUser);
         mockCredencialesService.createCredentials.mockResolvedValue({ id: "cred-123" });
         mockCredencialesService.agregarCredencial.mockResolvedValue({ id: "cred-123" });
-        // Mock necesario para usuarioToDTO cuando tipo es COMPRADOR
         mockPedidosService.contarPedidosUsuario.mockResolvedValue(0);
 
         service.crearUsuario(body)
@@ -267,11 +266,4 @@ describe("UsuariosService", () => {
             })
             .catch(done);
     });
-
-
-
-
-
-
-
 });

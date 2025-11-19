@@ -6,7 +6,7 @@
             var(--secondary-yellow),
             var(--primary-yellow)
     );
-    font-family: var(--font-family, system-ui, Avenir, Helvetica, Arial, sans-serif), serif;
+    font-family: inherit;
     border-radius: 1rem;
     margin: 1rem auto;
     max-width: 80%;
@@ -89,7 +89,6 @@
     color: inherit;
 }
 
-/* Store Stats - Solo 2 tarjetas centradas */
 .store-stats {
     display: flex;
     gap: 2rem;
@@ -135,22 +134,6 @@
     font-size: 0.875rem;
     color: var(--primary-gray);
     font-weight: 500;
-}
-
-/* Star rating - Ya no se usa, pero lo dejamos por si acaso */
-.stars {
-    display: flex;
-    justify-content: center;
-    gap: 0.125rem;
-    color: var(--primary-yellow);
-    margin-bottom: 0.5rem;
-}
-
-.star {
-    width: 1rem;
-    height: 1rem;
-    fill: currentColor;
-    color: inherit;
 }
 
 /* Responsive */

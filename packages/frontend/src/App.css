@@ -1,4 +1,3 @@
-/* Prevenir overflow horizontal */
 body, html {
     overflow-x: hidden;
     width: 100%;

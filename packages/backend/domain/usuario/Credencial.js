@@ -9,10 +9,6 @@ export class Credencial {
         this.usuario = usuario;
     }
 
-    static obtenerCredencial({ email, password, usuario }) {
-        return new Credencial({ email, password, usuario });
-    }
-
 }
 
 export const schemaCredencial = new Schema({

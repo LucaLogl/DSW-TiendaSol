@@ -3,57 +3,108 @@ import './StatsHomePage.css';
 
 const StatsHomePage = ({ productosCount, vendedoresCount, ventasCount }) => {
     const [animatedStats, setAnimatedStats] = useState({ productos: 0, vendedores: 0, ventas: 0 });
+    const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
+        setIsVisible(true);
+
         const duration = 2000;
         const steps = 60;
         let step = 0;
 
         const timer = setInterval(() => {
             step++;
+            const progress = step / steps;
+            const easeOutQuart = 1 - Math.pow(1 - progress, 4);
 
-            setAnimatedStats(prev => ({
-                productos: Math.min(prev.productos + productosCount / steps, productosCount),
-                vendedores: Math.min(prev.vendedores + vendedoresCount / steps, vendedoresCount),
-                ventas: Math.min(prev.ventas + ventasCount / steps, ventasCount)
-            }));
+            setAnimatedStats({
+                productos: Math.floor(easeOutQuart * productosCount),
+                vendedores: Math.floor(easeOutQuart * vendedoresCount),
+                ventas: Math.floor(easeOutQuart * ventasCount)
+            });
 
-            if (step >= steps) clearInterval(timer);
+            if (step >= steps) {
+                setAnimatedStats({
+                    productos: productosCount,
+                    vendedores: vendedoresCount,
+                    ventas: ventasCount
+                });
+                clearInterval(timer);
+            }
         }, duration / steps);
 
         return () => clearInterval(timer);
     }, [productosCount, vendedoresCount, ventasCount]);
 
-    // Skeleton mientras las stats no estén listas
+    // Skeleton mientras no llega nada
     if (productosCount === 0 && vendedoresCount === 0 && ventasCount === 0) {
         return (
-            <div className="stats-section">
-                {[1, 2, 3].map(i => (
-                    <div key={i} className="stat-card skeleton"></div>
-                ))}
-            </div>
+            <section className="stat-hp-section">
+                <div className="stat-hp-grid">
+                    {[1, 2, 3].map(i => (
+                        <div key={i} className="stat-hp-card stat-hp-skeleton">
+                            <div className="stat-hp-skel-icon"></div>
+                            <div className="stat-hp-skel-number"></div>
+                            <div className="stat-hp-skel-label"></div>
+                        </div>
+                    ))}
+                </div>
+            </section>
         );
     }
 
+    const stats = [
+        {
+            value: animatedStats.productos,
+            label: "Productos disponibles",
+            colorClass: "stat-hp-productos"
+        },
+        {
+            value: animatedStats.vendedores,
+            label: "Vendedores verificados",
+            colorClass: "stat-hp-vendedores"
+        },
+        {
+            value: animatedStats.ventas,
+            label: "Ventas completadas",
+            colorClass: "stat-hp-ventas"
+        }
+    ];
+
     return (
-        <section className="stats-section" aria-label="Estadísticas de la tienda">
-            <div className="stat-card" role="status" aria-live="polite">
-                <h2 aria-label={`Más de ${animatedStats.productos.toLocaleString()} productos disponibles`}>
-                    {animatedStats.productos.toLocaleString()}+
-                </h2>
-                <p>Productos disponibles</p>
-            </div>
-            <div className="stat-card" role="status" aria-live="polite">
-                <h2 aria-label={`Más de ${animatedStats.vendedores.toLocaleString()} vendedores verificados`}>
-                    {animatedStats.vendedores.toLocaleString()}+
-                </h2>
-                <p>Vendedores verificados</p>
-            </div>
-            <div className="stat-card" role="status" aria-live="polite">
-                <h2 aria-label={`Más de ${animatedStats.ventas.toLocaleString()} ventas completadas`}>
-                    {animatedStats.ventas.toLocaleString()}+
-                </h2>
-                <p>Ventas completadas</p>
+        <section className="stat-hp-section" aria-label="Estadísticas de la tienda">
+            <div className="stat-hp-grid">
+                {stats.map((stat, index) => (
+                    <div
+                        key={index}
+                        className={`stat-hp-card ${stat.colorClass} ${isVisible ? 'stat-hp-visible' : ''}`}
+                        style={{ transitionDelay: `${index * 100}ms` }}
+                        role="status"
+                        aria-live="polite"
+                    >
+                        {/* Glow effect */}
+                        <div className="stat-hp-card-glow"></div>
+
+                        {/* Radial gradient */}
+                        <div className="stat-hp-gradient-overlay"></div>
+
+                        <div className="stat-hp-card-content">
+
+                            <h2
+                                className="stat-hp-number"
+                                aria-label={`Más de ${stat.value.toLocaleString()} ${stat.label.toLowerCase()}`}
+                            >
+                                {stat.value.toLocaleString()}+
+                            </h2>
+
+                            <p className="stat-hp-label">
+                                {stat.label}
+                            </p>
+                        </div>
+
+                        <div className="stat-hp-accent-line"></div>
+                    </div>
+                ))}
             </div>
         </section>
     );

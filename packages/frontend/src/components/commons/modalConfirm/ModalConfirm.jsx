@@ -9,7 +9,6 @@ import { useNavigate } from "react-router-dom";
 const ModalConfirm = ({ open, handleClose, context, navigateTo, extraInfo }) => {
     const navigate = useNavigate();
 
-    // Diccionario de mensajes según el contexto
     const mensajes = {
         pedido: {
             titulo: "¡Pedido realizado con éxito!",

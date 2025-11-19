@@ -41,9 +41,9 @@ export const createUser = (formData) => {
         });
 };
 
-export const getAllVendedores = () => {
+export const getAllVendedores = (filtro) => {
 
-    return axios.get(`${API_BASE_URL}/usuarios/vendedores`)
+    return axios.get(`${API_BASE_URL}/usuarios/vendedores`, {params: filtro})
         .then((response) => response.data)
         .catch((error) => {
             console.error('Error al obtener los vendedores:', error);

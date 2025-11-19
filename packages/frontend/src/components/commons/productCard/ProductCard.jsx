@@ -19,27 +19,27 @@ const ProductCard = ({ producto }) => {
     } = producto;
 
 
-    console.log(vendedor);
-    console.log(producto);
     const nombreVendedor = vendedor?.nombre || 'Sin Vendedor';
 
 
     const [imageError, setImageError] = useState(false);
 
     const MONEDAS = {
-        PESO_ARG: 'PESOS_ARG',
+        PESOS_ARG: 'PESOS_ARG',
         DOLAR_USA: 'DOLAR_USA',
         REAL: 'REAL',
     };
 
     const formatPrecio = (precio, moneda) => {
+        console.log("moneda:", moneda);
+        console.log("valor real:", MONEDAS[moneda]);
         switch (moneda) {
-            case MONEDAS.PESO_ARG:
+            case MONEDAS.PESOS_ARG:
                 return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(precio);
             case MONEDAS.DOLAR_USA:
-                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(precio);
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(precio);
             case MONEDAS.REAL:
-                return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(precio);
+                return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL'}).format(precio);
             default:
                 return `${moneda} ${precio.toLocaleString('es-AR', { minimumFractionDigits: 2 })}`;
         }

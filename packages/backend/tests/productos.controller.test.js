@@ -4,7 +4,6 @@ import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 
 import { ProductosController } from "../controller/ProductosController.js";
-import { usuariosService, productosService } from "../services/factories/ServiceFactory.js";
 import { UsuariosRepository } from "../repository/UsuariosRepository.js";
 import { Usuario } from "../domain/usuario/Usuario.js";
 import { TipoUsuario } from "../domain/usuario/TipoUsuario.js";

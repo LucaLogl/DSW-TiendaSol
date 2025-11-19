@@ -14,13 +14,6 @@ export const itemSchema = z.object({
 
 const listaDeItemsSchema = z.array(itemSchema);
 
-/*
-const coordenadasSchema = z.object({
-    lat: z.number().min(-90).max(90),
-    lon: z.number().min(-180).max(180),
-});
-*/
-
 const ubicacionSchema = z.object({
     ciudad: z.string().min(1),
     provincia: z.string().min(1),

@@ -1,61 +1,167 @@
-.stats-section {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-    padding: 3rem 2rem;
-    max-width: 1200px;
+/* Container principal */
+.stat-hp-section {
+    padding: 3rem 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
     width: 100%;
-    margin: 1rem auto;
 }
 
-.stat-card {
-    flex: 0 1 auto;
-    width: 340px;
-    background: var(--primary-white);
-    border: 0.15rem solid #fbbf24;
+.stat-hp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Cards */
+.stat-hp-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--primary-white, #ffffff);
     border-radius: 1.25rem;
-    padding: 1rem 1rem;
-    text-align: center;
-    transition: all 0.3s ease;
-    font-family: inherit;
-    color: var(--primary-gray);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 2rem;
+    border: 2px solid #fbbf24;
+    padding: 2rem;
+    min-height: 180px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateY(1rem);
 }
 
-.stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 24px rgba(251, 191, 36, 0.25);
+.stat-hp-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-hp-card:hover {
+    transform: translateY(-0.5rem) scale(1.05);
+    box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
     border-color: #f59e0b;
 }
 
-.stat-card h2 {
+/* Glow effect */
+.stat-hp-card-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.stat-hp-card:hover .stat-hp-card-glow {
+    opacity: 1;
+}
+
+/* Gradient overlay */
+.stat-hp-gradient-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8rem;
+    height: 8rem;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.2), transparent);
+    filter: blur(2rem);
+    transition: transform 0.7s ease;
+}
+
+.stat-hp-card:hover .stat-hp-gradient-overlay {
+    transform: scale(1.5);
+}
+
+/* Content */
+.stat-hp-card-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.stat-hp-number {
     font-size: 3rem;
     font-weight: 700;
-    color: #fbbf24;
-    margin: 0 0 0.2rem 0;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0.5rem 0;
     line-height: 1.1;
+    transition: transform 0.3s ease;
 }
 
-.stat-card p {
-    color: #d1d5db;
+.stat-hp-card:hover .stat-hp-number {
+    transform: scale(1.05);
+}
+
+.stat-hp-label {
+    color: #6b7280;
     font-size: 1rem;
-    font-weight: 400;
+    font-weight: 500;
     margin: 0;
-    line-height: 1.4;
-    padding: 0;
 }
 
-/* Skeleton Loading */
-.stat-card.skeleton {
+/* Accent line */
+.stat-hp-accent-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.stat-hp-card:hover .stat-hp-accent-line {
+    transform: scaleX(1);
+}
+
+/* Color variations */
+.stat-hp-productos .stat-hp-number {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-hp-vendedores .stat-hp-number {
+    background: linear-gradient(135deg, #fb923c, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-hp-ventas .stat-hp-number {
+    background: linear-gradient(135deg, #facc15, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Skeleton */
+.stat-hp-skeleton {
+    border-color: #e5e7eb;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-hp-skel-icon,
+.stat-hp-skel-number,
+.stat-hp-skel-label {
     background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
     background-size: 200% 100%;
     animation: loading 1.5s infinite;
-    border-color: #e5e7eb;
+    border-radius: 0.5rem;
+}
+
+.stat-hp-skel-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.75rem;
+}
+
+.stat-hp-skel-number {
+    width: 75%;
+    height: 3rem;
+}
+
+.stat-hp-skel-label {
+    width: 50%;
+    height: 1.5rem;
 }
 
 @keyframes loading {
@@ -63,61 +169,57 @@
     100% { background-position: -200% 0; }
 }
 
-/* Responsive Design */
+/* Responsive */
 @media (max-width: 1024px) {
-    .stats-section {
-        max-width: 100%;
-        gap: 1.5rem;
+    .stat-hp-section {
         padding: 2.5rem 1.5rem;
     }
 
-    .stat-card {
-        width: 300px;
-        padding: 2rem 1.5rem;
-        min-height: 140px;
+    .stat-hp-grid {
+        gap: 1.25rem;
     }
 
-    .stat-card h2 {
+    .stat-hp-card {
+        padding: 1.75rem;
+        min-height: 160px;
+    }
+
+    .stat-hp-number {
         font-size: 2.5rem;
     }
 }
 
 @media (max-width: 768px) {
-    .stats-section {
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
+    .stat-hp-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .stat-hp-section {
         padding: 2rem 1rem;
     }
 
-    .stat-card {
-        width: 100%;
-        max-width: 400px;
-        min-height: 130px;
-    }
-
-    .stat-card h2 {
-        font-size: 2.5rem;
+    .stat-hp-card {
+        min-height: 150px;
     }
 }
 
 @media (max-width: 480px) {
-    .stats-section {
+    .stat-hp-section {
         padding: 1.5rem 1rem;
-        gap: 1.25rem;
     }
 
-    .stat-card {
-        max-width: 100%;
-        padding: 2rem 1.5rem;
-        min-height: 120px;
+    .stat-hp-card {
+        padding: 1.5rem;
+        min-height: 140px;
     }
 
-    .stat-card h2 {
+    .stat-hp-number {
         font-size: 2.25rem;
     }
 
-    .stat-card p {
+    .stat-hp-label {
         font-size: 0.9375rem;
     }
 }

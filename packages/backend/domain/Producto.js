@@ -2,7 +2,6 @@ import {monedaEnum} from "./Moneda.js";
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 
-
 export class Producto {
 
     constructor( vendedor, nombre, descripcion, categorias, precio, moneda, stock, imagenes) {
@@ -28,7 +27,7 @@ export class Producto {
         if (this.estaDisponible(cantidad)) {
             this.stock -= cantidad;
             this.fechaModificacion = new Date(Date.now());
-        }else {
+        } else {
 
         }
     }

@@ -1,6 +1,6 @@
 /* ===== NAVBAR GENERAL ===== */
 .navbar-background {
-    width: 100vw; /* Cambiado a 100vw para ocupar todo el viewport */
+    width: 100vw;
     background-color: var(--primary-white);
     box-shadow: 0 3px 0 var(--primary-yellow);
     display: flex;
@@ -157,7 +157,6 @@
     border: 2px solid var(--primary-white);
 }
 
-/* Animación opcional cuando cambia el número */
 @keyframes badgePulse {
     0%, 100% {
         transform: scale(1);

@@ -78,7 +78,7 @@
     padding: 1rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* empuja el botón hacia abajo */
+    justify-content: space-between;
     flex-grow: 1;
     box-sizing: border-box;
 }

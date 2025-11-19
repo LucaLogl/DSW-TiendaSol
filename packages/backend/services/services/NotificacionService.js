@@ -50,6 +50,3 @@ export class NotificacionService {
     }
 
 }
-
-//export const notificacionService = NotificacionService.instance();
-

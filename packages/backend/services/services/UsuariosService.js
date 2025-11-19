@@ -18,11 +18,6 @@ export class UsuariosService {
         this._pedidosService = null;
         this.credencialesService = CredencialesService.instance();
     }
-/*
-    static instance(){
-        this._singleton ||= new this();
-        return this._singleton;
-    }*/
 
     setPedidosService(pedidosService) {
         this._pedidosService = pedidosService;
@@ -34,7 +29,6 @@ export class UsuariosService {
 
     get productosService() {
         if (!this._productosService) {
-            // import dinámico o factory
             throw new Error("ProductosService no inicializado");
         }
         return this._productosService;
@@ -112,16 +106,24 @@ export class UsuariosService {
         return this.productosService.obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort);
     }
 
-    obtenerPorNombre(nombre) {
-        return this.usuariosRepository.obtenerVendedoresPorNombre(nombre)
-            .then(usuarios => {
+    obtenerPorNombre(nombre, page = 1, limit = 10) {
+        return this.usuariosRepository.obtenerVendedoresPorNombre(nombre, page, limit)
+            .then(({usuarios, total}) => {
                 if (!usuarios || usuarios.length === 0) {
                     throw new ErrorNotFound('No se encontraron vendedores con el nombre proporcionado.');
                 }
                 const promesasDTOs = usuarios.map(u => this.usuarioToDTO(u, "VENDEDOR"));
-                return Promise.all(promesasDTOs);
+                return Promise.all(promesasDTOs).then(dtoList => ({
+                    vendedores: dtoList,
+                    metadata: {
+                        total,
+                        page,
+                        limit
+                    }
+                }));
             });
     }
+
 
     usuarioToDTO(usuario, tipo) {
         if (tipo === "COMPRADOR") {
@@ -163,18 +165,6 @@ export class UsuariosService {
         return this.credencialesService.obtenerEmailPorIdUsuario(idUsuario);
     }
 
-    obtenerTodos(tipoUsuario) {
-        return this.usuariosRepository.obtenerTodos(tipoUsuario)
-            .then(usuarios => {
-                if (!usuarios || usuarios.length === 0) {
-                    throw new ErrorNotFound('No se encontraron usuarios.');
-                }
-
-                const promesasDTOs = usuarios.map(u => this.usuarioToDTO(u, tipoUsuario));
-                return Promise.all(promesasDTOs);
-            });
-    }
-
     cambiarDireccion (idUsuario, nuevaDireccion) {
         const nuevaUbic = new Ubicacion(
             nuevaDireccion.ubicacion.ciudad,
@@ -192,7 +182,6 @@ export class UsuariosService {
         return this.usuariosRepository.actualizarDireccion(idUsuario, nuevaDireccionEntrega)
             .then(usuarioActualizado => this.usuarioToDTO(usuarioActualizado, usuarioActualizado.tipo));
     }
-
 
 }
 

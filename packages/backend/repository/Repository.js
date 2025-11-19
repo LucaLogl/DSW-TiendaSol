@@ -6,8 +6,7 @@ export class Repository {
         if (new.target === Repository) {
             throw new Error("Repository is an abstract class and cannot be instantiated directly.");
         }
-        //this.items = []; // colección genérica
-        this.model = null; // referencia al modelo de Mongoose
+        this.model = null;
     }
 
     static instance(){
@@ -22,14 +21,6 @@ export class Repository {
 
     actualizar(model) {
         return model.save();
-    }
-
-    eliminar(id) {
-        return this.model.findByIdAndDelete(id)
-            .then(result => {
-                if (!result) throw new ErrorNotFound("No se encontró entidad con id " + id);
-                return result;
-            });
     }
     
     obtenerPorID(id) {

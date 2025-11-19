@@ -43,15 +43,13 @@
     }
 }
 
-/* Estilos específicos para el input wrapper dentro de profile-upload-row */
 .profile-upload-row .input-wrapper {
     flex: 1;
     display: flex;
     flex-direction: column;
-    min-width: 0; /* Importante para que el flex funcione bien */
+    min-width: 0;
 }
 
-/* Sobrescribir estilos de FormInput */
 .profile-upload-row .form-group {
     margin-bottom: 0;
     width: 100%;

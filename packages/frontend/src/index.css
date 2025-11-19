@@ -46,12 +46,6 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Estos estilos no son variables: los usás donde los necesites */
-/*
-animation-delay: var(--delay, 0s);
-animation-delay: calc(var(--item-index, 0) * 0.1s);
-*/
-
 a {
     font-weight: 500;
     color: #646cff;

@@ -45,8 +45,8 @@ const HomePage = () => {
                     ? productosData
                     : productosData?.data || [];
 
-                const vendedoresArray = Array.isArray(vendedoresData)
-                    ? vendedoresData
+                const vendedoresArray = Array.isArray(vendedoresData.vendedores)
+                    ? vendedoresData.vendedores
                     : vendedoresData?.data || [];
 
                 const topVendedores = vendedoresArray
@@ -59,7 +59,7 @@ const HomePage = () => {
                 fetchStats(productosArray, vendedoresArray);
                 setIsLoaded(true);
             })
-            .catch((err) => console.error("❌ Error al cargar datos iniciales:", err));
+            .catch((err) => console.error("Error al cargar datos iniciales:", err));
     }, []);
 
     return (

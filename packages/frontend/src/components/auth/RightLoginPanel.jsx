@@ -13,7 +13,7 @@ const RightLoginPanel = ({ formData, setFormData, error, setError, navigate, aut
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
-        setInputError(""); // limpia el error al escribir
+        setInputError("");
     };
 
     const handleSubmit = (e) => {

@@ -27,31 +27,6 @@ const ModalCambioEstado = ({
         return null; // No hay siguiente estado
     }
 
-    /*
-    const handleConfirm = async () => {
-        if (!motivo.trim()) {
-            alert('Por favor ingresa un motivo');
-            return;
-        }
-
-        setLoading(true);
-        try {
-            await onConfirm(motivo);
-            setMotivo('');
-            onClose();
-        } catch (error) {
-            console.error('Error al cambiar estado:', error);
-            alert('Error al cambiar el estado del pedido');
-        } finally {
-            setLoading(false);
-        }
-    };*/
-
-    /*const handleClose = () => {
-        setMotivo('');
-        onClose();
-    };*/
-
     return (
         <div className="modal-overlay-cambio-estado" onClick={onClose}>
             <div className="modal-content-cambio-estado" onClick={(e) => e.stopPropagation()}>

@@ -5,7 +5,6 @@ import { readFile } from "node:fs/promises";
 export function additionalRoutes() {
     const router = express.Router();
 
-    // Lista de archivos y prefijos
     const docsInfo = [
         { path: "../docs/api-pedidos.json"},
         { path: "../docs/api-productos.json" },
@@ -31,7 +30,6 @@ export function additionalRoutes() {
 
             files.forEach((fileData, index) => {
                 const doc = JSON.parse(fileData.toString());
-                //const prefix = docsInfo[index].prefix;
 
                 // Prefijar y combinar paths
                 Object.keys(doc.paths).forEach(path => {

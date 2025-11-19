@@ -5,8 +5,8 @@ export class ProductosRepository extends Repository {
 
     constructor() {
         super();
-        this.productos; // referencia a la colección genérica
-        this.model = ProductoModel; // referencia al modelo de Mongoose
+        this.productos;
+        this.model = ProductoModel;
         this.defaultPage = 0;
         this.defaultSize = 10
     }
@@ -69,20 +69,18 @@ export class ProductosRepository extends Repository {
     }
 
 
-    filtrarProductos({vendedor, term, minPrecio, maxPrecio}) {
-        let filtrado = {vendedor: vendedor};
+    filtrarProductos({vendedor, term, minPrecio, maxPrecio, moneda}) {
+        let filtrado = {};
+        if (vendedor) filtrado.vendedor = vendedor;
+        if (moneda !== undefined && moneda !== null && moneda !== "") filtrado.moneda = moneda;
 
         if (term) {
             term = term.replace(/^"+|"+$/g, '');
-            /*filtrado.$text = { $search: term };*/
-
             filtrado.$or = [
                 {nombre: {$regex: term, $options: 'i'}},
                 {categorias: {$in: [term]}},
-                {descripcion: {$regex: term, $options: 'i'}},
+                {descripcion: {$regex: term, $options: 'i'}}
             ];
-
-
         }
 
         if (minPrecio !== undefined || maxPrecio !== undefined) {
@@ -94,6 +92,7 @@ export class ProductosRepository extends Repository {
         return this.model.find(filtrado, null, null)
             .populate('vendedor');
     }
+
 
     contarProductosActivos(idUsuario) {
         return this.model.countDocuments({vendedor: idUsuario, activo: true});
@@ -138,8 +137,6 @@ export class ProductosRepository extends Repository {
                 }}
         ]);
     }
-
-
 }
 
 

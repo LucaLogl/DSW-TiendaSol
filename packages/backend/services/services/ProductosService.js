@@ -13,11 +13,6 @@ export class ProductosService {
 
 
     }
-/*
-    static instance(){
-        this._singleton ||= new this();
-        return this._singleton;
-    }*/
 
     existeProducto(idProducto) {
         return this.productosRepository.existe(idProducto);
@@ -41,7 +36,7 @@ export class ProductosService {
         return this.obtenerUsuario(body.vendedor)
             .then(vendedor => {
                 const nuevoProducto = new Producto(
-                    vendedor._id,
+                    vendedor.id,
                     body.nombre,
                     body.descripcion,
                     body.categorias,
@@ -118,6 +113,7 @@ export class ProductosService {
                 const dtoPromises = productos.map(producto => this.toDTO(producto));
                 return Promise.all(dtoPromises)
                     .then(productosDTO => {
+
                         return productosDTO;
                     });
             });

@@ -5,7 +5,6 @@ export class PedidosRepository extends Repository {
 
      constructor() {
         super();
-       // this.pedidos = this.items;
         this.model=PedidoModel;
     }
     static instance(){
@@ -59,7 +58,4 @@ export class PedidosRepository extends Repository {
             ]
         });
     }
-
-
-
 }

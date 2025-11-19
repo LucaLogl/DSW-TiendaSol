@@ -13,6 +13,7 @@ import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAl
 import ErrorAlert from "../../components/productoDetalle/errorAlert/ErrorAlert.jsx";
 import Loader from "../../components/commons/Loader/Loader.jsx";
 import {FaInfoCircle} from "react-icons/fa";
+import VendedorCardPedido from "../../components/pedidoDetalle/vendedorCardPedido/VendedorCardPedido.jsx";
 
 const ProductoDetalle = () => {
     const { id } = useParams();
@@ -42,7 +43,6 @@ const ProductoDetalle = () => {
         getUser(id)
             .then(data => {
                 setVendedor(data);
-                console.log("Vendedor cargado:", data);
             })
             .catch((err) => console.error("Error al cargar vendedor:", err));
     };
@@ -53,14 +53,11 @@ const ProductoDetalle = () => {
         }
     }, [producto]);
 
-    // Validar si el usuario es el vendedor del producto
     const esVendedorDelProducto = () => {
         return user && producto && user.id === producto.vendedor;
     };
 
-    // Validar stock disponible
     const validarStock = () => {
-        // Verificar cuántos items de este producto ya están en el carrito
         const itemEnCarrito = carrito.find(item => item.id === producto.id);
         const cantidadEnCarrito = itemEnCarrito ? itemEnCarrito.cantidad : 0;
         const cantidadTotal = cantidadEnCarrito + cantidad;
@@ -70,14 +67,12 @@ const ProductoDetalle = () => {
 
     const handleAgregarCarrito = () => {
 
-        // Validación 2: Vendedor intentando comprar sus propios productos
         if (esVendedorDelProducto()) {
             setErrorMessage("No puedes agregar tus propios productos al carrito");
             setShowErrorAlert(true);
             return;
         }
 
-        // Validación 3: Stock insuficiente
         if (!validarStock()) {
             const itemEnCarrito = cart.carrito.find(item => item.id === producto.id);
             const cantidadEnCarrito = itemEnCarrito ? itemEnCarrito.cantidad : 0;
@@ -92,19 +87,16 @@ const ProductoDetalle = () => {
             return;
         }
 
-        //Validacion 4: Mismo Vendedor
         if(!checkVendedor(vendedor.id)){
             setWarningModal(true);
             return;
         }
 
-        // Si pasa todas las validaciones, agregar al carrito
         cart.agregarProducto(producto, cantidad);
         setShowAlert(true);
     };
 
     const handleComprarAhora = () => {
-        // Aplicar las mismas validaciones
         if (!user) {
             setErrorMessage("Debes iniciar sesión para realizar una compra");
             setShowErrorAlert(true);
@@ -129,7 +121,6 @@ const ProductoDetalle = () => {
             return;
         }
 
-        // Si pasa todas las validaciones
         cart.agregarProducto(producto, cantidad);
         navigate("/carrito");
     };
@@ -143,7 +134,6 @@ const ProductoDetalle = () => {
     }
 
     const handleResolve = () => {
-        // Vaciar el carrito y agregar el nuevo producto
         vaciarCarrito();
         agregarProducto(producto, cantidad);
         setWarningModal(false);
@@ -250,9 +240,8 @@ const ProductoDetalle = () => {
                         )}
 
                         {/* Vendedor */}
-                        <VendedorCardProduct
-                            handleVerTienda={handleVerTienda}
-                            vendedor={vendedor}
+                        <VendedorCardPedido
+                            idVendedor={vendedor?.id}
                         />
 
                         {/* Descripción del Producto */}

@@ -11,15 +11,13 @@ import {useNavigate} from "react-router-dom";
 
 const StoreSearch = () => {
     const [tiendas, setTiendas] = useState([]);
-    const [currentPage, setCurrentPage] = useState(1);
     const [searchText, setSearchText] = useState("");
     const itemsPerPage = 6;
     const [loading, setLoading] = useState(false);
+    const [totalTiendas, setTotalTiendas] = useState(0);
 
-    const totalPages = Math.ceil(tiendas.length / itemsPerPage);
-    const indexOfLastItem = currentPage * itemsPerPage;
-    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-    const currentItems = tiendas.slice(indexOfFirstItem, indexOfLastItem);
+    const [totalPages, setTotalPages] = useState(0);
+    const [currentPage, setCurrentPage] = useState(0);
 
     const navigate = useNavigate();
 
@@ -32,19 +30,20 @@ const StoreSearch = () => {
 
     const fetchVendedores = () => {
         setLoading(true);
-        return getAllVendedores()
-            .then((vendedores) => {
-                const vendedoresFiltrados = vendedores.filter((vendedor) => vendedor.nombre.toLowerCase().includes(searchText.toLowerCase()));
-                setTiendas(vendedoresFiltrados);
-                setCurrentPage(1);
+        const filtro = {nombre: searchText, page: currentPage, limit: itemsPerPage};
+        return getAllVendedores(filtro)
+            .then((res) => {
+                setTiendas(res.vendedores || []);
+                setTotalTiendas(res.metadata?.total || 0);
+                setTotalPages(res.metadata?.totalPages || 0);
             })
             .catch((error) => console.log(error))
             .finally(() => setLoading(false));
     };
 
-    useEffect (() => {
+    useEffect(() => {
         fetchVendedores();
-    }, [searchText]);
+    }, [searchText, currentPage]);
 
     const handleOnVisitar = (vendedor) => {
         navigate(`/productos/${vendedor.id}/search`);
@@ -66,17 +65,16 @@ const StoreSearch = () => {
             <div className="tiendas-cards">
                 {loading ? (
                     <Loader message="Cargando tiendas..." />
-                ) : currentItems.length === 0 ? (
+                ) : totalTiendas === 0 ? (
                     <div className="no-results">
-                        <p>No se encontraron productos.</p>
+                        <p>No se encontraron tiendas.</p>
                     </div>
                 ) : (
-                    currentItems.map((tienda) => (
+                    tiendas.map((tienda) => (
                         <TiendaCard key={tienda.id} vendedor={tienda} onVisitar={handleOnVisitar} />
                     ))
                 )}
             </div>
-
 
             {totalPages > 0 && (
                 <div className="paginacion">

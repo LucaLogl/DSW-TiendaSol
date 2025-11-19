@@ -27,12 +27,6 @@ export class Pedido {
         }, 0);
         return this.total;
     }
-/*
-    actualizarStock() {
-        this.items.forEach(item => {
-            item.actualizarStock();
-        });
-    }*/
 
     actualizarEstado(nuevoEstado, cambio) {
         this.estado = nuevoEstado.estadoPedido;
@@ -41,8 +35,6 @@ export class Pedido {
     }
 
 }
-
-
 
 export const schemaPedido = new Schema({
     idRelativo: {type: Number},
@@ -59,5 +51,3 @@ export const schemaPedido = new Schema({
 
 schemaPedido.loadClass(Pedido);
 export const PedidoModel = mongoose.model('Pedido', schemaPedido);
-
-

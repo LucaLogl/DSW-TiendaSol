@@ -152,7 +152,6 @@ const CrearProducto = () => {
             });
     };
 
-    const handleCancel = () => navigate("/");
     const handleCloseConfirm = () => setOpenConfirm(false);
 
     return (

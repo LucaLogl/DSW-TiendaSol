@@ -15,8 +15,6 @@ export class ProductosController{
         const data = this.mapper.schemaOf(body, productoSchema);
         const idVendedor = data.vendedor;
 
-        console.log("Crear producto request body:", body);
-
         this.validator.checkBodyCrearProducto(idVendedor)
             .then(() => this.productosService.crearProducto(data))
             .then(producto => res.status(201).json(this.productosService.toDTO(producto)))

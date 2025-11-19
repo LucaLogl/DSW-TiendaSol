@@ -13,13 +13,6 @@ export class UbicacionRepository extends Repository {
         return this._singleton;
     }
 
-    /*obtenerUbicacion(latitud, longitud) {
-       return this.model.findOne({ latitud, longitud })
-           .then(result => {
-           if (!result) throw new UbicacionNotFound(latitud, longitud);
-           return result;
-       });
-   }*/
     obtenerUbicacion(ciudad, provincia, pais) {
         const filtro = { ciudad, provincia, pais };
         return this.model.findOne(filtro)
