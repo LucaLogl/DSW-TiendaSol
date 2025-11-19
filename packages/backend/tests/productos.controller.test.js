@@ -8,6 +8,8 @@ import { UsuariosRepository } from "../repository/UsuariosRepository.js";
 import { Usuario } from "../domain/usuario/Usuario.js";
 import { TipoUsuario } from "../domain/usuario/TipoUsuario.js";
 import { ProductoModel } from "../domain/Producto.js";
+import {CredencialesRepository} from "../repository/CredencialesRepository.js";
+import {Credencial} from "../domain/usuario/Credencial.js";
 
 let app;
 let mongo;
@@ -48,6 +50,7 @@ describe("POST /productos (Integración)", () => {
     });
 
     test("debería crear un producto correctamente", () => {
+        let vendedorId;
 
         return UsuariosRepository.instance().agregar(
             new Usuario({
@@ -60,13 +63,23 @@ describe("POST /productos (Integración)", () => {
                     codigoPostal: "1000",
                     ubicacion: { ciudad: "CABA", provincia: "CABA", pais: "ARG" }
                 },
-                imagenPerfil: ""
+                imagenPerfil: "https://example.com/juan.png"
             })
         )
             .then((vendedor) => {
+                vendedorId = vendedor._id;
 
+                return CredencialesRepository.instance().agregar(
+                    new Credencial({
+                        email: "juan@example.com",
+                        password: "securePassword",
+                        usuario: vendedorId
+                    })
+                );
+            })
+            .then(() => {
                 const body = {
-                    vendedor: vendedor._id.toString(),
+                    vendedor: vendedorId.toString(),
                     nombre: "Producto Test",
                     descripcion: "Descripcion test",
                     categorias: ["Categoria1"],
@@ -76,7 +89,6 @@ describe("POST /productos (Integración)", () => {
                     imagenes: ["https://example.com/foto.png"]
                 };
 
-                // 2. Ejecutar el endpoint real
                 return request(app)
                     .post("/productos")
                     .send(body)
@@ -84,11 +96,9 @@ describe("POST /productos (Integración)", () => {
                     .then((res) => ({ res, body }));
             })
             .then(({ res, body }) => {
-                // 3. Afirmaciones del test
                 expect(res.body).toHaveProperty("id");
                 expect(res.body.nombre).toBe(body.nombre);
 
-                // 4. Consultar en DB
                 return ProductoModel.findOne({ nombre: "Producto Test" })
                     .then((productoEnDB) => {
                         expect(productoEnDB).not.toBeNull();
@@ -98,4 +108,5 @@ describe("POST /productos (Integración)", () => {
                     });
             });
     });
+
 });
