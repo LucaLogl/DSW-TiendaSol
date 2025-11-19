@@ -46,7 +46,7 @@ const CrearProducto = () => {
         "Gaming",
         "Libros",
         "Juguetes",
-        "Alimentos",
+        "Alimentos"
     ];
 
     const validateField = (name, value) => {
@@ -128,6 +128,7 @@ const CrearProducto = () => {
 
         setIsSubmitting(true);
 
+
         const productoData = {
             vendedor: user.id,
             nombre: formData.nombre,
@@ -136,7 +137,7 @@ const CrearProducto = () => {
             stock: Number(formData.stock),
             precio: Number(formData.precio),
             moneda: formData.moneda,
-            imagenes: formData.imagenes.map((file) => file.name),
+            imagenes: formData.imagenes,
         };
 
         crearProducto(productoData)

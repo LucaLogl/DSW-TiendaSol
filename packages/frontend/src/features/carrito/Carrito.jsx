@@ -12,6 +12,7 @@ import ModalConfirm from "../../components/commons/modalConfirm/ModalConfirm.jsx
 import "./Carrito.css";
 import ModalCambiarDireccion from "../../components/commons/modalCambiarDireccion/ModalCambiarDireccion.jsx";
 import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
+import ErrorAlert from "../../components/productoDetalle/errorAlert/ErrorAlert.jsx";
 import {realizarPedido} from "../../services/PedidosService.js";
 import VendedorCardPedido from "../../components/pedidoDetalle/vendedorCardPedido/VendedorCardPedido.jsx";
 
@@ -23,7 +24,7 @@ const Carrito = () => {
     const [openConfirm, setOpenConfirm] = useState(false);
     const [selectedAddress, setSelectedAddress] = useState(null);
     const [showAlert, setShowAlert] = useState(false);
-    const [warningModal, setWarningModal] = useState(false);
+    const [errorCart, setErrorCart] = useState(false);
 
     const [pedidoId, setPedidoId] = useState(null);
 
@@ -53,8 +54,9 @@ const Carrito = () => {
             return;
         }
 
-        if (carrito.size === 0) {
-            alert("Tu carrito está vacío.");
+        if (carrito.length === 0) {
+            setErrorCart(true);
+            //alert("Tu carrito está vacío.");
             return;
         }
         const vendedorId = carrito[0].vendedor;
@@ -193,6 +195,13 @@ const Carrito = () => {
                     <SuccessAlert
                         message="Producto eliminado del carrito correctamente"
                         onClose={() => setShowAlert(false)}
+                        duration={3000}
+                    />
+                )}
+                {errorCart && (
+                    <ErrorAlert
+                        message="Tu carrito está vacío. Agrega productos para realizar un pedido."
+                        onClose={() => setErrorCart(false)}
                         duration={3000}
                     />
                 )}

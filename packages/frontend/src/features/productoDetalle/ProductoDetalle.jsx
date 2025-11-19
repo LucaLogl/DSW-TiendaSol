@@ -191,7 +191,7 @@ const ProductoDetalle = () => {
                         {/* Mensaje si es el vendedor */}
                         {esVendedorDelProducto() && (
                             <div className="vendedor-warning">
-                                <FaInfoCircle className={"vendedor-warning-icon"} color={"#0000FF"}></FaInfoCircle>
+
                                 <h3 className={"vendedor-warning-title"}>Este es tu producto, no puedes comprarlo</h3>
                             </div>
                         )}
