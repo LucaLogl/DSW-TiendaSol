@@ -42,13 +42,13 @@ describe("ProductosService", () => {
 
         // Mock de vendedor como DTO (usar _id)
         vendedorMock = {
-            _id: "u1",
+            id: "u1",
             nombre: "Juan Vendedor",
             tipo: "VENDEDOR"
         };
 
         productoExistenteMock = new Producto(
-            vendedorMock._id,
+            vendedorMock.id,
             "Sillón Clásico",
             "Sillón de cuero negro",
             ["Muebles"],
@@ -82,7 +82,7 @@ describe("ProductosService", () => {
     describe("crearProducto()", () => {
         it("debería crear un producto correctamente si el vendedor existe", async () => {
             const body = {
-                vendedor: vendedorMock._id, // usar _id
+                vendedor: vendedorMock.id, // usar _id
                 nombre: "Silla ergonómica",
                 descripcion: "Silla ajustable",
                 categorias: ["Muebles"],

@@ -10,11 +10,11 @@ describe('Carrito', () => {
 
       cy.contains('h3', 'Ver Tiendas').click();
 
-      cy.url().should('include', '/vendedores/productosSearch');
+      cy.url().should('include', '/vendedores/search');
 
-      cy.get('.tienda-card-search').first().contains('a','Ver Tienda').click();
+      cy.get('.tiendas-cards').first().contains('button','Visitar tienda').click();
 
-      cy.url().should('include', '/productos/'); cy.url().should('include', '/productosSearch');
+      cy.url().should('include', '/productos/'); cy.url().should('include', '/search');
 
       cy.get('.products-grid > div:nth-child(1)').contains('a','Ver Producto').click();
       cy.url().should('include', '/productos/');
@@ -22,7 +22,7 @@ describe('Carrito', () => {
       const botonAgregarProd= cy.get('.cantidad-selector').contains('button', '+');
       botonAgregarProd.click(); botonAgregarProd.click();
 
-      //cy.get('.vendedor-nombre').should('contain.text', 'ElectroMundo');
+      cy.get('.vendedor-email').should('contain.text', 'contacto');
       cy.get('.btn-agregar-carrito').contains('button', 'Agregar al Carrito').click();
 
       cy.get('.shopping-cart').click();
