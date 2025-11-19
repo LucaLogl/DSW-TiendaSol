@@ -9,7 +9,7 @@ import './Navbar.css';
 
 const Navbar = ({unreadCount, setUnreadCount}) => {
     const {user, logout} = useAuth();
-    const {carrito} = useCart();
+    const {carrito, vaciarCarrito} = useCart();
     const navigate = useNavigate();
 
     const [profileOpen, setProfileOpen] = useState(false);
@@ -77,6 +77,7 @@ const Navbar = ({unreadCount, setUnreadCount}) => {
         } catch (err) {
             // manejar error si es necesario
         } finally {
+            vaciarCarrito();
             navigate("/login");
             setMenuOpen(false);
         }
