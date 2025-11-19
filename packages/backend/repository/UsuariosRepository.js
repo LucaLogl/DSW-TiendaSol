@@ -17,7 +17,7 @@ export class UsuariosRepository extends Repository {
 
     obtenerVendedoresPorNombre(nombre, page = 1, limit = 10) {
         // Convertir a número y forzar mínimo 1
-        page = Math.max(1, Number(page));
+        page = Math.max(0, Number(page));
         limit = Math.max(1, Number(limit));
 
         let filtrado = { tipo: "VENDEDOR" };
@@ -27,7 +27,7 @@ export class UsuariosRepository extends Repository {
         }
 
 
-        const skip = (page - 1) * limit;
+        const skip =  page * limit;
 
         return Promise.all([
             this.model.find(filtrado, null, { skip, limit }).exec(),

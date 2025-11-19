@@ -5,8 +5,8 @@ import { Package, TrendingUp } from 'lucide-react';
 export default function StoreStats({ stats }) {
 
     const statConfig = [
-        { icon: <TrendingUp />, label: "Ventas totales", key: "productosVendidos", color: "blue" },
-        { icon: <Package />, label: "Productos activos", key: "productosActivos", color: "orange" },
+        { icon: <TrendingUp color={"var(--primary-blue)"} size={24} />, label: "Ventas totales", key: "productosVendidos", color: "blue" },
+        { icon: <Package color={"var(--secondary-yellow)"} size={24}/>, label: "Productos activos", key: "productosActivos", color: "orange" },
     ];
 
     return (

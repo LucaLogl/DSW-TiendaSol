@@ -21,6 +21,7 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
+
 .store-profile-content {
     display: flex;
     flex-wrap: wrap;
@@ -100,13 +101,14 @@
 
 .stat-card {
     text-align: center;
-    padding: 0.5rem 0.5rem;
+    padding: 0.5rem 0;
     border-radius: 1rem;
     background: rgba(255,255,255,0.85);
     backdrop-filter: blur(5px);
     border: 2px solid var(--primary-yellow);
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    min-width: 1rem;
+    width: 100%;
+    max-width: 15rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -115,11 +117,11 @@
     box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
-.stat-icon {
+.stat-icon-s {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.1rem;
     font-size: 2rem;
 }
 
@@ -127,7 +129,15 @@
     font-size: 2.5rem;
     font-weight: bold;
     margin-bottom: 0.1rem;
+    color: inherit;
+}
+
+.stat-card.stat-blue .stat-value {
     color: var(--primary-blue);
+}
+
+.stat-card.stat-orange .stat-value {
+    color: var(--secondary-yellow);
 }
 
 .stat-label {

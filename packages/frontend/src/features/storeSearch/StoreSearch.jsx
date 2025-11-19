@@ -15,22 +15,28 @@ const StoreSearch = () => {
     const itemsPerPage = 6;
     const [loading, setLoading] = useState(false);
     const [totalTiendas, setTotalTiendas] = useState(0);
-
     const [totalPages, setTotalPages] = useState(0);
-    const [currentPage, setCurrentPage] = useState(0);
+    const [currentPage, setCurrentPage] = useState(1);
 
     const navigate = useNavigate();
 
     const handlePageChange = (page) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+
+        setCurrentPage(page);
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
 
     const fetchVendedores = () => {
         setLoading(true);
-        const filtro = {nombre: searchText, page: currentPage, limit: itemsPerPage};
+        const filtro = {
+            nombre: searchText,
+            page: currentPage - 1,
+            limit: itemsPerPage
+        };
+        console.log(filtro);
         return getAllVendedores(filtro)
             .then((res) => {
                 setTiendas(res.vendedores || []);
@@ -43,7 +49,11 @@ const StoreSearch = () => {
 
     useEffect(() => {
         fetchVendedores();
-    }, [searchText, currentPage]);
+    }, [currentPage, searchText]);
+
+
+
+
 
     const handleOnVisitar = (vendedor) => {
         navigate(`/productos/${vendedor.id}/search`);
@@ -56,7 +66,7 @@ const StoreSearch = () => {
                     item="tienda"
                     onSearch={(text) => {
                         setSearchText(text);
-                        setCurrentPage(0);
+                        setCurrentPage(1); // Reset a página 1
                     }}
                     placeholder="¿Qué tienda quieres buscar?"
                 />

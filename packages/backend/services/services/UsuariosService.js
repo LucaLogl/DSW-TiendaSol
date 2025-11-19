@@ -106,7 +106,7 @@ export class UsuariosService {
         return this.productosService.obtenerPorVendedor(filtros, pageNumber, sizeNumber, sort);
     }
 
-    obtenerPorNombre(nombre, page = 1, limit = 10) {
+    obtenerPorNombre(nombre, page , limit) {
         return this.usuariosRepository.obtenerVendedoresPorNombre(nombre, page, limit)
             .then(({usuarios, total}) => {
                 if (!usuarios || usuarios.length === 0) {
@@ -118,7 +118,8 @@ export class UsuariosService {
                     metadata: {
                         total,
                         page,
-                        limit
+                        limit,
+                        totalPages: Math.ceil(total / limit)
                     }
                 }));
             });
