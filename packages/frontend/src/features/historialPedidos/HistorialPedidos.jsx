@@ -35,6 +35,7 @@ const HistorialPedidos = () => {
             .finally(() => setLoading(false));
     }, [user?.id]);
 
+
     const handleFilterChange = (newFilter) => {
         if (filter === newFilter) return;
 
@@ -89,6 +90,7 @@ const HistorialPedidos = () => {
                         <ListaHistorialPedidos
                             orders={pedidos}
                             aria-labelledby="order-history-title"
+                            esVendedor={user.tipo?.toLowerCase() === "vendedor"}
                         />
                     )}
                 </div>

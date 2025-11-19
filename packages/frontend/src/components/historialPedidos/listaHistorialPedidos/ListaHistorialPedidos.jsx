@@ -2,7 +2,7 @@ import React from "react";
 import PedidoCard from "../pedidoCard/PedidoCard.jsx";
 import './ListaHistorialPedidos.css';
 
-const ListaHistorialPedidos = ({ orders }) => {
+const ListaHistorialPedidos = ({ orders, esVendedor }) => {
     return (
         <div
             className="orders-container"
@@ -15,6 +15,7 @@ const ListaHistorialPedidos = ({ orders }) => {
                     order={order}
                     index={index}
                     role="listitem"
+                    esVendedor={esVendedor}
                 />
             ))}
         </div>

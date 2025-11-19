@@ -11,6 +11,7 @@ import { useAuth } from "../../contexts/AuthContext.jsx";
 import ModalCambioEstado from "../../components/commons/modalCambioEstado/ModalCambioEstado.jsx";
 import Loader from "../../components/commons/Loader/Loader.jsx";
 import SuccessAlert from "../../components/notificaciones/successAlert/SuccessAlert.jsx";
+import {getUser} from "../../services/UsersService.js";
 
 
 const PedidoDetalle = () => {
@@ -19,12 +20,15 @@ const PedidoDetalle = () => {
     const navigate = useNavigate();
 
     const [pedido, setPedido] = useState(null);
+    const [comprador, setComprador] = useState(null);
     const [showCancelModal, setShowCancelModal] = useState(false);
     const [showAlertChange, setShowAlertChange] = useState(false);
     const [motivoCancelacion, setMotivoCancelacion] = useState("");
     const [showCambioEstadoModal, setShowCambioEstadoModal] = useState(false);
     const [motivoCambio, setMotivoCambio] = useState("");
     const [isVisible, setIsVisible] = useState(false);
+
+    const esVendedor = user.tipo === "VENDEDOR";
 
     useEffect(() => {
         obtenerPedidoPorID(id)
@@ -34,6 +38,14 @@ const PedidoDetalle = () => {
             })
             .catch((error) => console.error("Error al obtener el pedido:", error));
     }, [id]);
+
+    useEffect( () => {
+        if(pedido && pedido.comprador){
+            getUser(pedido.comprador)
+                .then(data => setComprador(data))
+                .catch(error => console.error("Error al obtener el comprador:", error));
+        }
+    }, [pedido]);
 
     const handleCancelar = () => setShowCancelModal(true);
     const handleModificarEstado = () => setShowCambioEstadoModal(true);
@@ -125,7 +137,10 @@ const PedidoDetalle = () => {
                         ←
                     </button>
                     <div className="pedido-badge-header">
-                        <span className="pedido-numero-header">Pedido #{pedido.idRelativo}</span>
+                        <span className="pedido-numero-header">
+                            Pedido #{pedido.idRelativo}
+                            {esVendedor && comprador?.nombre && ` de ${comprador.nombre}`}
+                        </span>
                         <div className="pedido-meta">
                             <span>📅 {pedido.fechaCreacion}</span>
                             <span>•</span>

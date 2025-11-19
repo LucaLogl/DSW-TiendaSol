@@ -3,7 +3,7 @@
     flex-direction: row;
     align-items: stretch;
     width: 100%;
-    height: 15rem; /* altura mínima para evitar que se colapse en móviles */
+    height: 20rem; /* altura mínima para evitar que se colapse en móviles */
     background-color: var(--primary-white);
     border-radius: 12px;
     overflow: hidden;

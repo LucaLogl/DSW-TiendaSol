@@ -153,7 +153,10 @@ const CrearProducto = () => {
             });
     };
 
-    const handleCloseConfirm = () => setOpenConfirm(false);
+    const handleCloseConfirm = () => {
+        setOpenConfirm(false);
+        navigate("/");
+    };
 
     return (
         <div className="crear-producto-container" role="main">

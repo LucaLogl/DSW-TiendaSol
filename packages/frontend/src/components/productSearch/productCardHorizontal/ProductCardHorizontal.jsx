@@ -14,7 +14,6 @@ const ProductCardHorizontal = ({ producto }) => {
         stock,
         categorias = [],
         imagenes = [],
-        vendidos = 0,
         vendedor = {}
     } = producto;
 
@@ -77,7 +76,6 @@ const ProductCardHorizontal = ({ producto }) => {
                             <span className="stock-badge" data-available={stock > 0}>
                                 {stock > 0 ? `Stock: ${stock}` : 'Sin stock'}
                             </span>
-                            <span className="vendidos-badge">{vendidos} vendidos</span>
                         </div>
                     </div>
 

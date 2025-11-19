@@ -1,10 +1,23 @@
 import React from "react";
 import { ChevronRight, Truck, XCircle, Clock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import {useState, useEffect} from "react";
 import './PedidoCard.css';
+import {getUser} from "../../../services/UsersService.js";
 
-const PedidoCard = ({ order, index = 0 }) => {
+const PedidoCard = ({ order, index = 0, esVendedor}) => {
     const navigate = useNavigate();
+    const [comprador, setComprador] = useState(null);
+
+    useEffect( () => {
+        if(order && order.comprador){
+            getUser(order.comprador)
+                .then(data => setComprador(data))
+                .catch(error => console.error("Error al obtener el comprador:", error));
+        }
+    }, [order]
+
+    )
 
     const getStatusConfig = (estado) => {
         const configs = {
@@ -91,7 +104,10 @@ const PedidoCard = ({ order, index = 0 }) => {
         >
             <div className="order-content">
                 <div className="order-left">
-                    <h2 id={`order-${order.idRelativo}-title`}>Pedido #{order.idRelativo}</h2>
+                    <h2 id={`order-${order.idRelativo}-title`}>
+                        Pedido #{order.idRelativo}
+                        {esVendedor && comprador?.nombre && ` de ${comprador.nombre}`}
+                    </h2>
                     <div className="order-info">
                         <span>{order.fechaCreacion}</span>
                         <span className="dot" aria-hidden="true">•</span>

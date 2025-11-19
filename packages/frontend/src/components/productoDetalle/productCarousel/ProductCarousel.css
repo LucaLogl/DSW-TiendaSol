@@ -65,7 +65,7 @@
 }
 
 .carousel-button:active {
-    transform: translateY(-50%) scale(0.95);
+    transform: scale(0.95);
 }
 
 .carousel-button-left {
